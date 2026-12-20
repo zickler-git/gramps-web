@@ -82,6 +82,7 @@ import {
   pluginCodeMayRun,
 } from './plugins/loader.js'
 import {CONSENT_STORAGE_KEY, getConsent} from './plugins/install.js'
+import {setPlaceIndex, setPlaceLanguage} from './placeNames.js'
 
 const MINIMUM_API_VERSION = '3.24.0'
 
@@ -107,6 +108,7 @@ export class GrampsJs extends LitElement {
   constructor() {
     super()
     this.appState = getInitialAppState()
+    setPlaceLanguage(this.appState.i18n?.lang)
     this.progress = false
     this._saving = false
     this._saveComplete = false
@@ -803,8 +805,22 @@ export class GrampsJs extends LitElement {
         }
         this._loadHomePersonInfo()
         this._loadLinkedPerson()
+        this._loadPlaceNames()
       }
     })
+  }
+
+  // The names of all places, to show them in the reader's script (see
+  // placeNames.js); views render again once they are loaded
+  async _loadPlaceNames() {
+    const data = await this.appState.apiGet(
+      '/api/places/?keys=handle,name,alt_names'
+    )
+    if (!('data' in data)) {
+      return
+    }
+    setPlaceIndex(data.data)
+    this._updateAppState({placeNames: (this.appState.placeNames ?? 0) + 1})
   }
 
   _checkApiVersion() {
@@ -1419,6 +1435,9 @@ export class GrampsJs extends LitElement {
   }
 
   _updateAppState(obj) {
+    if (obj.i18n) {
+      setPlaceLanguage(obj.i18n.lang)
+    }
     this.appState = {...this.appState, ...obj}
   }
 }

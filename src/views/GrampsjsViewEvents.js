@@ -17,6 +17,7 @@ import {
   typeFilter,
   yearsFilter,
 } from '../filterDefinitions.js'
+import {localizePlaceText} from '../placeNames.js'
 
 const PRIMARY_ROLES_EN = new Set(['Primary', 'Family'])
 
@@ -96,7 +97,7 @@ export class GrampsjsViewEvents extends GrampsjsViewObjectsBase {
       grampsId: row.gramps_id,
       type: row?.profile?.type,
       date: row?.profile?.date,
-      place: row?.profile?.place_name || row?.profile?.place,
+      place: localizePlaceText(row?.profile?.place_name || row?.profile?.place),
       participants: [...people, ...families].join(', '),
       description: row?.description,
       change: prettyTimeDiffTimestamp(row.change, this.appState.i18n.lang),

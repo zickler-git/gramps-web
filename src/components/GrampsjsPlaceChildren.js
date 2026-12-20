@@ -4,6 +4,7 @@ import {classMap} from 'lit/directives/class-map.js'
 import {GrampsjsEditableList} from './GrampsjsEditableList.js'
 import {placeTypeIconPath} from '../util.js'
 import {renderIcon} from '../objectRender.js'
+import {localizedPlaceName} from '../placeNames.js'
 
 export class GrampsjsPlaceChildren extends GrampsjsEditableList {
   constructor() {
@@ -13,7 +14,7 @@ export class GrampsjsPlaceChildren extends GrampsjsEditableList {
   }
 
   row(obj, i) {
-    const name = obj.name?.value || obj.title || ''
+    const name = localizedPlaceName(obj)
     const type = obj.place_type
     return html`
       <md-list-item

@@ -9,6 +9,7 @@ import './GrampsjsFormEditLatLong.js'
 import './GrampsjsFormEditPlaceName.js'
 import './GrampsjsIcon.js'
 import {fireEvent, objectIconPath} from '../util.js'
+import {localizePlaceText, localizedPlaceName} from '../placeNames.js'
 import './GrampsjsObjectLink.js'
 
 export class GrampsjsPlace extends GrampsjsObject {
@@ -37,7 +38,7 @@ export class GrampsjsPlace extends GrampsjsObject {
   renderProfile() {
     return html`
       <h2>
-        ${this.data?.name?.value || this.data.title || this._('Place')}
+        ${localizedPlaceName(this.data) || this._('Place')}
         ${this.edit
           ? html`
               <md-icon-button
@@ -85,7 +86,7 @@ export class GrampsjsPlace extends GrampsjsObject {
                       <grampsjs-object-link
                         object-type="place"
                         gramps-id="${obj.gramps_id}"
-                        >${obj.name}</grampsjs-object-link
+                        >${localizePlaceText(obj.name)}</grampsjs-object-link
                       >
                     </dd>
                   </div>

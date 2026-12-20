@@ -17,6 +17,7 @@ import DOMPurify from 'dompurify'
 
 import {openExternalLinkInNewTab} from './markdown.js'
 import {blogPostNote, blogRules, sortBlogPosts} from './blog.js'
+import {localizePlaceText, localizedPlaceName} from './placeNames.js'
 
 // the object types a reference can link to, with their API endpoints
 export const ESSAY_OBJECT_TYPES = {
@@ -345,7 +346,9 @@ export function objectLabel(type, obj) {
     case 'event':
       return [profile.type, profile.date].filter(Boolean).join(' ')
     case 'place':
-      return profile.name || obj?.name?.value || ''
+      return obj?.name?.value
+        ? localizedPlaceName(obj)
+        : localizePlaceText(profile.name)
     case 'source':
       return obj?.title || ''
     case 'media':

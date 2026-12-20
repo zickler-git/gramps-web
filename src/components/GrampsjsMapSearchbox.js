@@ -23,6 +23,7 @@ import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {debounce, fireEvent, objectDetail} from '../util.js'
 import {personProfileName} from '../personName.js'
+import {localizePlaceText} from '../placeNames.js'
 
 const PANEL_EMPTY = 'empty'
 const PANEL_RESULTS = 'results'
@@ -550,7 +551,7 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
       }
     }
     return {
-      label: obj.object?.profile?.name || '',
+      label: localizePlaceText(obj.object?.profile?.name),
       supportingText: objectDetail(
         TYPE_PLACE,
         obj.object,

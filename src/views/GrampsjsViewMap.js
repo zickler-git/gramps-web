@@ -47,6 +47,7 @@ import {WikidataBuildingsController} from '../wikidataBuildingsController.ts'
 import {countEventTypes, filterPlaces, yearRange} from '../mapFilters.js'
 import {personEventsUrl} from '../personEventFilters.js'
 import {PlaceVectorsController} from '../placeVectorsController.ts'
+import {localizePlaceText} from '../placeNames.js'
 
 const EMPTY_ARRAY = []
 const EMPTY_HANDLES = new Set()
@@ -298,7 +299,7 @@ export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
       .filter(place => this._hasCoords(place))
       .map(({handle, profile: {name, lat, long}}) => ({
         handle,
-        name,
+        name: localizePlaceText(name),
         lat,
         long,
       }))
@@ -749,11 +750,11 @@ export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
 
   _handlePlaceSelected(object, {flyTo = true} = {}) {
     this._activeSearchQuery = ''
-    this._valueSearch = object.profile.name
+    this._valueSearch = localizePlaceText(object.profile.name)
     const selection = {
       type: 'place',
       handle: object.handle,
-      name: object.profile.name ?? '',
+      name: localizePlaceText(object.profile.name),
     }
     this._select(selection)
     this._searchbox?.showDetails()

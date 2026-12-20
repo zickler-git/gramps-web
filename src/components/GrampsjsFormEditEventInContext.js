@@ -18,6 +18,7 @@ import './GrampsjsParticipants.js'
 import {GrampsjsObjectForm} from './GrampsjsObjectForm.js'
 import {GrampsjsNewEventMixin} from '../mixins/GrampsjsNewEventMixin.js'
 import {emptyDate, fireEvent, typeString} from '../util.js'
+import {localizePlaceText} from '../placeNames.js'
 
 const EVENT_FIELDS = ['type', 'date', 'description', 'place', 'private']
 
@@ -190,7 +191,7 @@ class GrampsjsFormEditEventInContext extends GrampsjsNewEventMixin(
 
   _renderSummary() {
     const profile = this._eventProfile || {}
-    const place = profile.place_name || profile.place || ''
+    const place = localizePlaceText(profile.place_name || profile.place)
     const description = this.event?.description || ''
     return html`
       <p class="summary">

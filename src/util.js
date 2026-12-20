@@ -58,6 +58,7 @@ import './components/GrampsjsIcon.js'
 import {frontendLanguages} from './strings.js'
 import {getSymbols} from './symbols.js'
 import {familyProfileName, personName, personProfileName} from './personName.js'
+import {localizePlaceText, localizedPlaceName} from './placeNames.js'
 
 dayjs.extend(relativeTime)
 
@@ -175,7 +176,7 @@ export function getName(obj, type) {
     case 'family':
       return ''
     case 'place':
-      return obj?.name?.value || obj.title
+      return localizedPlaceName(obj)
     case 'source':
       return obj.title
     case 'repository':
@@ -497,10 +498,9 @@ export function objectDescription(type, obj, strings) {
           : obj.type.string || eventTypeStrings[obj.type.value] || type
       )}`
     case 'place':
-      return html`${obj?.profile?.name ||
-      obj?.name?.value ||
-      obj.title ||
-      type}`
+      return html`${(obj?.name?.value
+        ? localizedPlaceName(obj)
+        : localizePlaceText(obj?.profile?.name || obj?.title)) || type}`
     case 'source':
       return html`${getName(obj, type) || type}`
     case 'citation':
@@ -524,7 +524,7 @@ export function objectDescription(type, obj, strings) {
 function eventSummary(symbol, eventProfile) {
   const parts = [
     eventProfile?.date,
-    eventProfile?.place_name || eventProfile?.place,
+    localizePlaceText(eventProfile?.place_name || eventProfile?.place),
   ].filter(Boolean)
   return parts.length ? `${symbol} ${parts.join(', ')}` : ''
 }
@@ -545,7 +545,7 @@ export function objectDetail(type, obj, strings, settings = {}) {
       return `
     ${obj?.profile?.date || ''}${
         obj?.profile?.place && obj?.profile?.date ? ', ' : ''
-      }${obj?.profile?.place_name || obj?.profile?.place || ''}
+      }${localizePlaceText(obj?.profile?.place_name || obj?.profile?.place)}
     `
     case 'place':
       return `
@@ -630,7 +630,7 @@ export function getNameFromProfile(obj, type) {
     case 'family':
       return familyProfileName(obj)
     case 'place':
-      return obj.name || ''
+      return localizePlaceText(obj.name)
     case 'source':
       return obj.title || ''
     case 'repository':

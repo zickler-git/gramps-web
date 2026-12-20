@@ -5,6 +5,7 @@ import {GrampsjsEditableList} from './GrampsjsEditableList.js'
 import './GrampsjsFormPlaceRef.js'
 import {fireEvent, placeTypeIconPath} from '../util.js'
 import {renderIcon} from '../objectRender.js'
+import {localizePlaceText} from '../placeNames.js'
 
 export class GrampsjsPlaceRefs extends GrampsjsEditableList {
   static get properties() {
@@ -30,7 +31,7 @@ export class GrampsjsPlaceRefs extends GrampsjsEditableList {
 
   row(obj, i) {
     const place = this._places[i] || null
-    const name = place?.profile?.name || ''
+    const name = localizePlaceText(place?.profile?.name)
     const type = place?.place_type
     const dateStr = this.profile[i]?.date_str || ''
     return html`

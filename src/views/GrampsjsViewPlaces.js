@@ -20,6 +20,7 @@ import {
   textFilter,
   typeFilter,
 } from '../filterDefinitions.js'
+import {localizedPlaceName} from '../placeNames.js'
 
 export class GrampsjsViewPlaces extends GrampsjsViewObjectsBase {
   constructor() {
@@ -61,7 +62,7 @@ export class GrampsjsViewPlaces extends GrampsjsViewObjectsBase {
   }
 
   get _fetchUrl() {
-    return '/api/places/?keys=gramps_id,name,place_type,change,handle,private,extended&extend=tag_list'
+    return '/api/places/?keys=gramps_id,name,alt_names,place_type,change,handle,private,extended&extend=tag_list'
   }
 
   // eslint-disable-next-line class-methods-use-this
@@ -94,7 +95,7 @@ export class GrampsjsViewPlaces extends GrampsjsViewObjectsBase {
   _formatRow(row) {
     return {
       grampsId: row.gramps_id,
-      title: row.name.value,
+      title: localizedPlaceName(row),
       type: this._(row?.place_type?.string || row?.place_type || ''),
       change: prettyTimeDiffTimestamp(row.change, this.appState.i18n.lang),
       tags: row?.extended?.tags ?? [],

@@ -2,23 +2,46 @@
 Form for adding a new event reference
 */
 
-import {html} from 'lit'
+import {css, html} from 'lit'
+import '@material/web/checkbox/checkbox.js'
 
 import './GrampsjsFormString.js'
 import './GrampsjsFormSelectDate.js'
 import {GrampsjsObjectForm} from './GrampsjsObjectForm.js'
 import {emptyDate} from '../util.js'
+import {LATIN_FORM, isLatinForm} from '../placeNames.js'
 
 class GrampsjsFormEditPlaceName extends GrampsjsObjectForm {
   static get properties() {
     return {
       showDateInput: {type: Boolean},
+      showLatinInput: {type: Boolean},
     }
+  }
+
+  static get styles() {
+    return [
+      super.styles,
+      css`
+        label.latin {
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+          margin: 16px 0 8px;
+        }
+
+        label.latin small {
+          display: block;
+          color: var(--grampsjs-body-font-color-60);
+        }
+      `,
+    ]
   }
 
   constructor() {
     super()
     this.showDateInput = false
+    this.showLatinInput = false
   }
 
   renderForm() {
@@ -43,7 +66,36 @@ class GrampsjsFormEditPlaceName extends GrampsjsObjectForm {
             </grampsjs-form-select-date>
           `
         : ''}
+      ${this.showLatinInput
+        ? html`
+            <label class="latin">
+              <md-checkbox
+                touch-target="wrapper"
+                .checked="${isLatinForm(this.data)}"
+                @change="${this._handleLatin}"
+              ></md-checkbox>
+              <span>
+                ${this._('Latin form of the name')}
+                <small
+                  >${this._(
+                    'Shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.'
+                  )}</small
+                >
+              </span>
+            </label>
+          `
+        : ''}
     `
+  }
+
+  _handleLatin(e) {
+    const lang = e.target.checked
+      ? LATIN_FORM
+      : isLatinForm(this.data)
+      ? ''
+      : this.data.lang ?? ''
+    this.data = {...this.data, lang}
+    this.requestUpdate()
   }
 
   get isValid() {

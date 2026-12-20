@@ -16,6 +16,7 @@ import {
   textFilter,
   typeFilter,
 } from '../filterDefinitions.js'
+import {localizePlaceText} from '../placeNames.js'
 
 export class GrampsjsViewFamilies extends GrampsjsViewObjectsBase {
   constructor() {
@@ -85,7 +86,7 @@ export class GrampsjsViewFamilies extends GrampsjsViewObjectsBase {
       mother: personProfileName(row?.profile?.mother, {surnameFirst: true}),
       relationship: row?.profile?.relationship,
       marriageDate: row?.profile?.marriage?.date,
-      marriagePlace: row?.profile?.marriage?.place_name,
+      marriagePlace: localizePlaceText(row?.profile?.marriage?.place_name),
       children: row?.profile?.children?.length,
       change: prettyTimeDiffTimestamp(row.change, this.appState.i18n.lang),
       tags: row?.extended?.tags ?? [],

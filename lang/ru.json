@@ -583,5 +583,7 @@
     "Original": "Оригинал",
     "The original was changed. Changes are not carried over to translations: translate them again or edit them by hand.": "Оригинал изменён. Изменения не переносятся в переводы: переведите их ещё раз или исправьте вручную.",
     "Machine translation, not reviewed by a person": "Машинный перевод, человек его ещё не проверял",
-    "Mark as reviewed": "Отметить как проверенный"
+    "Mark as reviewed": "Отметить как проверенный",
+    "Latin form of the name": "Латинская форма названия",
+    "Shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Её видят читатели, которые не читают кириллицу. Без неё название транслитерируется автоматически."
 }

@@ -9,6 +9,7 @@ import {sdnToJsDate} from '../gcalendar.js'
 import {fireEvent, personAndFamilyEventHandles} from '../util.js'
 import {personProfileName} from '../personName.js'
 import {personEventsUrl} from '../personEventFilters.js'
+import {localizePlaceText} from '../placeNames.js'
 import '../components/GrampsjsTimeline.js'
 import '../components/GrampsjsFormSelectObject.js'
 
@@ -40,7 +41,7 @@ function filterLabel(obj) {
   if (obj.object_type === 'person') {
     return personProfileName(o?.profile, {unnamed: ''}) || o?.gramps_id || ''
   }
-  return o?.profile?.name || o?.gramps_id || ''
+  return localizePlaceText(o?.profile?.name) || o?.gramps_id || ''
 }
 
 export class GrampsjsViewTimeline extends GrampsjsStaleDataMixin(GrampsjsView) {

@@ -3,6 +3,7 @@ import {classMap} from 'lit/directives/class-map.js'
 import {mdiSignRealEstate} from '@mdi/js'
 
 import {fireEvent} from '../util.js'
+import {isLatinForm} from '../placeNames.js'
 import {GrampsjsEditableList} from './GrampsjsEditableList.js'
 import './GrampsjsFormEditPlaceName.js'
 import './GrampsjsIcon.js'
@@ -24,7 +25,12 @@ export class GrampsjsPlaceNames extends GrampsjsEditableList {
   }
 
   row(obj, i) {
-    const dateStr = this.profile[i]?.date_str ?? ''
+    const dateStr = [
+      this.profile[i]?.date_str ?? '',
+      isLatinForm(obj) ? this._('Latin form of the name') : '',
+    ]
+      .filter(Boolean)
+      .join(' · ')
     return html`
       <md-list-item
         type="${this.edit ? 'button' : 'text'}"
@@ -54,6 +60,7 @@ export class GrampsjsPlaceNames extends GrampsjsEditableList {
         @object:cancel="${this._handleCancel}"
         .appState="${this.appState}"
         ?showDateInput=${true}
+        ?showLatinInput=${true}
       >
       </grampsjs-form-edit-placename>
     `
@@ -69,6 +76,7 @@ export class GrampsjsPlaceNames extends GrampsjsEditableList {
         .appState="${this.appState}"
         .data="${obj}"
         ?showDateInput=${true}
+        ?showLatinInput=${true}
       >
       </grampsjs-form-edit-placename>
     `

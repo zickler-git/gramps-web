@@ -11,6 +11,7 @@ import './GrampsjsIcon.js'
 import './GrampsjsTooltip.js'
 import {emptyDate, fireEvent, objectIconPath} from '../util.js'
 import {personProfileName} from '../personName.js'
+import {localizePlaceText} from '../placeNames.js'
 import './GrampsjsObjectLink.js'
 
 export class GrampsjsEvent extends GrampsjsObject {
@@ -96,8 +97,9 @@ export class GrampsjsEvent extends GrampsjsObject {
                   <grampsjs-object-link
                     object-type="place"
                     gramps-id="${this.data.extended.place.gramps_id}"
-                    >${this.data.profile.place_name ||
-                    this.data.profile.place}</grampsjs-object-link
+                    >${localizePlaceText(
+                      this.data.profile.place_name || this.data.profile.place
+                    )}</grampsjs-object-link
                   >
                 </dd>
               </div>

@@ -13,6 +13,7 @@ import './GrampsjsFormNewPerson.js'
 import './GrampsjsFormPersonRef.js'
 import {GrampsjsObject} from './GrampsjsObject.js'
 import {getSymbols} from '../symbols.js'
+import {localizePlaceText} from '../placeNames.js'
 
 export class GrampsjsFamily extends GrampsjsObject {
   static get styles() {
@@ -108,9 +109,9 @@ export class GrampsjsFamily extends GrampsjsObject {
                     <span class="sym">${marriageSymbol}</span>
                     ${marriage.date || ''}
                     ${marriage.place
-                      ? `${this._('in')} ${
+                      ? `${this._('in')} ${localizePlaceText(
                           marriage.place_name || marriage.place
-                        }`
+                        )}`
                       : ''}
                   </span>`
                 : ''}
@@ -118,7 +119,9 @@ export class GrampsjsFamily extends GrampsjsObject {
                 ? html`<span class="parent-dates">
                     <span class="sym">${divorceSymbol}</span>
                     ${divorce.date || ''}
-                    ${divorce.place ? `${this._('in')} ${divorce.place}` : ''}
+                    ${divorce.place
+                      ? `${this._('in')} ${localizePlaceText(divorce.place)}`
+                      : ''}
                   </span>`
                 : ''}
             </div>

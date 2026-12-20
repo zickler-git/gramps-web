@@ -8,6 +8,7 @@ import './GrampsjsIcon.js'
 import {GrampsjsConnectedComponent} from './GrampsjsConnectedComponent.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {mdiMapMarkerOff} from '@mdi/js'
+import {localizePlaceText, localizedPlaceName} from '../placeNames.js'
 
 export class GrampsjsPlaceBox extends GrampsjsConnectedComponent {
   static get styles() {
@@ -96,7 +97,7 @@ export class GrampsjsPlaceBox extends GrampsjsConnectedComponent {
     const {profile} = place
     const type = place.place_type === 'Unknown' ? '' : profile?.type
     const parents = (profile?.parent_places ?? [])
-      .map(obj => obj.name)
+      .map(obj => localizePlaceText(obj.name))
       .join(', ')
     const subtitle = [type, parents].filter(Boolean).join(' · ')
     return subtitle ? html`<h4>${subtitle}</h4>` : ''
@@ -120,7 +121,7 @@ export class GrampsjsPlaceBox extends GrampsjsConnectedComponent {
       long !== '' &&
       !(parseFloat(lat) === 0 && parseFloat(long) === 0)
     return html`
-      <h2>${place.name?.value || place.title || this._('Place')}</h2>
+      <h2>${localizedPlaceName(place) || this._('Place')}</h2>
       ${this._renderSubtitle(place)}
       ${hasCoords
         ? ''
@@ -179,7 +180,8 @@ export class GrampsjsPlaceBox extends GrampsjsConnectedComponent {
   renderLoading() {
     return html`
       <h2>
-        ${this.name || html`<span class="skeleton skeleton-text">&nbsp;</span>`}
+        ${localizePlaceText(this.name) ||
+        html`<span class="skeleton skeleton-text">&nbsp;</span>`}
       </h2>
       <span class="skeleton skeleton-text" style="width:60%">&nbsp;</span>
       <span class="skeleton skeleton-text" style="width:80%">&nbsp;</span>

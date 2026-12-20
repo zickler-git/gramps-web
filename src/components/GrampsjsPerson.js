@@ -24,6 +24,7 @@ import './GrampsjsFormExternalSearch.js'
 import {fireEvent, objectIconPath, menuSelectionHandler} from '../util.js'
 import {personProfileName} from '../personName.js'
 import {treeViewPath} from '../treeDefaults.js'
+import {localizePlaceText} from '../placeNames.js'
 
 export class GrampsjsPerson extends GrampsjsObject {
   static get styles() {
@@ -237,7 +238,7 @@ export class GrampsjsPerson extends GrampsjsObject {
       <span class="event">
         <span class="sym">${birthSymbol}</span>
         ${obj.date || ''} ${obj.place ? this._('in') : ''}
-        ${obj.place_name || obj.place || ''}
+        ${localizePlaceText(obj.place_name || obj.place)}
       </span>
     `
   }
@@ -252,7 +253,7 @@ export class GrampsjsPerson extends GrampsjsObject {
       <span class="event">
         <span class="sym">${deathSymbol}</span>
         ${obj.date || ''} ${obj.place ? this._('in') : ''}
-        ${obj.place_name || obj.place || ''}
+        ${localizePlaceText(obj.place_name || obj.place)}
       </span>
     `
   }
