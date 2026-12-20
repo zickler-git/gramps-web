@@ -9,12 +9,17 @@ import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {essayPlainText} from '../essay.js'
 import {blogPostNote, formatBlogPostDate} from '../blog.js'
+import {postVersionFor} from '../blogTranslations.js'
 import {fireEvent} from '../util.js'
 import './GrampsjsImg.js'
 
 // The start of a post's text, cut at a word after about `length` characters
-export function blogExcerpt(source, length = 160) {
-  const text = essayPlainText(blogPostNote(source)?.text?.string)
+export function blogExcerpt(source, length = 160, lang = '') {
+  const text = essayPlainText(
+    lang
+      ? postVersionFor(source, lang).markdown
+      : blogPostNote(source)?.text?.string
+  )
   if (text.length <= length) {
     return text
   }
@@ -186,11 +191,15 @@ export class GrampsjsBlogCarousel extends GrampsjsAppStateMixin(LitElement) {
             : ''}
         </div>
         <div class="text">
-          <p class="title">${post.title}</p>
+          <p class="title">
+            ${postVersionFor(post, this.appState.i18n.lang).title}
+          </p>
           <p class="date">
             ${formatBlogPostDate(post, this.appState.i18n.lang)}
           </p>
-          <p class="excerpt">${blogExcerpt(post)}</p>
+          <p class="excerpt">
+            ${blogExcerpt(post, 160, this.appState.i18n.lang)}
+          </p>
         </div>
       </a>
     `

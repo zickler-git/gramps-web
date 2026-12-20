@@ -3,7 +3,9 @@ import {
   languageName,
   postLanguage,
   postTranslations,
+  postVersionFor,
   postVersions,
+  staleTranslations,
   translationNoteLanguage,
   versionForLanguage,
   withTranslationAttributes,
@@ -174,5 +176,59 @@ describe('language names', () => {
     expect(languageName('en', 'en')).toBe('English')
     expect(languageName('uk', 'uk')).toBe('Українська')
     expect(languageName('', 'en')).toBe('')
+  })
+})
+
+describe('posts in the reader language', () => {
+  it('gives the title and text in the reader language', () => {
+    expect(postVersionFor(source, 'en')).toMatchObject({
+      title: 'Title',
+      markdown: 'English',
+    })
+    expect(postVersionFor(source, 'de')).toMatchObject({
+      title: 'Назва',
+      markdown: 'Оригінал',
+    })
+    expect(postVersionFor({title: 'Без нотаток'}, 'en').title).toBe(
+      'Без нотаток'
+    )
+  })
+})
+
+describe('stale translations', () => {
+  const form = (values = {}) => ({
+    title: 'Назва',
+    text: original.text,
+    translations: [
+      {lang: 'en', title: 'Title', text: english.text},
+      {lang: 'ru', title: '', text: russian.text},
+    ],
+    ...values,
+  })
+
+  it('are none while the original is unchanged', () => {
+    expect(staleTranslations(source, form())).toEqual([])
+  })
+
+  it('are the unchanged translations of a changed original', () => {
+    expect(
+      staleTranslations(source, form({text: text('Новий текст')}))
+    ).toEqual(['en', 'ru'])
+    expect(staleTranslations(source, form({title: 'Нова назва'}))).toEqual([
+      'en',
+      'ru',
+    ])
+  })
+
+  it('leave out translations changed or added in the same edit', () => {
+    const data = form({
+      text: text('Новий текст'),
+      translations: [
+        {lang: 'en', title: 'Title', text: text('New text')},
+        {lang: 'ru', title: '', text: russian.text},
+        {lang: 'de', title: '', text: text('Neu')},
+      ],
+    })
+    expect(staleTranslations(source, data)).toEqual(['ru'])
   })
 })

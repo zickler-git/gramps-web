@@ -298,5 +298,6 @@
     "Translating…": "Перекладаю…",
     "Remove translation": "Видалити переклад",
     "Translation failed": "Не вдалося перекласти",
-    "Original": "Оригінал"
+    "Original": "Оригінал",
+    "The original was changed. Changes are not carried over to translations: translate them again or edit them by hand.": "Оригінал змінено. Зміни не переносяться в переклади: перекладіть їх ще раз або виправте вручну."
 }

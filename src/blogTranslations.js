@@ -81,6 +81,13 @@ export function postVersions(source, note) {
 
 const baseLanguage = code => String(code ?? '').split(/[-_]/)[0]
 
+// The version of a post to show in the given interface language, from its
+// extended notes; see versionForLanguage
+export function postVersionFor(source, lang) {
+  const original = postNotes(source).find(note => !isTranslationNote(note))
+  return versionForLanguage(postVersions(source, original), lang)
+}
+
 // The version to show for the interface language: the one in that language,
 // else in its base language (en for en_GB), else the original
 export function versionForLanguage(versions, lang) {
@@ -218,6 +225,30 @@ export function withTranslationRequests(requests, source, data) {
     ...requests.slice(putIndex + 1),
     ...afterRest,
   ]
+}
+
+// The languages of the translations in the form's data that may be out of
+// date: the original's title or text differs from the saved post, while
+// the translation's text is as saved (or the translation is new but was
+// made before). Translations changed in the same edit count as updated.
+export function staleTranslations(source, data) {
+  const original = postNotes(source).find(note => !isTranslationNote(note))
+  const originalChanged =
+    (data.title ?? '').trim() !== (source?.title ?? '').trim() ||
+    (data.text?.string ?? '') !== (original?.text?.string ?? '')
+  if (!originalChanged) {
+    return []
+  }
+  const saved = new Map(
+    postTranslations(source).map(({lang, note}) => [lang, note])
+  )
+  return (data.translations ?? [])
+    .filter(t => t.text?.string?.trim())
+    .filter(t => {
+      const note = saved.get(t.lang)
+      return note && sameText(note.text, t.text)
+    })
+    .map(t => t.lang)
 }
 
 // The display name of a language code in the given interface language

@@ -3,6 +3,7 @@
 
 import {html, css, LitElement} from 'lit'
 import {mdiTextBoxOutline} from '@mdi/js'
+import {postVersionFor} from '../blogTranslations.js'
 
 import './GrampsjsIcon.js'
 import {sharedStyles} from '../SharedStyles.js'
@@ -63,7 +64,9 @@ export class GrampsjsEssayMentions extends GrampsjsAppStateMixin(LitElement) {
                 color="var(--grampsjs-body-font-color-40)"
               ></grampsjs-icon>
               <span>
-                <a href="/blog/${post.gramps_id}">${post.title}</a>
+                <a href="/blog/${post.gramps_id}"
+                  >${postVersionFor(post, lang).title}</a
+                >
                 <span class="date">${formatBlogPostDate(post, lang)}</span>
               </span>
             </li>

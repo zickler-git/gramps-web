@@ -32,6 +32,7 @@ import {
   formTranslations,
   languageName,
   postLanguage,
+  staleTranslations,
 } from '../blogTranslations.js'
 import {frontendLanguages} from '../strings.js'
 
@@ -124,6 +125,17 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
         .translation-title {
           width: 100%;
           margin-bottom: 12px;
+        }
+
+        .language-row {
+          margin: 1em 0;
+        }
+
+        .stale-hint {
+          padding: 10px 14px;
+          border-left: 4px solid #c27a12;
+          background-color: rgba(194, 122, 18, 0.11);
+          border-radius: 0 6px 6px 0;
         }
 
         .add-translation {
@@ -278,7 +290,7 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
       .sort((a, b) => a.name.localeCompare(b.name, lang.replace('_', '-')))
     return html`
       <h3 class="label">${this._('Translations')}</h3>
-      <p>
+      <div class="language-row">
         <md-filled-select
           id="post-language"
           label="${this._('Language of the original')}"
@@ -296,7 +308,8 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
             </md-select-option>`
           )}
         </md-filled-select>
-      </p>
+      </div>
+      ${this._renderStaleHint(lang)}
       ${repeat(
         this.data.translations,
         t => t.lang,
@@ -325,6 +338,22 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
           >${this._('Add')}</md-outlined-button
         >
       </div>
+    `
+  }
+
+  // The original was changed, but these translations were not
+  _renderStaleHint(lang) {
+    const stale = staleTranslations(this.source, this.data)
+    if (!stale.length) {
+      return ''
+    }
+    return html`
+      <p class="stale-hint">
+        ${this._(
+          'The original was changed. Changes are not carried over to translations: translate them again or edit them by hand.'
+        )}
+        (${stale.map(code => languageName(code, lang)).join(', ')})
+      </p>
     `
   }
 

@@ -18,7 +18,11 @@ import {
   blogPostSaveRequests,
   isIsoDate,
 } from '../blog.js'
-import {withTranslationRequests} from '../blogTranslations.js'
+import {
+  languageName,
+  staleTranslations,
+  withTranslationRequests,
+} from '../blogTranslations.js'
 
 // The page of a blog post. In edit mode, it shows the form of the post,
 // which the save button of edit mode saves.
@@ -230,8 +234,18 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     }
     this._saving = true
     form.inert = true
+    // checked against the post as it was before saving
+    const stale = staleTranslations(this._editSource, data)
     try {
       if (await this._save(data)) {
+        if (stale.length) {
+          const lang = this.appState.i18n?.lang ?? 'en'
+          fireEvent(this, 'grampsjs:notification', {
+            message: `${this._(
+              'The original was changed. Changes are not carried over to translations: translate them again or edit them by hand.'
+            )} (${stale.map(code => languageName(code, lang)).join(', ')})`,
+          })
+        }
         clearDraftsWithPrefix(`blog:${this.grampsId}:`)
         clearEssayPostsCache()
         fireEvent(this, 'edit-mode:off')

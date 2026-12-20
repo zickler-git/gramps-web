@@ -1,5 +1,6 @@
 import {html, css, LitElement} from 'lit'
 import {sharedStyles} from '../SharedStyles.js'
+import {postVersionFor} from '../blogTranslations.js'
 
 import './GrampsjsImg.js'
 import './GrampsjsGallery.js'
@@ -80,7 +81,7 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
     }
     return html`
       <div class="blog-preview">
-        <h3>${this.data.title}</h3>
+        <h3>${this._version.title}</h3>
         <div id="content">
           <div id="note">${this.getPreviewText()}</div>
           ${this.data?.media_list?.length || this.data?.essayCover
@@ -95,8 +96,13 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
     `
   }
 
+  // the post in the reader's language, if it has that translation
+  get _version() {
+    return postVersionFor(this.data, this.appState?.i18n?.lang)
+  }
+
   getPreviewText() {
-    const all = essayPlainText(this.data?.extended?.notes?.[0]?.text?.string)
+    const all = essayPlainText(this._version.markdown)
     if (!all) {
       return ''
     }
