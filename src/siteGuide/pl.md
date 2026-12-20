@@ -68,6 +68,11 @@ Eseje pisze się w prostym Markdownie. Karta „Podgląd” w edytorze od razu p
 
 Akapit to jeden wiersz; między akapitami zostaw pusty wiersz. Osoby wspomniane w eseju dostają na swojej stronie rozdział „Mentioned in essays”.
 
+Edytor nie pokazuje tekstu tak, jak będzie wyglądał: piszesz znaczniki, a wynik widać w „Podglądzie”. Znaczników nie trzeba pamiętać: przyciski nad tekstem wstawiają je za Ciebie — rozdział, pogrubienie, listę, ramkę, tabelę, zdjęcie z drzewa lub nowe zdjęcie, odnośnik do osoby, rodziny, miejsca lub źródła.
+
+> [!TIP]
+> Możesz po prostu napisać surowy tekst i poprosić dowolną SI o sformatowanie go, podając jej zasady znaczników z tego rozdziału. Nasz asystent też pomoże: daj mu tekst, a zwróci go ze znacznikami, łącznie z kodami osób i miejsc z drzewa. Gotowy tekst skopiuj do eseju i sprawdź w „Podglądzie”.
+
 ### Tłumaczenia
 
 Esej pisze się w jednym języku, w którym autorowi wygodnie, i podaje się go jako język oryginału. Tłumaczenia dodaje się do tego samego eseju, a czytelnik widzi wersję w języku swojego interfejsu; nad tytułem jest przełącznik języków.
@@ -141,8 +146,6 @@ Asystent (menu „Assistant”) to Claude, model sztucznej inteligencji firmy An
 - widzieć internetu, archiwów ani plików spoza drzewa;
 - wiedzieć tego, czego nie ma w drzewie, i nie powinien tego wymyślać;
 - być nieomylny: ważne rzeczy sprawdzaj przez odnośniki.
-
-O tym, kto może korzystać z asystenta, decyduje administrator. Treść pytań i znalezione wpisy są przekazywane firmie Anthropic do przetworzenia.
 
 ## 8. Podsumowanie
 

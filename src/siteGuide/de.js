@@ -69,6 +69,11 @@ Essays werden in einfachem Markdown geschrieben. Der Reiter „Vorschau“ im Ed
 
 Ein Absatz ist eine Zeile; zwischen Absätzen bleibt eine Leerzeile. Personen, die in einem Essay erwähnt werden, erhalten auf ihrer Seite den Abschnitt „Mentioned in essays“.
 
+Der Editor zeigt den Text nicht so, wie er auf der Seite aussieht: Sie schreiben das Markup, und die „Vorschau“ zeigt das Ergebnis. Das Markup muss man sich nicht merken: Die Schaltflächen über dem Text fügen es ein — Abschnitt, fett, Liste, Rahmen, Tabelle, Foto aus dem Stammbaum oder neues Foto, Link zu einer Person, Familie, einem Ort oder einer Quelle.
+
+> [!TIP]
+> Sie können einfach Rohtext schreiben und eine beliebige KI bitten, ihn zu formatieren, wenn Sie ihr die Markup-Regeln aus diesem Abschnitt mitgeben. Auch unser Assistent hilft: Geben Sie ihm den Text, und er liefert ihn mit Markup zurück, samt den Codes von Personen und Orten aus dem Stammbaum. Kopieren Sie das Ergebnis in den Essay und prüfen Sie es in der „Vorschau“.
+
 ### Übersetzungen
 
 Ein Essay wird in einer Sprache geschrieben, die dem Autor liegt, und diese wird als Sprache des Originals angegeben. Übersetzungen werden demselben Essay hinzugefügt, und Leser sehen die Fassung in ihrer Oberflächensprache; über dem Titel gibt es eine Sprachauswahl.
@@ -142,8 +147,6 @@ Der Assistent (Menü „Assistent“) ist Claude, ein KI-Modell von Anthropic. E
 - das Internet, Archive oder Dateien außerhalb des Stammbaums sehen;
 - wissen, was nicht im Stammbaum steht, und er darf es nicht erfinden;
 - fehlerfrei sein: Prüfen Sie Wichtiges über die Links.
-
-Wer den Assistenten benutzen darf, entscheidet der Administrator. Der Text der Fragen und die gefundenen Einträge werden zur Verarbeitung an Anthropic übermittelt.
 
 ## 8. Zusammenfassung
 

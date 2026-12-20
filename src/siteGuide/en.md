@@ -68,6 +68,11 @@ Essays are written in simple Markdown. The "Preview" tab in the editor shows the
 
 A paragraph is one line; leave an empty line between paragraphs. People mentioned in an essay get a "Mentioned in essays" section on their page.
 
+The editor does not show the text as it will look: you write the markup, and "Preview" shows the result. You don't have to remember the markup: the buttons above the text insert it for you — a section, bold, a list, a box, a table, a photo from the tree or a new photo, a link to a person, family, place or source.
+
+> [!TIP]
+> You can simply write plain text and ask any AI to format it, giving it the markup rules from this section. Our Assistant can help too: give it the text and it returns it with the markup, including the codes of people and places from the tree. Copy the result into the essay and check it in "Preview".
+
 ### Translations
 
 An essay is written in one language, whichever the author prefers, set as the language of the original. Translations are added to the same essay, and readers see the version in their interface language; a language switch sits above the title.
@@ -141,8 +146,6 @@ The Assistant (menu "Assistant") is Claude, an artificial-intelligence model by 
 - see the internet, archives or files outside the tree;
 - know what is not in the tree, and it must not make it up;
 - be free of mistakes: check anything important through the links.
-
-The administrator decides who may use the Assistant. The text of questions and the records found are sent to Anthropic for processing.
 
 ## 8. Summary
 
