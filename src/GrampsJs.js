@@ -1,4 +1,5 @@
 import '@material/web/progress/linear-progress.js'
+import {withStringFixes} from './stringFixes.js'
 import './dialogBackdrop.js'
 import '@material/web/button/filled-button.js'
 import {mdiLogout} from '@mdi/js'
@@ -1269,6 +1270,7 @@ export class GrampsJs extends LitElement {
         const additionalStrings = await getFrontendStrings(lang)
         _strings = Object.assign(additionalStrings, _strings)
       }
+      _strings = withStringFixes(_strings, lang)
       this._updateAppState({i18n: {strings: _strings, lang}})
     }
     this._loadingStrings = false
