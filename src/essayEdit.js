@@ -49,14 +49,24 @@ export function insertInline(text, {start, end}, inline) {
 }
 
 // The selection as a heading of the given level, the line it is on
-export function makeHeading(text, {start, end}, level) {
+export function makeHeading(
+  text,
+  {start, end},
+  level,
+  placeholder = 'Section'
+) {
   const lineStart = text.lastIndexOf('\n', start - 1) + 1
   const lineEndIndex = text.indexOf('\n', end)
   const lineEnd = lineEndIndex < 0 ? text.length : lineEndIndex
   const line = text.slice(lineStart, lineEnd).replace(/^#+\s*/, '')
   const prefix = `${'#'.repeat(level)} `
   if (!line) {
-    return insertBlock(text, {start, end}, `${prefix}Розділ`, 'Розділ')
+    return insertBlock(
+      text,
+      {start, end},
+      `${prefix}${placeholder}`,
+      placeholder
+    )
   }
   const newText = text.slice(0, lineStart) + prefix + line + text.slice(lineEnd)
   const cursor = lineStart + prefix.length + line.length
@@ -82,8 +92,10 @@ export function referenceMarkup(type, grampsId, label = '') {
 }
 
 // the blocks the toolbar inserts
-export const CALLOUT_NOTE = '> [!NOTE] **Що встановлено.** Текст'
-export const CALLOUT_WARNING = '> [!WARNING] **Найслабше місце.** Текст'
-export const TABLE_TEMPLATE = `| Дата | Подія | Джерело |
-|---|---|---|
-| | | |`
+// a callout of the kind with a bold title and a text
+export const callout = (kind, title, text) =>
+  `> [!${kind}] **${title}** ${text}`
+
+// a table of three columns with an empty row
+export const tableTemplate = columns =>
+  `| ${columns.join(' | ')} |\n|---|---|---|\n| | | |`

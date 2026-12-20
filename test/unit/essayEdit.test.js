@@ -66,7 +66,7 @@ describe('makeHeading', () => {
   })
 
   it('adds a heading on an empty line', () => {
-    const r = makeHeading('a\n\n', {start: 3, end: 3}, 2)
+    const r = makeHeading('a\n\n', {start: 3, end: 3}, 2, 'Розділ')
     expect(r.text.slice(r.start, r.end)).toBe('Розділ')
     expect(r.text).toContain('## Розділ')
   })
@@ -80,6 +80,18 @@ describe('markup', () => {
     expect(referenceMarkup('person', 'I42')).toBe('[[person:I42]]')
     expect(referenceMarkup('person', 'I42', 'прадід | Герш')).toBe(
       '[[person:I42|прадід Герш]]'
+    )
+  })
+})
+
+describe('templates', () => {
+  it('builds callouts and tables in the given words', async () => {
+    const {callout, tableTemplate} = await import('../../src/essayEdit.js')
+    expect(callout('NOTE', 'Was feststeht.', 'Text')).toBe(
+      '> [!NOTE] **Was feststeht.** Text'
+    )
+    expect(tableTemplate(['Datum', 'Ereignis', 'Quelle'])).toBe(
+      '| Datum | Ereignis | Quelle |\n|---|---|---|\n| | | |'
     )
   })
 })

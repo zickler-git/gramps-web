@@ -35,9 +35,8 @@ import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {clearDraft, getDraft, saveDraft} from '../api.js'
 import {fireEvent} from '../util.js'
 import {
-  CALLOUT_NOTE,
-  CALLOUT_WARNING,
-  TABLE_TEMPLATE,
+  callout,
+  tableTemplate,
   imageMarkup,
   insertBlock,
   insertInline,
@@ -236,31 +235,69 @@ export class GrampsjsEssayEditor extends GrampsjsAppStateMixin(LitElement) {
     return html`
       <div class="toolbar" role="toolbar">
         ${button(mdiFormatHeader2, this._('Section'), () =>
-          this._edit(s => makeHeading(this._text, s, 2))
+          this._edit(s =>
+            makeHeading(this._text, s, 2, this._('Section title'))
+          )
         )}
         ${button(mdiFormatHeader3, this._('Subsection'), () =>
-          this._edit(s => makeHeading(this._text, s, 3))
+          this._edit(s =>
+            makeHeading(this._text, s, 3, this._('Section title'))
+          )
         )}
         ${button(mdiFormatBold, this._('Bold'), () =>
-          this._edit(s => wrapSelection(this._text, s, '**', '**', 'текст'))
+          this._edit(s =>
+            wrapSelection(this._text, s, '**', '**', this._('text'))
+          )
         )}
         ${button(mdiFormatItalic, this._('Italic'), () =>
-          this._edit(s => wrapSelection(this._text, s, '*', '*', 'текст'))
+          this._edit(s =>
+            wrapSelection(this._text, s, '*', '*', this._('text'))
+          )
         )}
         ${button(mdiFormatListBulleted, this._('List'), () =>
           this._edit(s =>
-            insertBlock(this._text, s, '- перше\n- друге', 'перше')
+            insertBlock(
+              this._text,
+              s,
+              `- ${this._('first')}\n- ${this._('second')}`,
+              this._('first')
+            )
           )
         )}
         <span class="sep"></span>
         ${button(mdiInformationOutline, this._('Note box'), () =>
-          this._edit(s => insertBlock(this._text, s, CALLOUT_NOTE, 'Текст'))
+          this._edit(s =>
+            insertBlock(
+              this._text,
+              s,
+              callout('NOTE', this._('What is established.'), this._('Text')),
+              this._('Text')
+            )
+          )
         )}
         ${button(mdiAlertOutline, this._('Warning box'), () =>
-          this._edit(s => insertBlock(this._text, s, CALLOUT_WARNING, 'Текст'))
+          this._edit(s =>
+            insertBlock(
+              this._text,
+              s,
+              callout('WARNING', this._('Weakest point.'), this._('Text')),
+              this._('Text')
+            )
+          )
         )}
         ${button(mdiTable, this._('Table'), () =>
-          this._edit(s => insertBlock(this._text, s, TABLE_TEMPLATE, 'Дата'))
+          this._edit(s =>
+            insertBlock(
+              this._text,
+              s,
+              tableTemplate([
+                this._('Date'),
+                this._('Event'),
+                this._('Source'),
+              ]),
+              this._('Date')
+            )
+          )
         )}
         <span class="sep"></span>
         ${button(mdiImageOutline, this._('Image from the tree'), () =>
@@ -291,10 +328,14 @@ export class GrampsjsEssayEditor extends GrampsjsAppStateMixin(LitElement) {
         aria-label="${this._('Content')}"
       ></textarea>
       <p class="hint">
-        <code>## Розділ</code> — розділ у змісті · <code>**жирний**</code> ·
-        <code>*курсив*</code> · порожній рядок — новий абзац · два фото в
-        сусідніх рядках стають поруч ·
-        <code>[[person:I0042|свій текст]]</code> — посилання зі своїм текстом
+        <code>## ${this._('Section title')}</code> —
+        ${this._('a section in the contents')} ·
+        <code>**${this._('bold')}**</code> ·
+        <code>*${this._('italics')}*</code> ·
+        ${this._('an empty line starts a new paragraph')} ·
+        ${this._('photos on adjacent lines stand side by side')} ·
+        <code>[[person:I0042|${this._('your text')}]]</code> —
+        ${this._('a link with your own text')}
       </p>
     `
   }
