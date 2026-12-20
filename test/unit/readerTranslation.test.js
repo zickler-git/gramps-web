@@ -74,20 +74,20 @@ describe('fetching a machine translation', () => {
       grampsId: 'S0009',
       target: 'de',
       targetName: 'German',
-      cachedOnly: false,
     })
   })
 
-  it('is null when the cache has none', async () => {
+  it('keeps a reviewed translation the post already has', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => ({ok: true, status: 204}))
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({title: 'T', markdown: 'M', machine: false}),
+      }))
     )
-    expect(
-      await fetchMachineTranslation(appState, 'S0009', 'de', {
-        cachedOnly: true,
-      })
-    ).toBeNull()
+    const result = await fetchMachineTranslation(appState, 'S0009', 'de')
+    expect(result.machine).toBe(false)
   })
 
   it('throws the service error', async () => {

@@ -232,3 +232,71 @@ describe('stale translations', () => {
     expect(staleTranslations(source, data)).toEqual(['ru'])
   })
 })
+
+describe('machine translations', () => {
+  const german = {
+    handle: 'n4',
+    type: 'Machine translation: de',
+    text: text('Deutsch'),
+    private: false,
+  }
+  const withGerman = {
+    ...source,
+    note_list: [...source.note_list, 'n4'],
+    extended: {notes: [...source.extended.notes, german]},
+  }
+
+  it('are translations marked as machine ones', () => {
+    expect(translationNoteLanguage(german)).toBe('de')
+    expect(blogPostNote(withGerman)).toBe(original)
+    const versions = postVersions(withGerman, original)
+    expect(versions.map(v => [v.lang, Boolean(v.machine)])).toEqual([
+      ['uk', false],
+      ['en', false],
+      ['ru', false],
+      ['de', true],
+    ])
+  })
+
+  it('become reviewed when a person marks them so', () => {
+    const requests = withTranslationRequests(
+      [sourcePut(withGerman)],
+      withGerman,
+      {
+        language: 'uk',
+        private: false,
+        translations: [
+          {lang: 'en', title: 'Title', text: english.text, machine: false},
+          {lang: 'ru', title: '', text: russian.text, machine: false},
+          {lang: 'de', title: '', text: german.text, machine: false},
+        ],
+      }
+    )
+    const put = requests.find(r => r.url === '/api/notes/n4')
+    expect(put.data.type).toBe('Translation: de')
+    expect(requests.some(r => r.url === '/api/notes/n2')).toBe(false)
+  })
+
+  it('stay machine ones while not reviewed', () => {
+    const requests = withTranslationRequests(
+      [sourcePut(withGerman)],
+      withGerman,
+      {
+        language: 'uk',
+        private: false,
+        translations: [
+          {lang: 'en', title: 'Title', text: english.text, machine: false},
+          {lang: 'ru', title: '', text: russian.text, machine: false},
+          {lang: 'de', title: '', text: text('Deutsch, neu'), machine: true},
+          {lang: 'pl', title: '', text: text('Polski'), machine: true},
+        ],
+      }
+    )
+    expect(requests.find(r => r.url === '/api/notes/n4').data.type).toBe(
+      'Machine translation: de'
+    )
+    expect(requests.find(r => r.method === 'POST').data.type).toBe(
+      'Machine translation: pl'
+    )
+  })
+})

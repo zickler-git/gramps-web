@@ -122,6 +122,22 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
           margin-bottom: 12px;
         }
 
+        .machine-badge {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px 16px;
+          padding: 8px 12px;
+          margin-bottom: 12px;
+          border-radius: 8px;
+          background-color: rgba(194, 122, 18, 0.11);
+          border-left: 4px solid #c27a12;
+        }
+
+        .machine-badge span {
+          flex-grow: 1;
+        }
+
         .translation-title {
           width: 100%;
           margin-bottom: 12px;
@@ -385,6 +401,21 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
             >${this._('Remove translation')}</md-text-button
           >
         </div>
+        ${translation.machine
+          ? html`<div class="machine-badge">
+              <span
+                >${this._(
+                  'Machine translation, not reviewed by a person'
+                )}</span
+              >
+              <md-outlined-button
+                class="mark-reviewed"
+                ?disabled="${busy}"
+                @click="${() => this._setTranslation(code, {machine: false})}"
+                >${this._('Mark as reviewed')}</md-outlined-button
+              >
+            </div>`
+          : ''}
         <md-filled-text-field
           class="translation-title"
           label="${this._('Title')}"
@@ -426,7 +457,7 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
     this._set({
       translations: [
         ...this.data.translations,
-        {lang: code, title: '', text: EMPTY_TEXT},
+        {lang: code, title: '', text: EMPTY_TEXT, machine: false},
       ],
     })
   }
@@ -481,6 +512,7 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
       this._setTranslation(code, {
         title: result.title || '',
         text: {_class: 'StyledText', string: result.markdown, tags: []},
+        machine: true,
       })
       // the editor takes the new text as its value; its draft starts anew
       await this.updateComplete

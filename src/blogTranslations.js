@@ -3,11 +3,15 @@
 // type "Translation: <code>" (e.g. "Translation: en"), and their titles are
 // source attributes "Title: <code>". The original's language is the source
 // attribute "Language". Codes are those of the interface (en, pt_BR …).
+// A translation by Claude that nobody has reviewed yet has the note type
+// "Machine translation: <code>"; it is shown like any other, marked as a
+// machine translation, until a person marks it as reviewed.
 
 import {makeHandle, toWritableObject} from './util.js'
 
 export const LANGUAGE_ATTRIBUTE = 'Language'
 const TRANSLATION_TYPE_PREFIX = 'Translation: '
+const MACHINE_TYPE_PREFIX = 'Machine translation: '
 const TITLE_ATTRIBUTE_PREFIX = 'Title: '
 
 const typeString = type =>
@@ -16,9 +20,20 @@ const typeString = type =>
 // The language of a translation note, or '' for any other note
 export function translationNoteLanguage(note) {
   const type = typeString(note?.type)
-  return type.startsWith(TRANSLATION_TYPE_PREFIX)
-    ? type.slice(TRANSLATION_TYPE_PREFIX.length).trim()
-    : ''
+  const prefix = [TRANSLATION_TYPE_PREFIX, MACHINE_TYPE_PREFIX].find(pre =>
+    type.startsWith(pre)
+  )
+  return prefix ? type.slice(prefix.length).trim() : ''
+}
+
+// Whether a note is a machine translation nobody has reviewed yet
+export function isMachineTranslationNote(note) {
+  return typeString(note?.type).startsWith(MACHINE_TYPE_PREFIX)
+}
+
+// The note type of a translation into the language
+export function translationNoteType(lang, machine = false) {
+  return `${machine ? MACHINE_TYPE_PREFIX : TRANSLATION_TYPE_PREFIX}${lang}`
 }
 
 export function isTranslationNote(note) {
@@ -54,6 +69,7 @@ export function postTranslations(source) {
         lang,
         title: attributeValue(source, `${TITLE_ATTRIBUTE_PREFIX}${lang}`),
         note,
+        machine: isMachineTranslationNote(note),
       })
     }
   }
@@ -61,7 +77,7 @@ export function postTranslations(source) {
 }
 
 // The versions of a post a reader can choose from, as [{lang, title,
-// markdown, original}], the original first. `note` is the original's note.
+// markdown, original, machine}], the original first. `note` is the original's note.
 export function postVersions(source, note) {
   return [
     {
@@ -70,12 +86,15 @@ export function postVersions(source, note) {
       markdown: note?.text?.string ?? '',
       original: true,
     },
-    ...postTranslations(source).map(({lang, title, note: translation}) => ({
-      lang,
-      title: title || source?.title || '',
-      markdown: translation.text?.string ?? '',
-      original: false,
-    })),
+    ...postTranslations(source).map(
+      ({lang, title, note: translation, machine}) => ({
+        lang,
+        title: title || source?.title || '',
+        markdown: translation.text?.string ?? '',
+        original: false,
+        machine,
+      })
+    ),
   ]
 }
 
@@ -99,12 +118,14 @@ export function versionForLanguage(versions, lang) {
   )
 }
 
-// The translations of the form of a post, as [{lang, title, text}]
+// The translations of the form of a post, as [{lang, title, text,
+// machine}], machine while nobody has reviewed it
 export function formTranslations(source) {
-  return postTranslations(source).map(({lang, title, note}) => ({
+  return postTranslations(source).map(({lang, title, note, machine}) => ({
     lang,
     title,
     text: note.text,
+    machine,
   }))
 }
 
@@ -164,9 +185,11 @@ export function withTranslationRequests(requests, source, data) {
     const note = existing.get(translation.lang)
     if (note) {
       handles.push(note.handle)
+      const type = translationNoteType(translation.lang, translation.machine)
       if (
         !sameText(note.text, translation.text) ||
-        Boolean(note.private) !== updated.private
+        Boolean(note.private) !== updated.private ||
+        typeString(note.type) !== type
       ) {
         after.push({
           method: 'PUT',
@@ -174,6 +197,7 @@ export function withTranslationRequests(requests, source, data) {
           data: {
             _class: 'Note',
             ...toWritableObject(note),
+            type,
             text: translation.text,
             private: updated.private,
           },
@@ -188,7 +212,7 @@ export function withTranslationRequests(requests, source, data) {
         data: {
           _class: 'Note',
           handle,
-          type: `${TRANSLATION_TYPE_PREFIX}${translation.lang}`,
+          type: translationNoteType(translation.lang, translation.machine),
           text: translation.text,
           tag_list: updated.tag_list,
           private: updated.private,

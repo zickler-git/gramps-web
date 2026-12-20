@@ -1,9 +1,10 @@
 // Machine translations of blog posts for readers: a post without a version
 // in the reader's interface language can be translated by the translation
-// service (translateUrl in the frontend config, path /post), which keeps
-// each translation, so it costs once and later readers get it at once. The
-// texts are kept here in the languages of the interface, as readers of any
-// language see them; regional variants fall back to their language.
+// service (translateUrl in the frontend config, path /post), which adds the
+// translation to the post, marked as a machine translation until a person
+// reviews it (see blogTranslations.js). The texts are kept here in the
+// languages of the interface, as readers of any language see them; regional
+// variants fall back to their language.
 
 const TEXTS = {
   ar: {
@@ -352,15 +353,15 @@ export function needsMachineTranslation(versions, lang) {
   )
 }
 
-// The machine translation of a post as {lang, title, markdown, original:
-// false, machine: true}: from the service's cache only with cachedOnly (null
-// when there is none yet), else translated now. Throws with the service's
-// message on errors.
+// The translation of a post into the language as {lang, title, markdown,
+// original: false, machine}: the one the post has, or a machine translation
+// made now and added to the post. Throws with the service's message on
+// errors.
 export async function fetchMachineTranslation(
   appState,
   grampsId,
   lang,
-  {cachedOnly = false, targetName = '', sourceName = ''} = {}
+  {targetName = '', sourceName = ''} = {}
 ) {
   const url = appState?.frontendConfig?.translateUrl
   if (!url) {
@@ -378,12 +379,8 @@ export async function fetchMachineTranslation(
       target: lang,
       targetName,
       sourceName,
-      cachedOnly,
     }),
   })
-  if (resp.status === 204) {
-    return null
-  }
   const result = await resp.json().catch(() => ({}))
   if (!resp.ok || typeof result.markdown !== 'string') {
     throw new Error(result.error || resp.statusText)
@@ -393,6 +390,6 @@ export async function fetchMachineTranslation(
     title: result.title || '',
     markdown: result.markdown,
     original: false,
-    machine: true,
+    machine: result.machine !== false,
   }
 }

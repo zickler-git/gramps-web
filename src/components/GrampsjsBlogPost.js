@@ -9,6 +9,7 @@ import {mdiPrinterOutline} from '@mdi/js'
 import '@material/web/button/text-button.js'
 import './GrampsjsIcon.js'
 import {blogPostNote, formatBlogPostDate} from '../blog.js'
+import {fireEvent} from '../util.js'
 import {
   languageName,
   postVersions,
@@ -204,9 +205,6 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
       this._machineKey = key
       this._machine = null
       this._machineState = ''
-      if (key) {
-        this._loadMachineTranslation(true)
-      }
     }
   }
 
@@ -238,21 +236,19 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     return `${this.source.gramps_id}:${this.source.change}:${this._uiLang}`
   }
 
-  // A machine translation, from the service's cache (shown if there is one)
-  // or, when the reader asks for it, translated now
-  async _loadMachineTranslation(cachedOnly) {
+  // A machine translation into the reader's language, which the service
+  // also adds to the post: it is shown at once, and the post is loaded
+  // again with it
+  async _loadMachineTranslation() {
     const key = this._machineKey
     const lang = this._uiLang
-    if (!cachedOnly) {
-      this._machineState = 'loading'
-    }
+    this._machineState = 'loading'
     try {
       const machine = await fetchMachineTranslation(
         this.appState,
         this.source.gramps_id,
         lang,
         {
-          cachedOnly,
           targetName: languageName(lang, 'en'),
           sourceName: languageName(this._ownVersions[0].lang, 'en'),
         }
@@ -262,13 +258,11 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
       }
       this._machine = machine
       this._machineState = ''
-      if (machine && !cachedOnly) {
-        this._lang = machine.lang
-      }
+      this._lang = lang
+      fireEvent(window, 'db:changed')
     } catch {
       if (key === this._machineKey) {
-        // looking up the cache fails quietly
-        this._machineState = cachedOnly ? '' : 'error'
+        this._machineState = 'error'
       }
     }
   }
@@ -285,7 +279,7 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
       <button
         class="language translate"
         ?disabled="${loading}"
-        @click="${() => this._loadMachineTranslation(false)}"
+        @click="${() => this._loadMachineTranslation()}"
       >
         ${loading ? texts.translating : texts.translate}
       </button>

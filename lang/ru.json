@@ -581,5 +581,7 @@
     "Remove translation": "Удалить перевод",
     "Translation failed": "Не удалось перевести",
     "Original": "Оригинал",
-    "The original was changed. Changes are not carried over to translations: translate them again or edit them by hand.": "Оригинал изменён. Изменения не переносятся в переводы: переведите их ещё раз или исправьте вручную."
+    "The original was changed. Changes are not carried over to translations: translate them again or edit them by hand.": "Оригинал изменён. Изменения не переносятся в переводы: переведите их ещё раз или исправьте вручную.",
+    "Machine translation, not reviewed by a person": "Машинный перевод, человек его ещё не проверял",
+    "Mark as reviewed": "Отметить как проверенный"
 }
