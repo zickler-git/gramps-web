@@ -16,6 +16,8 @@ import {fireEvent} from '../util.js'
 import {
   blogPostTags,
   blogRules,
+  blogTagFromSearch,
+  blogUrlWithTag,
   filterBlogPostsByTag,
   grampsIdRules,
   sortBlogPosts,
@@ -129,6 +131,8 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
     this._pages = -1
     this._tags = []
     this._tag = ''
+    // the tag name in the address, applied once the tags are loaded
+    this._urlTag = ''
     this._tagsExpanded = false
     this._tagsOverflow = false
     this._resizeObserver = new ResizeObserver(() => this._checkTagsOverflow())
@@ -197,12 +201,34 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
     // the chip's own state follows _tag
     e.preventDefault()
     this._tag = this._tag === handle ? '' : handle
+    this._urlTag = this._tags.find(tag => tag.handle === this._tag)?.name ?? ''
+    window.history.replaceState({}, '', blogUrlWithTag(this._urlTag))
     this._page = 1
     this._fetchData()
   }
 
+  // A link to /blog?tag=… opens the page with that tag selected, also when
+  // the blog page is already open
+  _applyUrlTag() {
+    const name = blogTagFromSearch(window.location.search)
+    if (name === this._urlTag) {
+      return false
+    }
+    this._urlTag = name
+    this._tag = ''
+    this._page = 1
+    return true
+  }
+
   updated(changed) {
     super.updated?.(changed)
+    if (
+      this._hasFetched &&
+      (changed.has('active') || changed.has('appState')) &&
+      this._applyUrlTag()
+    ) {
+      this._fetchData()
+    }
     if (changed.has('_tags')) {
       const chipSet = this.renderRoot.querySelector('md-chip-set')
       this._resizeObserver.disconnect()
@@ -288,6 +314,8 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
   }
 
   firstUpdated() {
+    this._applyUrlTag()
+    this._hasFetched = true
     this._fetchData()
   }
 
@@ -322,6 +350,10 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
   async _updateTags(posts) {
     const tags = await fetchAllTags(this.appState)
     this._tags = blogPostTags(posts, Array.isArray(tags?.data) ? tags.data : [])
+    if (this._urlTag && !this._tag) {
+      this._tag =
+        this._tags.find(tag => tag.name === this._urlTag)?.handle ?? ''
+    }
     if (this._tag && !this._tags.some(tag => tag.handle === this._tag)) {
       this._tag = ''
     }

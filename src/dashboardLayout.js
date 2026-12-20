@@ -9,7 +9,12 @@ export const DASHBOARD_COLUMNS = ['first', 'second', 'third']
 // section ids in their default column and order
 export const DEFAULT_DASHBOARD_LAYOUT = Object.freeze({
   columns: Object.freeze({
-    first: Object.freeze(['getStarted', 'homePerson', 'anniversaries']),
+    first: Object.freeze([
+      'getStarted',
+      'homePerson',
+      'quickStart',
+      'anniversaries',
+    ]),
     second: Object.freeze(['recentlyChanged']),
     third: Object.freeze(['contact', 'recentBlog', 'statistics', 'plugins']),
   }),

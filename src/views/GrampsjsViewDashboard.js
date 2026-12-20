@@ -24,6 +24,7 @@ import '../components/GrampsjsStatistics.js'
 import '../components/GrampsjsConnectedNote.js'
 import '../components/GrampsjsImg.js'
 import '../components/GrampsjsGetStarted.js'
+import '../components/GrampsjsQuickStart.js'
 import '../components/GrampsjsIcon.js'
 import {
   TREE_CONFIG_HOME_PAGE_NOTE,
@@ -50,6 +51,7 @@ const SECTION_LABELS = {
   getStarted: 'Get started',
   contact: 'Contact',
   homePerson: 'Home Person',
+  quickStart: 'Quick start',
   anniversaries: 'Anniversaries',
   recentlyChanged: 'Recently changed',
   recentBlog: 'Blog',
@@ -211,8 +213,10 @@ export class GrampsjsViewDashboard extends GrampsjsView {
           --md-list-item-container-color: transparent;
         }
 
-        /* a block that failed to load renders nothing; so does its panel */
-        .column > div:has(> [error]) {
+        /* a block that failed to load renders nothing; so does its panel,
+           and so does the panel of a block with nothing to show */
+        .column > div:has(> [error]),
+        .column > div:has(> [empty]) {
           display: none;
         }
 
@@ -452,6 +456,16 @@ export class GrampsjsViewDashboard extends GrampsjsView {
               </div>
             `
           : '',
+      quickStart: this._treeIsEmpty
+        ? ''
+        : html`
+            <div>
+              <grampsjs-quick-start
+                id="quick-start"
+                .appState="${this.appState}"
+              ></grampsjs-quick-start>
+            </div>
+          `,
       anniversaries: counts?.events
         ? html`
             <div>

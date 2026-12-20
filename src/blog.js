@@ -282,3 +282,15 @@ export function filterBlogPostsByTag(posts, tagHandle) {
   }
   return posts.filter(post => (post.tag_list ?? []).includes(tagHandle))
 }
+
+// The blog page keeps the selected tag in its address by name, e.g.
+// /blog?tag=Перчик, so other pages can link to the posts of one tag
+export function blogTagFromSearch(search) {
+  return new URLSearchParams(search ?? '').get('tag')?.trim() ?? ''
+}
+
+// The address of the blog page showing the posts with the tag of this name,
+// or all posts without one
+export function blogUrlWithTag(name) {
+  return name ? `/blog?tag=${encodeURIComponent(name)}` : '/blog'
+}

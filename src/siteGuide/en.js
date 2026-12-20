@@ -88,6 +88,10 @@ The codes of people and places stay the same in translations, so names always ap
 
 The "Print / PDF" button on an essay prepares it for printing or saving as PDF: without the menu, with photos and tables.
 
+### Tags and "Quick start"
+
+Essays get tags: the surnames of the families they are about, places and periods. On the blog page, a click on a tag shows only the essays with it. On the Home page, the "Quick start" block collects the surnames: the "Blog" part lists the surname tags with the number of essays, the "Family Tree" part lists the branches of the families. A tag counts as a surname when someone in the tree has that surname; different spellings (Явлінський, Явлинский, Евлинскій) match. To show a branch in the "Family Tree" part, add the same tag to the founder of the branch. Editors see in the block which surnames have no founder yet, with the oldest person of that surname as a suggestion.
+
 ## 5. The tree
 
 Menu "Family Tree". Choose the view at the top:

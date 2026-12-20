@@ -87,6 +87,10 @@ Die Codes von Personen und Orten bleiben in Übersetzungen gleich, daher erschei
 
 Die Schaltfläche „Drucken / PDF“ auf der Seite eines Essays bereitet ihn zum Drucken oder Speichern als PDF vor: ohne Menü, mit Fotos und Tabellen.
 
+### Tags und „Schnellstart“
+
+Essays bekommen Tags: die Familiennamen, um die es geht, Orte und Zeiträume. Auf der Blogseite zeigt ein Klick auf ein Tag nur die Essays damit. Auf der Startseite sammelt der Block „Schnellstart“ die Familiennamen: Der Teil „Blog“ zeigt die Namens-Tags mit der Zahl der Essays, der Teil „Stammbaum“ die Zweige der Familien. Ein Tag gilt als Familienname, wenn jemand im Stammbaum diesen Namen trägt; verschiedene Schreibweisen (Явлінський, Явлинский, Евлинскій) gelten als gleich. Damit ein Zweig im Teil „Stammbaum“ erscheint, geben Sie dasselbe Tag dem Stammvater des Zweigs. Bearbeiter sehen im Block, welchen Namen noch kein Stammvater zugeordnet ist, und als Vorschlag die älteste Person mit diesem Namen.
+
 ## 5. Der Stammbaum
 
 Menü „Stammbaum“. Oben wählt man die Ansicht:

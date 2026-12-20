@@ -28,6 +28,7 @@ describe('normalizeDashboardLayout', () => {
       'statistics',
       'homePerson',
       'getStarted',
+      'quickStart',
       'anniversaries',
     ])
     expect(layout.columns.second).toEqual(['recentlyChanged'])
@@ -65,11 +66,12 @@ describe('layout edits', () => {
   })
 
   it('moves past sections that are not shown', () => {
-    const isShown = id => id !== 'homePerson'
+    const isShown = id => !['homePerson', 'quickStart'].includes(id)
     const down = moveSectionInColumn(defaults, 'getStarted', 1, isShown)
     expect(down.columns.first).toEqual([
       'anniversaries',
       'homePerson',
+      'quickStart',
       'getStarted',
     ])
     const up = moveSectionInColumn(defaults, 'anniversaries', -1, isShown)

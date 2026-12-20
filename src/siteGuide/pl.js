@@ -88,6 +88,10 @@ Kody osób i miejsc w tłumaczeniach się nie zmieniają, więc imiona zawsze po
 
 Przycisk „Drukuj / PDF” na stronie eseju przygotowuje go do druku lub zapisu jako PDF: bez menu, ze zdjęciami i tabelami.
 
+### Znaczniki i „Szybki start”
+
+Eseje otrzymują znaczniki: nazwiska rodzin, których dotyczą, miejsca i okresy. Na stronie bloga kliknięcie znacznika pokazuje tylko eseje z nim. Na stronie głównej blok „Szybki start” zbiera nazwiska: część „Blog” pokazuje znaczniki-nazwiska z liczbą esejów, część „Drzewo genealogiczne” — gałęzie rodzin. Znacznik uznaje się za nazwisko, jeśli ktoś w drzewie nosi to nazwisko; różne zapisy (Явлінський, Явлинский, Евлинскій) są traktowane jako to samo. Aby gałąź pojawiła się w części „Drzewo genealogiczne”, dodaj ten sam znacznik protoplaście gałęzi. Redaktorzy widzą w bloku, które nazwiska nie mają jeszcze protoplasty, a jako podpowiedź — najstarszą osobę o tym nazwisku.
+
 ## 5. Drzewo
 
 Menu „Drzewo genealogiczne”. U góry wybiera się widok:
