@@ -52,3 +52,31 @@ describe('text language', () => {
     expect(mayNeedTranslation('Kraków', 'uk', {unsure: false})).toBe(true)
   })
 })
+
+describe('Ukrainian and Russian notes', () => {
+  const ukNote =
+    'Гершко народився в Черкасах у родині крамаря, його батько був міщанином.'
+  const ruNote =
+    'Гершко родился в Черкассах в семье лавочника, его отец был мещанином.'
+  const oldRu = 'Мошко Евновичъ, мѣщанинъ города Черкассъ.'
+
+  it('are told apart', async () => {
+    const {guessCyrillicLanguage} = await import('../../src/textLanguage.js')
+    expect(guessCyrillicLanguage(ukNote)).toBe('uk')
+    expect(guessCyrillicLanguage(ruNote)).toBe('ru')
+    expect(guessCyrillicLanguage(oldRu)).toBe('ru')
+    expect(guessCyrillicLanguage('Черкаси')).toBe('')
+  })
+
+  it('are offered to readers of the other language, for notes', () => {
+    const notes = {cyrillicLanguages: true}
+    expect(mayNeedTranslation(ukNote, 'ru', notes)).toBe(true)
+    expect(mayNeedTranslation(ruNote, 'uk', notes)).toBe(true)
+    expect(mayNeedTranslation(oldRu, 'uk', notes)).toBe(true)
+    expect(mayNeedTranslation(ukNote, 'uk', notes)).toBe(false)
+    expect(mayNeedTranslation(ruNote, 'ru', notes)).toBe(false)
+    expect(mayNeedTranslation('Черкаси', 'ru', notes)).toBe(false)
+    // short texts, names and places are not
+    expect(mayNeedTranslation(ukNote, 'ru')).toBe(false)
+  })
+})

@@ -105,9 +105,52 @@ export function guessLatinLanguage(text) {
   return bestCount >= 2 && bestCount > second ? best : ''
 }
 
+const UK_WORDS = new Set(
+  'і й та що як був була були від його її також народився народилася помер померла році року він вона це до'.split(
+    ' '
+  )
+)
+const RU_WORDS = new Set(
+  'и что как был была были от его её ее также родился родилась умер умерла году он она это до'.split(
+    ' '
+  )
+)
+
+// Ukrainian or Russian for a text in Cyrillic, by the letters only one of
+// them has and their common words; '' when it can't be told. Pre-reform
+// Russian (with і, ѣ, ъ) counts as Russian.
+export function guessCyrillicLanguage(text) {
+  const lower = String(text ?? '').toLowerCase()
+  const words = lower.match(/[Ѐ-ԯ'’ʼ]+/g) ?? []
+  let uk = (lower.match(/[єїґ]/g) ?? []).length * 2
+  let ru = (lower.match(/[ыэёѣѳѵ]/g) ?? []).length * 2
+  // ъ at the end of a word is pre-reform Russian; і alone is ambiguous
+  ru += words.filter(w => /ъ$/.test(w)).length * 2
+  uk += (lower.match(/і/g) ?? []).length
+  uk += words.filter(w => UK_WORDS.has(w)).length
+  ru += words.filter(w => RU_WORDS.has(w)).length
+  if (uk + ru < 2) {
+    return ''
+  }
+  if (uk >= 2 * ru && uk > ru) {
+    return 'uk'
+  }
+  if (ru >= 2 * uk && ru > uk) {
+    return 'ru'
+  }
+  return ''
+}
+
 // Whether a reader of the language may want the text translated. With
-// `unsure`, a Latin text in a language that can't be told counts.
-export function mayNeedTranslation(text, lang, {unsure = true} = {}) {
+// `unsure`, a Latin text in a language that can't be told counts. With
+// `cyrillicLanguages`, a Ukrainian text for a reader of Russian (and the
+// other way round) counts too: they read each other's names, but not
+// always a whole text.
+export function mayNeedTranslation(
+  text,
+  lang,
+  {unsure = true, cyrillicLanguages = false} = {}
+) {
   if (!lang || !String(text ?? '').trim()) {
     return false
   }
@@ -117,6 +160,13 @@ export function mayNeedTranslation(text, lang, {unsure = true} = {}) {
   }
   if (script !== readerScript(lang)) {
     return true
+  }
+  if (script === 'cyrillic') {
+    if (!cyrillicLanguages) {
+      return false
+    }
+    const guessed = guessCyrillicLanguage(text)
+    return Boolean(guessed) && guessed !== baseLanguage(lang)
   }
   if (script !== 'latin') {
     return false

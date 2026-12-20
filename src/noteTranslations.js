@@ -67,7 +67,9 @@ export function translationFor(translations, lang) {
 export function canTranslateNote(note, lang) {
   return (
     !translationNoteLanguage(note) &&
-    mayNeedTranslation(note?.text?.string ?? '', lang)
+    mayNeedTranslation(note?.text?.string ?? '', lang, {
+      cyrillicLanguages: true,
+    })
   )
 }
 
