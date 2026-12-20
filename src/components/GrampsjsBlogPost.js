@@ -5,6 +5,9 @@ import './GrampsjsImg.js'
 import {isPlayableMime} from './GrampsjsMediaPlayer.js'
 import './GrampsjsGallery.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
+import {mdiPrinterOutline} from '@mdi/js'
+import '@material/web/button/text-button.js'
+import './GrampsjsIcon.js'
 import {formatBlogPostDate} from '../blog.js'
 import './GrampsjsEssay.js'
 
@@ -43,9 +46,50 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
           max-width: 46rem;
         }
 
+        .date {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 4px 16px;
+        }
+
+        .date md-text-button {
+          --md-text-button-label-text-color: var(
+            --grampsjs-text-secondary-color
+          );
+          margin-left: -12px;
+        }
+
         @media (min-width: 768px) {
           h1 {
             font-size: 44px;
+          }
+        }
+
+        @media print {
+          article {
+            max-width: none;
+            margin: 0;
+          }
+
+          h1 {
+            font-size: 24pt;
+            color: #000;
+            margin-top: 0;
+          }
+
+          .date {
+            color: #444;
+            margin-bottom: 1.5em;
+          }
+
+          .no-print,
+          grampsjs-gallery {
+            display: none !important;
+          }
+
+          #image {
+            break-inside: avoid;
           }
         }
       `,
@@ -75,14 +119,24 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     return html`
       <article>
         <h1>${this.source.title}</h1>
-        <p class="date">
-          ${[
-            this.source.author,
-            formatBlogPostDate(this.source, this.appState.i18n.lang),
-          ]
-            .filter(Boolean)
-            .join(' · ')}
-        </p>
+        <div class="date">
+          <span>
+            ${[
+              this.source.author,
+              formatBlogPostDate(this.source, this.appState.i18n.lang),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+          <md-text-button class="no-print" @click="${this._print}">
+            <grampsjs-icon
+              slot="icon"
+              path="${mdiPrinterOutline}"
+              color="currentColor"
+            ></grampsjs-icon>
+            ${this._('Print')} / PDF
+          </md-text-button>
+        </div>
         ${this.source?.media_list?.length
           ? html`<div id="image">${this._renderImage()}</div>`
           : ''}
@@ -94,6 +148,41 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
         ${this._renderGallery()}
       </article>
     `
+  }
+
+  // The images further down load only when seen, so they are loaded before
+  // printing: "Save as PDF" in the print dialog gives the PDF
+  async _print() {
+    const images = []
+    const collect = root => {
+      root.querySelectorAll('img').forEach(img => images.push(img))
+      root.querySelectorAll('*').forEach(el => {
+        if (el.shadowRoot) {
+          collect(el.shadowRoot)
+        }
+      })
+    }
+    collect(this.renderRoot)
+    images.forEach(img => {
+      // eslint-disable-next-line no-param-reassign
+      img.loading = 'eager'
+    })
+    await Promise.race([
+      Promise.all(
+        images.map(img =>
+          img.complete
+            ? null
+            : new Promise(resolve => {
+                img.addEventListener('load', resolve, {once: true})
+                img.addEventListener('error', resolve, {once: true})
+              })
+        )
+      ),
+      new Promise(resolve => {
+        setTimeout(resolve, 5000)
+      }),
+    ])
+    window.print()
   }
 
   _handleEssayObjects(e) {

@@ -26,6 +26,58 @@ export class GrampsjsEssay extends GrampsjsAppStateMixin(LitElement) {
           color: var(--grampsjs-body-font-color);
         }
 
+        /* printing, or saving as PDF: a document like a report */
+        @media print {
+          :host {
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000;
+          }
+
+          nav.toc {
+            break-inside: avoid;
+            background: none !important;
+            border: 1px solid #ccc;
+          }
+
+          .essay h2,
+          .essay h3 {
+            break-after: avoid;
+          }
+
+          .essay h2 {
+            break-before: auto;
+          }
+
+          .essay p {
+            orphans: 3;
+            widows: 3;
+          }
+
+          .essay figure,
+          .essay .callout,
+          .essay tr {
+            break-inside: avoid;
+          }
+
+          .essay a,
+          .essay a.ref,
+          nav.toc a {
+            color: #000 !important;
+            text-decoration: none !important;
+          }
+
+          .essay a.ref {
+            border-bottom: 1px dotted #888;
+          }
+
+          .essay .callout,
+          .essay th {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+          }
+        }
+
         /* contents */
         nav.toc {
           margin: 0 0 2.5em 0;

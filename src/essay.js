@@ -16,7 +16,7 @@ import {Marked, Renderer} from 'marked'
 import DOMPurify from 'dompurify'
 
 import {openExternalLinkInNewTab} from './markdown.js'
-import {blogPostNote} from './blog.js'
+import {blogPostNote, blogRules, sortBlogPosts} from './blog.js'
 
 // the object types a reference can link to, with their API endpoints
 export const ESSAY_OBJECT_TYPES = {
@@ -449,4 +449,51 @@ export async function withEssayCovers(appState, posts) {
         }
       : post
   })
+}
+
+// The posts whose essay refers to the object with the given API endpoint
+// and Gramps ID, in the order given; a post does not mention itself
+export function essaysMentioning(posts, endpoint, grampsId) {
+  const type = Object.keys(ESSAY_OBJECT_TYPES).find(
+    key => ESSAY_OBJECT_TYPES[key] === endpoint
+  )
+  if (!type || !grampsId) {
+    return []
+  }
+  return (posts ?? []).filter(
+    post =>
+      post?.gramps_id !== grampsId &&
+      (
+        essayReferences(blogPostNote(post)?.text?.string ?? '')[type] ?? []
+      ).includes(grampsId)
+  )
+}
+
+// the posts with their essays, kept a little while, as every page of an
+// object asks for them
+const ESSAY_POSTS_TTL = 30000
+let essayPostsCache = null
+
+export function clearEssayPostsCache() {
+  essayPostsCache = null
+}
+
+window.addEventListener('db:changed', clearEssayPostsCache)
+
+// All blog posts, newest first, with their notes
+export function fetchEssayPosts(appState) {
+  const now = Date.now()
+  if (essayPostsCache && now - essayPostsCache.time < ESSAY_POSTS_TTL) {
+    return essayPostsCache.promise
+  }
+  const promise = appState
+    .apiGet(
+      `/api/sources/?rules=${encodeURIComponent(
+        JSON.stringify(blogRules)
+      )}&keys=handle,gramps_id,title,attribute_list,change,note_list,extended&extend=note_list`
+    )
+    .then(res => ('error' in res ? [] : sortBlogPosts(res.data ?? [])))
+    .catch(() => [])
+  essayPostsCache = {time: now, promise}
+  return promise
 }

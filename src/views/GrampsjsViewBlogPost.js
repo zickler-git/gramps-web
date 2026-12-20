@@ -8,6 +8,7 @@ import '../components/GrampsjsBlogPostForm.js'
 import '../components/GrampsjsIcon.js'
 import {GrampsjsStaleDataMixin} from '../mixins/GrampsjsStaleDataMixin.js'
 import {clearDraftsWithPrefix} from '../api.js'
+import {clearEssayPostsCache} from '../essay.js'
 import {fetchAllTags} from '../tags.js'
 import {fireEvent} from '../util.js'
 import {
@@ -29,6 +30,12 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
           position: fixed;
           bottom: 32px;
           right: 32px;
+        }
+
+        @media print {
+          md-fab {
+            display: none;
+          }
         }
       `,
     ]
@@ -169,6 +176,7 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
       return
     }
     clearDraftsWithPrefix(`blog:${grampsId}:`)
+    clearEssayPostsCache()
     this.edit = false
     this._dataSources = []
     fireEvent(this, 'nav', {path: 'blog'})
@@ -224,6 +232,7 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     try {
       if (await this._save(data)) {
         clearDraftsWithPrefix(`blog:${this.grampsId}:`)
+        clearEssayPostsCache()
         fireEvent(this, 'edit-mode:off')
       }
     } finally {

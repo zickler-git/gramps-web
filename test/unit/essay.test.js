@@ -4,6 +4,7 @@ import {
   essayMarkup,
   essayPlainText,
   essayReferences,
+  essaysMentioning,
   headingSlug,
   objectLabel,
   withEssayCovers,
@@ -195,5 +196,45 @@ describe('essay covers', () => {
     const posts = [post('c', 'Без фото')]
     expect(await withEssayCovers({apiGet}, posts)).toBe(posts)
     expect(apiGet).not.toHaveBeenCalled()
+  })
+})
+
+describe('essays mentioning an object', () => {
+  const post = (grampsId, markdown) => ({
+    gramps_id: grampsId,
+    note_list: ['n'],
+    extended: {notes: [{handle: 'n', text: {string: markdown}}]},
+  })
+  const posts = [
+    post('S1', 'Про [[person:I1]] і [[family:F1|родину]].'),
+    post('S2', '![Фото](media:O1) і [[person:I2]]'),
+    post('S3', 'Просто текст, I1 без посилання.'),
+  ]
+
+  it('finds the posts referring to a person or family', () => {
+    expect(
+      essaysMentioning(posts, 'people', 'I1').map(p => p.gramps_id)
+    ).toEqual(['S1'])
+    expect(
+      essaysMentioning(posts, 'families', 'F1').map(p => p.gramps_id)
+    ).toEqual(['S1'])
+  })
+
+  it('finds the posts showing a media object', () => {
+    expect(
+      essaysMentioning(posts, 'media', 'O1').map(p => p.gramps_id)
+    ).toEqual(['S2'])
+  })
+
+  it('finds nothing for other objects or IDs', () => {
+    expect(essaysMentioning(posts, 'people', 'I9')).toEqual([])
+    expect(essaysMentioning(posts, 'notes', 'I1')).toEqual([])
+    expect(essaysMentioning(posts, 'people', '')).toEqual([])
+  })
+
+  it('does not count a post mentioning itself', () => {
+    const self = [post('S5', 'Див. [[source:S5]] і [[source:S0]]')]
+    expect(essaysMentioning(self, 'sources', 'S5')).toEqual([])
+    expect(essaysMentioning(self, 'sources', 'S0')).toHaveLength(1)
   })
 })

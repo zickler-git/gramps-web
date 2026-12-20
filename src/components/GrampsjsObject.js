@@ -34,6 +34,8 @@ import './GrampsjsTags.js'
 import './GrampsjsUrls.js'
 import './GrampsjsObjectToc.js'
 import './GrampsjsObjectRevisions.js'
+import './GrampsjsEssayMentions.js'
+import {essaysMentioning, fetchEssayPosts} from '../essay.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 
 import {fireEvent, endpointToObjectClass} from '../util.js'
@@ -146,6 +148,12 @@ const _allTabs = {
     title: 'Repositories',
     condition: data => data?.reporef_list?.length > 0,
     conditionEdit: data => 'reporef_list' in data,
+  },
+  // the blog posts whose essays mention the object, found by the page
+  essays: {
+    title: 'Mentioned in essays',
+    condition: data => 'gramps_id' in data,
+    conditionEdit: data => false,
   },
   references: {
     title: 'References',
@@ -411,6 +419,7 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
       _objectIcon: {type: String},
       _showReferences: {type: Boolean},
       _wide: {type: Boolean},
+      _essays: {type: Array},
     }
   }
 
@@ -424,6 +433,8 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
     this._objectsName = 'Objects'
     this._objectIcon = ''
     this._showReferences = true
+    this._essays = []
+    this._essaysFor = null
     this._sectionObserver = null
     this._currentVisibleSection = ''
     this._wide = false
@@ -442,6 +453,14 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
     super.disconnectedCallback()
     this._resizeObserver.disconnect()
     this._teardownIntersectionObserver()
+  }
+
+  // in willUpdate, as some objects replace updated
+  willUpdate(changedProperties) {
+    super.willUpdate(changedProperties)
+    if (changedProperties.has('data')) {
+      this._fetchEssays()
+    }
   }
 
   updated(changedProperties) {
@@ -903,6 +922,11 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
           .extended=${this.data?.extended?.repositories}
           ?edit=${this.edit}
         ></grampsjs-repositories>`
+      case 'essays':
+        return html`<grampsjs-essay-mentions
+          .appState="${this.appState}"
+          .posts=${this._essays}
+        ></grampsjs-essay-mentions>`
       case 'references':
         return html`<grampsjs-references
           .appState="${this.appState}"
@@ -922,6 +946,24 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
     return html``
   }
 
+  // the posts mentioning this object, once for each object shown
+  async _fetchEssays() {
+    const grampsId = this.data?.gramps_id
+    if (this.preview || !grampsId || !this.appState?.apiGet) {
+      return
+    }
+    const key = `${this._objectEndpoint}:${grampsId}`
+    if (key === this._essaysFor) {
+      return
+    }
+    this._essaysFor = key
+    this._essays = []
+    const posts = await fetchEssayPosts(this.appState)
+    if (key === this._essaysFor) {
+      this._essays = essaysMentioning(posts, this._objectEndpoint, grampsId)
+    }
+  }
+
   _getTabs(edit) {
     if (edit) {
       return Object.keys(_allTabs).filter(key =>
@@ -932,6 +974,7 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
       key =>
         _allTabs[key].condition(this.data) &&
         (this._showReferences || key !== 'references') &&
+        (key !== 'essays' || this._essays.length > 0) &&
         (key !== 'revisions' || this._showRevisions())
     )
   }

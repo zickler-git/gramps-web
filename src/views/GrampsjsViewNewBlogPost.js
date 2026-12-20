@@ -10,6 +10,7 @@ import '../components/GrampsjsIcon.js'
 
 import {fireEvent} from '../util.js'
 import {clearTagCache, fetchAllTags} from '../tags.js'
+import {clearEssayPostsCache} from '../essay.js'
 import {blogMediaRequests, isIsoDate, newBlogPostObjects} from '../blog.js'
 
 export class GrampsjsViewNewBlogPost extends GrampsjsView {
@@ -183,6 +184,7 @@ export class GrampsjsViewNewBlogPost extends GrampsjsView {
           .gramps_id
         // discards the draft of the text, while this is the current page
         this._form.reset()
+        clearEssayPostsCache()
         fireEvent(this, 'nav', {path: `blog/${grampsId}`})
       } else if ('error' in data) {
         this.error = true
