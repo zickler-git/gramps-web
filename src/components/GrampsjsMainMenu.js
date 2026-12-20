@@ -13,6 +13,8 @@ import {
   mdiDna,
   mdiHome,
   mdiHomeOutline,
+  mdiBookOpenPageVariant,
+  mdiBookOpenPageVariantOutline,
   mdiImage,
   mdiImageOutline,
   mdiRss,
@@ -47,6 +49,7 @@ import './GrampsjsTooltip.js'
 const GROUPS = [
   [
     {id: 'home', href: '/', pages: ['home'], label: 'Home'},
+    {id: 'guide', href: '/guide', pages: ['guide'], label: 'Site Instruction'},
     {id: 'blog', href: '/blog', pages: ['blog'], label: 'Blog'},
     {id: 'tree', href: '/tree', pages: ['tree'], label: 'Family Tree'},
     {
@@ -94,6 +97,7 @@ const GROUPS = [
 // [outline, filled] icons; a single one where MDI has no outline variant
 const ICONS = {
   home: [mdiHomeOutline, mdiHome],
+  guide: [mdiBookOpenPageVariantOutline, mdiBookOpenPageVariant],
   blog: [mdiRss],
   tree: [mdiFamilyTree],
   timeline: [mdiTimelineOutline, mdiTimeline],

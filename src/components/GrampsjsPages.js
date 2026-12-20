@@ -34,6 +34,7 @@ import '../views/GrampsjsViewBlogPost.js'
 import '../views/GrampsjsViewNotificationLog.js'
 import '../views/GrampsjsViewCitation.js'
 import '../views/GrampsjsViewDashboard.js'
+import '../views/GrampsjsViewSiteGuide.js'
 import '../views/GrampsjsViewRepository.js'
 import '../views/GrampsjsViewNote.js'
 import '../views/GrampsjsViewMedia.js'
@@ -138,6 +139,11 @@ class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
         .homePersonMissing=${this.homePersonMissing}
         .homePersonGrampsId=${this.settings.homePerson ?? ''}
       ></grampsjs-view-dashboard>
+      <grampsjs-view-site-guide
+        class="page"
+        ?active=${this.appState.path.page === 'guide'}
+        .appState="${this.appState}"
+      ></grampsjs-view-site-guide>
       <grampsjs-view-blog
         class="page"
         ?active=${this.appState.path.page === 'blog' &&

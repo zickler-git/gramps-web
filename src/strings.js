@@ -251,6 +251,7 @@ export const grampsStrings = [
   'Confirmation',
   'Connector',
   'Content',
+  'Contents',
   'Could not open file: %s',
   'Count',
   'Country',

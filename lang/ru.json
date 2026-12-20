@@ -587,5 +587,6 @@
     "Latin form of the name": "Латинская форма названия",
     "Shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Её видят читатели, которые не читают кириллицу. Без неё название транслитерируется автоматически.",
     "Latin form": "Латинская форма",
-    "A name of the type \"Latin form\" is shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Имя с типом «Латинская форма» видят читатели, которые не читают кириллицу. Без него имя транслитерируется автоматически."
+    "A name of the type \"Latin form\" is shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Имя с типом «Латинская форма» видят читатели, которые не читают кириллицу. Без него имя транслитерируется автоматически.",
+    "Site Instruction": "Инструкция сайта"
 }
