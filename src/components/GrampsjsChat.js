@@ -17,6 +17,7 @@ import {
 } from '../api.js'
 import {stripChatHistoryRaw} from '../chatHistory.js'
 import {chatVisionAvailable} from '../chatImages.js'
+import {chatNotice} from '../chatNotice.js'
 import {markProposalsReported, previousProposalStatus} from '../chatProposal.js'
 import {fireEvent, makeHandle, taskErrorMessage} from '../util.js'
 import {APP_VERSION} from '../version.js'
@@ -65,6 +66,14 @@ class GrampsjsChat extends GrampsjsAppStateMixin(LitElement) {
         .prompt {
           padding: 10px;
           flex-shrink: 0;
+        }
+
+        .notice {
+          margin: -4px 16px 6px 16px;
+          font-size: 12.5px;
+          line-height: 1.45;
+          text-align: center;
+          color: var(--grampsjs-text-secondary-color);
         }
 
         .loading {
@@ -200,6 +209,12 @@ class GrampsjsChat extends GrampsjsAppStateMixin(LitElement) {
               .appState="${this.appState}"
             ></grampsjs-chat-prompt>
           </div>
+          <p class="notice">
+            ${chatNotice(
+              this.appState.i18n?.lang,
+              this.appState.frontendConfig?.chatModel
+            )}
+          </p>
         </div>
       </div>
     `
