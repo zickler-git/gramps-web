@@ -4,6 +4,7 @@ import {GrampsjsConnectedComponent} from '../components/GrampsjsConnectedCompone
 import '../components/GrampsjsSearchResultList.js'
 import '../components/GrampsjsBlogCarousel.js'
 import {blogRules, sortBlogPosts} from '../blog.js'
+import {withEssayCovers} from '../essay.js'
 
 // how many of the latest posts the carousel shows
 export const CAROUSEL_POST_COUNT = 5
@@ -107,7 +108,12 @@ export class GrampsjsViewRecentBlogPosts extends GrampsjsConnectedComponent {
     }
     // the API returns the posts in its own order
     const byHandle = new Map((data.data ?? []).map(post => [post.handle, post]))
-    this._setData(handles.map(handle => byHandle.get(handle)).filter(Boolean))
+    this._setData(
+      await withEssayCovers(
+        this.appState,
+        handles.map(handle => byHandle.get(handle)).filter(Boolean)
+      )
+    )
   }
 
   _setData(data) {

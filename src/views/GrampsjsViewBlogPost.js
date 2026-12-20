@@ -58,6 +58,42 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     this._boundDisableEditMode = this._disableEditMode.bind(this)
     this._boundHandleSave = this._handleSave.bind(this)
     this._boundDeleteSelf = this._deleteSelf.bind(this)
+    // where the post was read when the reader left it, as {grampsId, y}
+    this._readingPosition = null
+    this._poppedAt = 0
+    this._boundSavePosition = this._savePosition.bind(this)
+    this._boundPopState = () => {
+      this._poppedAt = Date.now()
+    }
+  }
+
+  // A click may lead to another page, e.g. a person in the essay: the
+  // position is kept so that going back returns to it
+  _savePosition() {
+    if (this.active) {
+      this._readingPosition = {grampsId: this.grampsId, y: window.scrollY}
+    }
+  }
+
+  // Back to the post (the browser's back button), which loads it again: its
+  // page is shown at the position it was left at. The browser can't restore
+  // it itself, as the post is still loading then.
+  async _restorePosition() {
+    const position = this._readingPosition
+    if (
+      !position ||
+      position.grampsId !== this.grampsId ||
+      Date.now() - this._poppedAt > 5000
+    ) {
+      return
+    }
+    // only once per going back
+    this._poppedAt = 0
+    await this.updateComplete
+    const scroll = () => window.scrollTo(0, position.y)
+    requestAnimationFrame(scroll)
+    // once the images above have their size
+    setTimeout(scroll, 300)
   }
 
   get canEdit() {
@@ -315,6 +351,8 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     window.addEventListener('edit-mode:off', this._boundDisableEditMode)
     window.addEventListener('edit-mode:save', this._boundHandleSave)
     window.addEventListener('edit-mode:delete', this._boundDeleteSelf)
+    window.addEventListener('click', this._boundSavePosition, true)
+    window.addEventListener('popstate', this._boundPopState)
   }
 
   disconnectedCallback() {
@@ -322,6 +360,8 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     window.removeEventListener('edit-mode:off', this._boundDisableEditMode)
     window.removeEventListener('edit-mode:save', this._boundHandleSave)
     window.removeEventListener('edit-mode:delete', this._boundDeleteSelf)
+    window.removeEventListener('click', this._boundSavePosition, true)
+    window.removeEventListener('popstate', this._boundPopState)
     super.disconnectedCallback()
   }
 
@@ -351,6 +391,8 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     }
     this.loading = false
     this._firstLoaded = true
+    // going back to the post loads it again
+    this._restorePosition()
   }
 }
 

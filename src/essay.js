@@ -16,6 +16,7 @@ import {Marked, Renderer} from 'marked'
 import DOMPurify from 'dompurify'
 
 import {openExternalLinkInNewTab} from './markdown.js'
+import {blogPostNote} from './blog.js'
 
 // the object types a reference can link to, with their API endpoints
 export const ESSAY_OBJECT_TYPES = {
@@ -388,4 +389,64 @@ export async function fetchEssayObjects(appState, markdown) {
     })
   )
   return Object.fromEntries(results.flat())
+}
+
+// The Gramps ID of the first media image of the essay, or ''
+export function essayFirstImageId(markdown) {
+  let id = ''
+  const lexer = new Marked({extensions: [refExtension]})
+  lexer.walkTokens(lexer.lexer(markdown ?? ''), token => {
+    if (!id && token.type === 'image') {
+      id = MEDIA_HREF.exec(token.href)?.[1] ?? ''
+    }
+  })
+  return id
+}
+
+// The posts, where a post has no media of its own but its essay shows an
+// image, with that image as `essayCover`: {handle, mime, checksum}. The
+// posts need their extended notes.
+export async function withEssayCovers(appState, posts) {
+  const ids = new Map()
+  for (const post of posts) {
+    if (!post.media_list?.length) {
+      const id = essayFirstImageId(blogPostNote(post)?.text?.string)
+      if (id) {
+        ids.set(post.handle, id)
+      }
+    }
+  }
+  if (ids.size === 0) {
+    return posts
+  }
+  const rules = {
+    function: 'or',
+    rules: [...new Set(ids.values())].map(id => ({
+      name: 'HasIdOf',
+      values: [id],
+    })),
+  }
+  const data = await appState.apiGet(
+    `/api/media/?rules=${encodeURIComponent(
+      JSON.stringify(rules)
+    )}&keys=handle,gramps_id,mime,checksum`
+  )
+  const media = new Map(
+    (data?.data ?? [])
+      .filter(obj => obj.mime?.startsWith('image'))
+      .map(obj => [obj.gramps_id, obj])
+  )
+  return posts.map(post => {
+    const obj = media.get(ids.get(post.handle))
+    return obj
+      ? {
+          ...post,
+          essayCover: {
+            handle: obj.handle,
+            mime: obj.mime,
+            checksum: obj.checksum,
+          },
+        }
+      : post
+  })
 }

@@ -1,10 +1,12 @@
-import {describe, it, expect} from 'vitest'
+import {describe, it, expect, vi} from 'vitest'
 import {
+  essayFirstImageId,
   essayMarkup,
   essayPlainText,
   essayReferences,
   headingSlug,
   objectLabel,
+  withEssayCovers,
 } from '../../src/essay.js'
 
 const objects = {
@@ -147,5 +149,51 @@ describe('objectLabel', () => {
       })
     ).toBe('Герш Явлінський і Хиня')
     expect(objectLabel('source', {title: 'Метрики'})).toBe('Метрики')
+  })
+})
+
+describe('essay covers', () => {
+  const post = (handle, text, mediaList = []) => ({
+    handle,
+    media_list: mediaList,
+    note_list: ['n'],
+    extended: {notes: [{handle: 'n', text: {string: text}}]},
+  })
+
+  it('finds the first media image of the essay', () => {
+    expect(
+      essayFirstImageId('Текст\n\n![a](https://x/y.jpg) ![b](media:O2)')
+    ).toBe('O2')
+    expect(essayFirstImageId('Без фото')).toBe('')
+  })
+
+  it('adds the first image to posts without media of their own', async () => {
+    const posts = [
+      post('a', '![x](media:O1)'),
+      post('b', '![x](media:O2)', [{ref: 'own'}]),
+      post('c', 'Без фото'),
+    ]
+    const apiGet = vi.fn().mockResolvedValue({
+      data: [
+        {handle: 'h1', gramps_id: 'O1', mime: 'image/jpeg', checksum: 'c'},
+      ],
+    })
+    const result = await withEssayCovers({apiGet}, posts)
+    expect(apiGet).toHaveBeenCalledOnce()
+    expect(decodeURIComponent(apiGet.mock.calls[0][0])).toContain('"O1"')
+    expect(result[0].essayCover).toEqual({
+      handle: 'h1',
+      mime: 'image/jpeg',
+      checksum: 'c',
+    })
+    expect(result[1]).toBe(posts[1])
+    expect(result[2]).toBe(posts[2])
+  })
+
+  it('makes no request without essay images', async () => {
+    const apiGet = vi.fn()
+    const posts = [post('c', 'Без фото')]
+    expect(await withEssayCovers({apiGet}, posts)).toBe(posts)
+    expect(apiGet).not.toHaveBeenCalled()
   })
 })

@@ -83,7 +83,9 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
         <h3>${this.data.title}</h3>
         <div id="content">
           <div id="note">${this.getPreviewText()}</div>
-          ${this.data?.media_list?.length ? this._renderImage() : ''}
+          ${this.data?.media_list?.length || this.data?.essayCover
+            ? this._renderImage()
+            : ''}
         </div>
         <div class="clear"></div>
         <div id="date">
@@ -107,8 +109,11 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _renderImage() {
-    const ref = this.data.media_list[0]
-    const obj = this.data.extended.media[0]
+    // the post's own image, else the first image of its essay
+    const ref = this.data.media_list?.[0] ?? {}
+    const obj = this.data.media_list?.length
+      ? this.data.extended.media[0]
+      : this.data.essayCover
     return html`
       <div id="image">
         <grampsjs-img

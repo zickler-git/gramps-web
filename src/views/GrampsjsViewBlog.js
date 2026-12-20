@@ -21,6 +21,7 @@ import {
   sortBlogPosts,
 } from '../blog.js'
 import {fetchAllTags} from '../tags.js'
+import {withEssayCovers} from '../essay.js'
 
 // the tag bar shows this many rows of tags until it is expanded
 const TAG_ROWS = 2
@@ -359,7 +360,10 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
     const byHandle = Object.fromEntries(
       (data.data ?? []).map(source => [source.handle, source])
     )
-    return posts.map(post => byHandle[post.handle]).filter(Boolean)
+    return withEssayCovers(
+      this.appState,
+      posts.map(post => byHandle[post.handle]).filter(Boolean)
+    )
   }
 }
 

@@ -27,7 +27,7 @@ export function blogExcerpt(source, length = 160) {
 }
 
 // The cover of a post: its first media object that is an image, with the
-// crop of its reference, or null
+// crop of its reference, else the first image of its essay, or null
 export function blogCover(source) {
   const media = source?.extended?.media ?? []
   const refs = source?.media_list ?? []
@@ -37,7 +37,7 @@ export function blogCover(source) {
       return {obj, rect: ref.rect ?? []}
     }
   }
-  return null
+  return source?.essayCover ? {obj: source.essayCover, rect: []} : null
 }
 
 export class GrampsjsBlogCarousel extends GrampsjsAppStateMixin(LitElement) {
