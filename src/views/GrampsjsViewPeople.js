@@ -17,6 +17,7 @@ import {
   yearsFilter,
 } from '../filterDefinitions.js'
 import {localizePlaceText} from '../placeNames.js'
+import {readerProfile} from '../personName.js'
 
 export class GrampsjsViewPeople extends GrampsjsViewObjectsBase {
   constructor() {
@@ -66,10 +67,11 @@ export class GrampsjsViewPeople extends GrampsjsViewObjectsBase {
     const birthDate = row?.profile?.birth?.date
     const deathDate = row?.profile?.death?.date
     const age = row?.profile?.death?.age ?? ''
+    const profile = readerProfile({...row?.profile, handle: row.handle})
     return {
       grampsId: row.gramps_id,
-      surname: row?.profile?.name_surname,
-      given: row?.profile?.name_given,
+      surname: profile?.name_surname,
+      given: profile?.name_given,
       birth: birthDate,
       birthPlace: localizePlaceText(row?.profile?.birth?.place_name),
       death: deathDate,

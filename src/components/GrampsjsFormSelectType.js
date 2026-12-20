@@ -30,6 +30,8 @@ class GrampsjsFormSelectType extends GrampsjsAppStateMixin(LitElement) {
       noheading: {type: Boolean},
       required: {type: Boolean},
       excludedTypes: {type: Array},
+      // types offered besides the default and custom ones of the tree
+      extraTypes: {type: Array},
       defaultValue: {type: String},
       heading: {type: String},
       label: {type: String},
@@ -49,6 +51,7 @@ class GrampsjsFormSelectType extends GrampsjsAppStateMixin(LitElement) {
     this.noheading = false
     this.required = false
     this.excludedTypes = []
+    this.extraTypes = []
     this.defaultValue = 'General'
     this.heading = ''
     this.label = ''
@@ -226,8 +229,9 @@ class GrampsjsFormSelectType extends GrampsjsAppStateMixin(LitElement) {
       this.typeNameCustom || this.typeName in customTypesAll
         ? customTypesAll[this.typeNameCustom || this.typeName]
         : []
-    return defaultTypes
-      .concat(customTypes)
+    const known = defaultTypes.concat(customTypes)
+    return known
+      .concat(this.extraTypes.filter(t => !known.includes(t)))
       .filter(t => !this.excludedTypes.includes(t))
   }
 

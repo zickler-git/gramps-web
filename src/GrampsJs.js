@@ -83,6 +83,7 @@ import {
 } from './plugins/loader.js'
 import {CONSENT_STORAGE_KEY, getConsent} from './plugins/install.js'
 import {setPlaceIndex, setPlaceLanguage} from './placeNames.js'
+import {setLatinNames} from './personName.js'
 
 const MINIMUM_API_VERSION = '3.24.0'
 
@@ -806,8 +807,22 @@ export class GrampsJs extends LitElement {
         this._loadHomePersonInfo()
         this._loadLinkedPerson()
         this._loadPlaceNames()
+        this._loadLatinNames()
       }
     })
+  }
+
+  // The Latin forms of people's names, to show them in the reader's script
+  // (see personName.js); views render again once they are loaded
+  async _loadLatinNames() {
+    const data = await this.appState.apiGet(
+      '/api/people/?keys=handle,gramps_id,alternate_names'
+    )
+    if (!('data' in data)) {
+      return
+    }
+    setLatinNames(data.data)
+    this._updateAppState({latinNames: (this.appState.latinNames ?? 0) + 1})
   }
 
   // The names of all places, to show them in the reader's script (see

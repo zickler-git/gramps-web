@@ -18,6 +18,7 @@ import DOMPurify from 'dompurify'
 import {openExternalLinkInNewTab} from './markdown.js'
 import {blogPostNote, blogRules, sortBlogPosts} from './blog.js'
 import {localizePlaceText, localizedPlaceName} from './placeNames.js'
+import {readerProfile} from './personName.js'
 
 // the object types a reference can link to, with their API endpoints
 export const ESSAY_OBJECT_TYPES = {
@@ -334,11 +335,13 @@ export function essayPlainText(markdown, objects = {}) {
 // The label of an object from the API with its profile
 export function objectLabel(type, obj) {
   const profile = obj?.profile ?? {}
-  const personName = p =>
-    [p?.name_given, p?.name_surname].filter(Boolean).join(' ')
+  const personName = p => {
+    const reader = readerProfile(p)
+    return [reader?.name_given, reader?.name_surname].filter(Boolean).join(' ')
+  }
   switch (type) {
     case 'person':
-      return personName(profile)
+      return personName({...profile, handle: obj?.handle})
     case 'family':
       return [personName(profile.father), personName(profile.mother)]
         .filter(Boolean)

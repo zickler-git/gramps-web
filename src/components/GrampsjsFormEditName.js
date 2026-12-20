@@ -2,13 +2,14 @@
 Form for adding a new event reference
 */
 
-import {html} from 'lit'
+import {css, html} from 'lit'
 
 import './GrampsjsFormName.js'
 import './GrampsjsFormSelectType.js'
 import './GrampsjsFormSelectObjectList.js'
 
 import {GrampsjsObjectForm} from './GrampsjsObjectForm.js'
+import {LATIN_NAME_TYPE} from '../personName.js'
 
 class GrampsjsFormEditName extends GrampsjsObjectForm {
   static get properties() {
@@ -18,6 +19,19 @@ class GrampsjsFormEditName extends GrampsjsObjectForm {
       // then show as "Private"
       primary: {type: Boolean},
     }
+  }
+
+  static get styles() {
+    return [
+      super.styles,
+      css`
+        p.hint {
+          font-size: 13px;
+          color: var(--grampsjs-body-font-color-60);
+          margin: 4px 0 12px;
+        }
+      `,
+    ]
   }
 
   constructor() {
@@ -36,10 +50,16 @@ class GrampsjsFormEditName extends GrampsjsObjectForm {
         .appState="${this.appState}"
         typeName="name_types"
         defaultValue="Birth Name"
+        .extraTypes="${[LATIN_NAME_TYPE]}"
         value=${this.data?.type?.string || this.data?.type || null}
         @formdata:changed="${this._handleFormData}"
       >
       </grampsjs-form-select-type>
+      <p class="hint">
+        ${this._(
+          'A name of the type "Latin form" is shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.'
+        )}
+      </p>
 
       <grampsjs-form-name
         origintype

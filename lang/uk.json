@@ -303,5 +303,7 @@
     "Machine translation, not reviewed by a person": "Машинний переклад, людина його ще не перевіряла",
     "Mark as reviewed": "Позначити як перевірений",
     "Latin form of the name": "Латинська форма назви",
-    "Shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Її бачать читачі, які не читають кирилицю. Без неї назву транслітерують автоматично."
+    "Shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Її бачать читачі, які не читають кирилицю. Без неї назву транслітерують автоматично.",
+    "Latin form": "Латинська форма",
+    "A name of the type \"Latin form\" is shown to readers who do not read Cyrillic. Without it, the name is transliterated automatically.": "Ім'я з типом «Латинська форма» бачать читачі, які не читають кирилицю. Без нього ім'я транслітерують автоматично."
 }

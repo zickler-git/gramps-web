@@ -6,7 +6,7 @@ import {scaleSequential} from 'd3-scale'
 import {interpolateWarm} from 'd3-scale-chromatic'
 import {getThumbnailUrl, getThumbnailUrlCropped} from '../api.js'
 import {chartNameDisplayFormat, normalizeRect} from '../util.js'
-import {personProfileName} from '../personName.js'
+import {personProfileName, readerProfile} from '../personName.js'
 
 // Returns the name of a person profile in a chart name display format
 export function formatChartName(profile, nameDisplayFormat) {
@@ -43,9 +43,12 @@ export function chartTransitionDuration(duration = 400) {
 // may not have been fetched, with the path `id` and the generation `depth`
 const treeNode = (graph, handle, id, depth) => {
   const person = graph.person(handle) ?? {}
+  const profile = person?.profile
+    ? readerProfile({...person.profile, handle: person.handle})
+    : null
   return {
-    name_given: person?.profile ? person?.profile?.name_given : null,
-    name_surname: person?.profile ? person?.profile?.name_surname : null,
+    name_given: profile ? profile.name_given : null,
+    name_surname: profile ? profile.name_surname : null,
     id,
     depth,
     person,

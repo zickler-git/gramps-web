@@ -12,6 +12,7 @@ import {invertFrame, placeArc, relateFanLayouts} from './layout/fanLayout.js'
 import {categoricalColors, categoricalOther, chartPalette} from './palette.js'
 import {LegendCategorical, LegendColorBar, isHoverDevice} from './util.js'
 import {chartNameDisplayFormat, fireEvent} from '../util.js'
+import {readerProfile} from '../personName.js'
 
 // Values by which the arcs can be coloured. `fct` returns the value of a
 // person, and `type` says how values are mapped to colours.
@@ -609,7 +610,8 @@ function appendNames(cells, {nameDisplayFormat, palette, padding}) {
   }
 
   const centre = cells.filter(d => d.generation === 0)
-  const profile = d => d.person.profile
+  const profile = d =>
+    readerProfile({...d.person.profile, handle: d.person.handle})
   centre
     .append('text')
     .style('fill', palette.fanText)

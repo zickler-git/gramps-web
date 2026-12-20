@@ -7,6 +7,7 @@ import {
 import {chartPalette} from './palette.js'
 import {isHoverDevice} from './util.js'
 import {SYMBOL_SETS, SYMBOL_SET_DEFAULT} from '../symbols.js'
+import {readerNamesKey, readerProfile} from '../personName.js'
 
 // Pattern ids must be unique in the document, and the same person can be
 // shown in several cards
@@ -108,7 +109,12 @@ export function appendPersonCard(
       .attr('font-weight', line.weight)
       .attr('fill', palette.text)
       .attr('paint-order', 'stroke')
-      .text(d => clipString(line.text(profile(d)), boxWidth - textPadding(d)))
+      .text(d =>
+        clipString(
+          line.text(readerProfile(profile(d))),
+          boxWidth - textPadding(d)
+        )
+      )
   })
 
   nodes
@@ -218,6 +224,7 @@ export function drawChangedCards(
   nodes.each(function (d) {
     const inputs = {
       person: d.person,
+      names: readerNamesKey(),
       imageUrl: getImageUrl(d),
       nameDisplayFormat,
       birthSymbol,
