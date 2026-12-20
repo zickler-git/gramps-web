@@ -132,7 +132,7 @@ A person's page is where everything about them is gathered. At the top: the name
 
 ## 7. The Assistant
 
-The Assistant (menu "Assistant") is Claude, an artificial-intelligence model by Anthropic. It looks for the answer to your question in our tree and replies in the language of the question, with links to people, events and places.
+The Assistant (menu "AI Assistant") is Claude, an artificial-intelligence model by Anthropic. It looks for the answer to your question in our tree and replies in the language of the question, with links to people, events and places.
 
 **It can:**
 

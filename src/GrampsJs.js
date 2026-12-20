@@ -363,7 +363,7 @@ export class GrampsJs extends LitElement {
                 <dd>${this._('Media')}</dd>
                 ${this.canUseChat
                   ? html`<dt><span>g</span> <span>a</span></dt>
-                      <dd>${this._('Assistant')}</dd>`
+                      <dd>${this._('AI Assistant')}</dd>`
                   : ''}
                 <dt><span>g</span> <span>r</span></dt>
                 <dd>${this._('History')}</dd>

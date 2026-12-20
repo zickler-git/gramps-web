@@ -131,7 +131,7 @@ Na stronie osoby zebrane jest wszystko o niej. U góry: imię, lata życia i „
 
 ## 7. Asystent
 
-Asystent (menu „Assistant”) to Claude, model sztucznej inteligencji firmy Anthropic. Szuka odpowiedzi na Twoje pytanie w naszym drzewie i odpowiada w języku pytania, z odnośnikami do osób, wydarzeń i miejsc.
+Asystent (menu „Asystent AI”) to Claude, model sztucznej inteligencji firmy Anthropic. Szuka odpowiedzi na Twoje pytanie w naszym drzewie i odpowiada w języku pytania, z odnośnikami do osób, wydarzeń i miejsc.
 
 **Potrafi:**
 

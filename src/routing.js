@@ -117,7 +117,7 @@ export const PAGE_TITLES = {
   'dna-matches': 'DNA matches',
   'dna-chromosome': 'Chromosome Browser',
   ydna: 'Y-DNA',
-  chat: 'Assistant',
+  chat: 'AI Assistant',
   recent: 'History',
   bookmarks: '_Bookmarks',
   tasks: 'Tasks',

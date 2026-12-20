@@ -67,7 +67,7 @@ const GROUPS = [
     },
     {id: 'lists', href: '/people', pages: LISTS_PAGES, label: 'Lists'},
     {id: 'media', href: '/medialist', pages: ['medialist'], label: 'Media'},
-    {id: 'chat', href: '/chat', pages: ['chat'], label: 'Assistant'},
+    {id: 'chat', href: '/chat', pages: ['chat'], label: 'AI Assistant'},
   ],
   [
     {id: 'recent', href: '/recent', pages: ['recent'], label: 'History'},

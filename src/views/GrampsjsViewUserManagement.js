@@ -152,7 +152,7 @@ export class GrampsjsViewUserManagement extends GrampsjsStaleDataMixin(
         : ''}
       ${this.dbInfo?.server?.chat
         ? html`<grampsjs-collapsible-section
-            heading="${this._('Assistant')}"
+            heading="${this._('AI Assistant')}"
             description="${this._('Who may use AI features')}"
           >
             <grampsjs-chat-permissions

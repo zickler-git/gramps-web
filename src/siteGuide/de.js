@@ -132,7 +132,7 @@ Auf der Seite einer Person ist alles über sie gesammelt. Oben: Name, Lebensjahr
 
 ## 7. Der Assistent
 
-Der Assistent (Menü „Assistent“) ist Claude, ein KI-Modell von Anthropic. Er sucht die Antwort auf Ihre Frage in unserem Stammbaum und antwortet in der Sprache der Frage, mit Links zu Personen, Ereignissen und Orten.
+Der Assistent (Menü „KI-Assistent“) ist Claude, ein KI-Modell von Anthropic. Er sucht die Antwort auf Ihre Frage in unserem Stammbaum und antwortet in der Sprache der Frage, mit Links zu Personen, Ereignissen und Orten.
 
 **Er kann:**
 
