@@ -3,6 +3,17 @@ import {html as staticHtml, unsafeStatic} from 'lit/static-html.js'
 
 import '@material/web/button/text-button'
 import '@material/web/button/filled-tonal-button.js'
+import '@material/web/iconbutton/icon-button.js'
+
+import {
+  mdiArrowDown,
+  mdiArrowLeft,
+  mdiArrowRight,
+  mdiArrowUp,
+  mdiEye,
+  mdiEyeOff,
+  mdiViewDashboardEdit,
+} from '@mdi/js'
 
 import {GrampsjsView} from './GrampsjsView.js'
 import './GrampsjsViewRecentlyChanged.js'
@@ -13,13 +24,36 @@ import '../components/GrampsjsStatistics.js'
 import '../components/GrampsjsConnectedNote.js'
 import '../components/GrampsjsImg.js'
 import '../components/GrampsjsGetStarted.js'
+import '../components/GrampsjsIcon.js'
 import {
   TREE_CONFIG_HOME_PAGE_NOTE,
   TREE_CONFIG_HOME_PAGE_IMAGE,
   getTreeName,
 } from '../api.js'
-import {treeIsEmpty} from '../util.js'
+import {fireEvent, treeIsEmpty} from '../util.js'
 import {getCards} from '../plugins/registry.js'
+import {
+  DASHBOARD_COLUMNS,
+  DEFAULT_DASHBOARD_LAYOUT,
+  TREE_CONFIG_DASHBOARD_LAYOUT,
+  findSection,
+  getDashboardLayout,
+  moveSectionInColumn,
+  moveSectionToColumn,
+  normalizeDashboardLayout,
+  toggleSectionHidden,
+} from '../dashboardLayout.js'
+
+// the names shown for the sections while the layout is edited
+const SECTION_LABELS = {
+  getStarted: 'Get started',
+  homePerson: 'Home Person',
+  anniversaries: 'Anniversaries',
+  recentlyChanged: 'Recently changed',
+  recentBlog: 'Blog',
+  statistics: 'Statistics',
+  plugins: 'Plugins',
+}
 
 export class GrampsjsViewDashboard extends GrampsjsView {
   static get properties() {
@@ -28,6 +62,9 @@ export class GrampsjsViewDashboard extends GrampsjsView {
       homePersonDetails: {type: Object},
       homePersonMissing: {type: Boolean},
       homePersonGrampsId: {type: String},
+      _editing: {state: true},
+      _draftLayout: {state: true},
+      _saving: {state: true},
     }
   }
 
@@ -37,6 +74,9 @@ export class GrampsjsViewDashboard extends GrampsjsView {
     this.homePersonDetails = {}
     this.homePersonMissing = false
     this.homePersonGrampsId = ''
+    this._editing = false
+    this._draftLayout = null
+    this._saving = false
     this._handlePluginsChanged = () => this.requestUpdate()
   }
 
@@ -140,8 +180,10 @@ export class GrampsjsViewDashboard extends GrampsjsView {
           }
         }
 
-        /* each block on a panel in the light primary tint */
-        .column > div {
+        /* each block on a panel in the light primary tint; while the layout
+           is edited, the blocks sit inside an edit item */
+        .column > div,
+        .column > .edit-item > div {
           margin-bottom: 24px;
           /* lists bring their own 16px inset, which the title and other
              content match, so all start 24px from the panel's edge */
@@ -161,6 +203,52 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         /* a block that failed to load renders nothing; so does its panel */
         .column > div:has(> [error]) {
           display: none;
+        }
+
+        /* the bar to edit the layout, above the columns */
+        .layout-bar {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          align-items: center;
+          margin: 0 0 16px 0;
+        }
+
+        .layout-bar .hint {
+          margin-right: auto;
+          color: var(--grampsjs-body-font-color-60, inherit);
+          font-size: 14px;
+        }
+
+        .edit-item {
+          margin-bottom: 24px;
+          border: 2px dashed var(--md-sys-color-outline-variant, #ccc);
+          border-radius: 14px;
+          padding: 4px;
+        }
+
+        .edit-item > div {
+          margin-bottom: 0;
+          max-height: 220px;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        .edit-item.hidden > div {
+          opacity: 0.35;
+        }
+
+        .edit-toolbar {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          padding: 0 4px 4px 12px;
+          font-weight: 500;
+        }
+
+        .edit-toolbar .label {
+          flex: 1;
         }
 
         .buttons {
@@ -312,77 +400,243 @@ export class GrampsjsViewDashboard extends GrampsjsView {
     `
   }
 
+  // The content of each section by id, or '' when it has nothing to show.
+  // Each section brings its own panel <div>.
+  _renderSections() {
+    const counts = this.appState.dbInfo?.object_counts
+    return {
+      getStarted: this._renderGetStarted(),
+      homePerson:
+        counts?.people || this.homePersonGrampsId
+          ? html`
+              <div>
+                <grampsjs-home-person
+                  id="homeperson"
+                  .appState="${this.appState}"
+                  .homePersonDetails=${this.homePersonDetails}
+                  .homePersonMissing=${this.homePersonMissing}
+                  .homePersonGrampsId=${this.homePersonGrampsId}
+                >
+                </grampsjs-home-person>
+              </div>
+            `
+          : '',
+      anniversaries: counts?.events
+        ? html`
+            <div>
+              <grampsjs-view-anniversaries
+                id="anniversaries"
+                .appState="${this.appState}"
+              >
+              </grampsjs-view-anniversaries>
+            </div>
+          `
+        : '',
+      recentlyChanged: this._treeIsEmpty
+        ? ''
+        : html`
+            <div>
+              <grampsjs-view-recently-changed
+                id="recently-changed"
+                .appState="${this.appState}"
+              >
+              </grampsjs-view-recently-changed>
+            </div>
+          `,
+      recentBlog: this._treeIsEmpty
+        ? ''
+        : html`
+            <div>
+              <grampsjs-view-recent-blog-posts
+                id="recent-blog"
+                .appState="${this.appState}"
+              >
+              </grampsjs-view-recent-blog-posts>
+            </div>
+          `,
+      statistics: this._treeIsEmpty
+        ? ''
+        : html`
+            <div>
+              <grampsjs-statistics
+                .data="${this.dbInfo?.object_counts || {}}"
+                id="statistics"
+                .appState="${this.appState}"
+              >
+              </grampsjs-statistics>
+            </div>
+          `,
+      plugins: getCards().length ? this._renderPluginCards() : '',
+    }
+  }
+
+  get _layout() {
+    return this._editing && this._draftLayout
+      ? this._draftLayout
+      : getDashboardLayout(this.appState.treeConfig)
+  }
+
+  _renderColumn(column, layout, sections) {
+    return layout.columns[column].map(id => {
+      if (this._editing) {
+        // sections with nothing to show keep their place but are not
+        // offered for editing
+        return sections[id] ? this._renderEditItem(id, layout, sections) : ''
+      }
+      return layout.hidden.includes(id) ? '' : sections[id]
+    })
+  }
+
+  // A section while the layout is edited: its name and the buttons to move
+  // or hide it above a preview of its content
+  _renderEditItem(id, layout, sections) {
+    const content = sections[id]
+    const isShown = sectionId => !!sections[sectionId]
+    const {column} = findSection(layout, id)
+    const shownIds = layout.columns[column].filter(isShown)
+    const index = shownIds.indexOf(id)
+    const columnIndex = DASHBOARD_COLUMNS.indexOf(column)
+    const isHidden = layout.hidden.includes(id)
+    const label = this._(SECTION_LABELS[id] ?? id)
+    const button = (path, ariaLabel, disabled, handler) => html`
+      <md-icon-button
+        aria-label="${ariaLabel}"
+        title="${ariaLabel}"
+        ?disabled="${disabled}"
+        @click="${handler}"
+      >
+        <grampsjs-icon
+          path="${path}"
+          color="var(--md-sys-color-on-surface-variant)"
+        ></grampsjs-icon>
+      </md-icon-button>
+    `
+    return html`
+      <section class="edit-item ${isHidden ? 'hidden' : ''}">
+        <header class="edit-toolbar">
+          <span class="label">${label}</span>
+          ${button(mdiArrowUp, this._('Move up'), index === 0, () =>
+            this._updateDraft(moveSectionInColumn(layout, id, -1, isShown))
+          )}
+          ${button(
+            mdiArrowDown,
+            this._('Move down'),
+            index === shownIds.length - 1,
+            () => this._updateDraft(moveSectionInColumn(layout, id, 1, isShown))
+          )}
+          ${button(
+            mdiArrowLeft,
+            this._('Previous column'),
+            columnIndex === 0,
+            () => this._updateDraft(moveSectionToColumn(layout, id, -1))
+          )}
+          ${button(
+            mdiArrowRight,
+            this._('Next column'),
+            columnIndex === DASHBOARD_COLUMNS.length - 1,
+            () => this._updateDraft(moveSectionToColumn(layout, id, 1))
+          )}
+          ${button(
+            isHidden ? mdiEyeOff : mdiEye,
+            isHidden ? this._('Show') : this._('Hide'),
+            false,
+            () => this._updateDraft(toggleSectionHidden(layout, id))
+          )}
+        </header>
+        ${content}
+      </section>
+    `
+  }
+
+  _renderLayoutBar() {
+    if (!this.appState.permissions?.canEditTree) {
+      return ''
+    }
+    if (!this._editing) {
+      return html`
+        <div class="layout-bar">
+          <md-text-button @click="${this._startEditing}">
+            <grampsjs-icon
+              slot="icon"
+              path="${mdiViewDashboardEdit}"
+              color="var(--md-sys-color-primary)"
+            ></grampsjs-icon>
+            ${this._('Customize home page')}
+          </md-text-button>
+        </div>
+      `
+    }
+    return html`
+      <div class="layout-bar">
+        <span class="hint"
+          >${this._(
+            'The layout is shared by everyone who uses this tree.'
+          )}</span
+        >
+        <md-text-button @click="${this._resetDraft}" ?disabled="${this._saving}"
+          >${this._('Reset to default')}</md-text-button
+        >
+        <md-text-button
+          @click="${this._cancelEditing}"
+          ?disabled="${this._saving}"
+          >${this._('Cancel')}</md-text-button
+        >
+        <md-filled-tonal-button
+          @click="${this._saveLayout}"
+          ?disabled="${this._saving}"
+          >${this._('Save')}</md-filled-tonal-button
+        >
+      </div>
+    `
+  }
+
+  _startEditing() {
+    this._draftLayout = getDashboardLayout(this.appState.treeConfig)
+    this._editing = true
+  }
+
+  _updateDraft(layout) {
+    this._draftLayout = layout
+  }
+
+  _resetDraft() {
+    this._draftLayout = normalizeDashboardLayout(DEFAULT_DASHBOARD_LAYOUT)
+  }
+
+  _cancelEditing() {
+    this._editing = false
+    this._draftLayout = null
+  }
+
+  async _saveLayout() {
+    this._saving = true
+    const data = await this.appState.updateTreeConfig({
+      [TREE_CONFIG_DASHBOARD_LAYOUT]: this._draftLayout,
+    })
+    this._saving = false
+    if (data && 'error' in data) {
+      fireEvent(this, 'grampsjs:error', {message: data.error})
+      return
+    }
+    this._cancelEditing()
+  }
+
   renderContent() {
     const treeName = getTreeName(this.appState)
+    const layout = this._layout
+    const sections = this._renderSections()
     return html`
       <div class="dashboard-container">
         <div class="dashboard">
-          ${this._renderWelcome(treeName)}
+          ${this._renderWelcome(treeName)} ${this._renderLayoutBar()}
           <div class="columns">
-            <div class="column first">
-              ${this._renderGetStarted()}
-              ${this.appState.dbInfo?.object_counts?.people ||
-              this.homePersonGrampsId
-                ? html`
-                    <div>
-                      <grampsjs-home-person
-                        id="homeperson"
-                        .appState="${this.appState}"
-                        .homePersonDetails=${this.homePersonDetails}
-                        .homePersonMissing=${this.homePersonMissing}
-                        .homePersonGrampsId=${this.homePersonGrampsId}
-                      >
-                      </grampsjs-home-person>
-                    </div>
-                  `
-                : ''}
-              ${this.appState.dbInfo?.object_counts?.events
-                ? html`
-                    <div>
-                      <grampsjs-view-anniversaries
-                        id="anniversaries"
-                        .appState="${this.appState}"
-                      >
-                      </grampsjs-view-anniversaries>
-                    </div>
-                  `
-                : ''}
-            </div>
-            <div class="column second">
-              ${this._treeIsEmpty
-                ? ''
-                : html`
-                    <div>
-                      <grampsjs-view-recently-changed
-                        id="recently-changed"
-                        .appState="${this.appState}"
-                      >
-                      </grampsjs-view-recently-changed>
-                    </div>
-                  `}
-            </div>
-            <div class="column third">
-              ${this._treeIsEmpty
-                ? ''
-                : html`
-                    <div>
-                      <grampsjs-view-recent-blog-posts
-                        id="recent-blog"
-                        .appState="${this.appState}"
-                      >
-                      </grampsjs-view-recent-blog-posts>
-                    </div>
-                    <div>
-                      <grampsjs-statistics
-                        .data="${this.dbInfo?.object_counts || {}}"
-                        id="statistics"
-                        .appState="${this.appState}"
-                      >
-                      </grampsjs-statistics>
-                    </div>
-                  `}
-              ${this._renderPluginCards()}
-            </div>
+            ${DASHBOARD_COLUMNS.map(
+              column => html`
+                <div class="column ${column}">
+                  ${this._renderColumn(column, layout, sections)}
+                </div>
+              `
+            )}
           </div>
         </div>
       </div>
