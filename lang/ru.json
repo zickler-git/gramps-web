@@ -571,5 +571,14 @@
     "The information below applies to this media object for this citation.": "Информация ниже относится к этому медиаобъекту для данной цитаты.",
     "Send welcome e-mail": "Отправить приветственное письмо",
     "Welcome e-mail sent": "Приветственное письмо отправлено",
-    "All users": "Все пользователи"
+    "All users": "Все пользователи",
+    "Translations": "Переводы",
+    "Language of the original": "Язык оригинала",
+    "Add translation": "Добавить перевод",
+    "Add": "Добавить",
+    "Translate with Claude": "Перевести с Claude",
+    "Translating…": "Перевожу…",
+    "Remove translation": "Удалить перевод",
+    "Translation failed": "Не удалось перевести",
+    "Original": "Оригинал"
 }

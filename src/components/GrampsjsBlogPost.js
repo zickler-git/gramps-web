@@ -8,7 +8,12 @@ import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {mdiPrinterOutline} from '@mdi/js'
 import '@material/web/button/text-button.js'
 import './GrampsjsIcon.js'
-import {formatBlogPostDate} from '../blog.js'
+import {blogPostNote, formatBlogPostDate} from '../blog.js'
+import {
+  languageName,
+  postVersions,
+  versionForLanguage,
+} from '../blogTranslations.js'
 import './GrampsjsEssay.js'
 
 export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
@@ -44,6 +49,30 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
         article {
           margin: 0 auto 4em auto;
           max-width: 46rem;
+        }
+
+        .languages {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin: 0.5em 0 0 0;
+        }
+
+        .language {
+          font: inherit;
+          font-size: 13px;
+          padding: 4px 12px;
+          border-radius: 16px;
+          border: 1px solid var(--grampsjs-color-shade-200, #ccc);
+          background: transparent;
+          color: var(--grampsjs-text-secondary-color);
+          cursor: pointer;
+        }
+
+        .language.current {
+          background: var(--md-sys-color-secondary-container);
+          color: var(--md-sys-color-on-secondary-container);
+          border-color: transparent;
         }
 
         .date {
@@ -101,6 +130,8 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
       source: {type: Object},
       note: {type: Object},
       _objects: {type: Object},
+      // the language the reader chose, null for the interface language
+      _lang: {type: String},
     }
   }
 
@@ -110,15 +141,66 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     this.note = {}
     // the objects the essay refers to
     this._objects = {}
+    this._lang = null
+  }
+
+  willUpdate(changed) {
+    if (
+      changed.has('source') &&
+      changed.get('source')?.handle !== this.source?.handle
+    ) {
+      this._lang = null
+    }
+  }
+
+  get _versions() {
+    return postVersions(this.source, blogPostNote(this.source) ?? this.note)
+  }
+
+  // the version shown, out of the versions of the post
+  _currentVersion(versions) {
+    if (this._lang !== null) {
+      const chosen = versions.find(v => v.lang === this._lang)
+      if (chosen) {
+        return chosen
+      }
+    }
+    return versionForLanguage(versions, this.appState?.i18n?.lang)
+  }
+
+  // The languages of the post to choose from, when it has translations
+  _renderLanguages(versions, current) {
+    if (versions.length < 2) {
+      return ''
+    }
+    return html`
+      <div class="languages no-print" role="group">
+        ${versions.map(
+          v => html`<button
+            class="language ${v === current ? 'current' : ''}"
+            lang="${v.lang || ''}"
+            aria-pressed="${v === current}"
+            @click="${() => {
+              this._lang = v.lang
+            }}"
+          >
+            ${v.lang ? languageName(v.lang, v.lang) : this._('Original')}
+          </button>`
+        )}
+      </div>
+    `
   }
 
   render() {
     if (Object.keys(this.source).length === 0) {
       return html``
     }
+    const versions = this._versions
+    const version = this._currentVersion(versions)
     return html`
-      <article>
-        <h1>${this.source.title}</h1>
+      <article lang="${version.lang || ''}">
+        ${this._renderLanguages(versions, version)}
+        <h1>${version.title}</h1>
         <div class="date">
           <span>
             ${[
@@ -141,7 +223,7 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
           ? html`<div id="image">${this._renderImage()}</div>`
           : ''}
         <grampsjs-essay
-          .markdown="${this.note?.text?.string ?? ''}"
+          .markdown="${version.markdown}"
           .appState="${this.appState}"
           @essay:objects="${this._handleEssayObjects}"
         ></grampsjs-essay>

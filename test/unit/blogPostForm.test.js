@@ -60,6 +60,8 @@ describe('blog post form: initial values', () => {
       media_updates: [],
       tag_list: ['blog-tag'],
       private: true,
+      language: '',
+      translations: [],
     })
     expect(form.valid).toBe(true)
   })

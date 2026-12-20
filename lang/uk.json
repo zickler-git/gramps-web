@@ -289,5 +289,14 @@
     "App title": "Назва застосунку",
     "Theme colors": "Кольори теми",
     "Primary color": "Головний колір",
-    "Accent color": "Акцентний колір"
+    "Accent color": "Акцентний колір",
+    "Translations": "Переклади",
+    "Language of the original": "Мова оригіналу",
+    "Add translation": "Додати переклад",
+    "Add": "Додати",
+    "Translate with Claude": "Перекласти з Claude",
+    "Translating…": "Перекладаю…",
+    "Remove translation": "Видалити переклад",
+    "Translation failed": "Не вдалося перекласти",
+    "Original": "Оригінал"
 }

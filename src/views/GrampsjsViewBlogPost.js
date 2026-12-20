@@ -18,6 +18,7 @@ import {
   blogPostSaveRequests,
   isIsoDate,
 } from '../blog.js'
+import {withTranslationRequests} from '../blogTranslations.js'
 
 // The page of a blog post. In edit mode, it shows the form of the post,
 // which the save button of edit mode saves.
@@ -251,18 +252,25 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
       (tags.data ?? []).find(tag => tag.name === 'Blog')?.handle ?? ''
     const requests = [
       ...blogMediaRequests(data),
-      ...blogPostSaveRequests(
+      ...withTranslationRequests(
+        blogPostSaveRequests(
+          this._editSource,
+          this._editNote,
+          data,
+          blogTagHandle
+        ),
         this._editSource,
-        this._editNote,
-        data,
-        blogTagHandle
+        data
       ),
     ]
     for (const {method, url, data: object} of requests) {
       // eslint-disable-next-line no-await-in-loop
       const res =
+        // eslint-disable-next-line no-nested-ternary
         method === 'POST'
           ? await this.appState.apiPost(url, object)
+          : method === 'DELETE'
+          ? await this.appState.apiDelete(url)
           : await this.appState.apiPut(url, object)
       if ('error' in res) {
         fireEvent(this, 'grampsjs:error', {message: res.error})

@@ -1,0 +1,178 @@
+import {describe, it, expect} from 'vitest'
+import {
+  languageName,
+  postLanguage,
+  postTranslations,
+  postVersions,
+  translationNoteLanguage,
+  versionForLanguage,
+  withTranslationAttributes,
+  withTranslationRequests,
+} from '../../src/blogTranslations.js'
+import {blogPostNote} from '../../src/blog.js'
+
+const text = string => ({_class: 'StyledText', string, tags: []})
+
+const original = {handle: 'n1', type: 'General', text: text('Оригінал')}
+const english = {
+  handle: 'n2',
+  type: 'Translation: en',
+  text: text('English'),
+  private: false,
+}
+const russian = {handle: 'n3', type: 'Translation: ru', text: text('Русский')}
+
+const source = {
+  handle: 's1',
+  title: 'Назва',
+  private: false,
+  tag_list: ['blog'],
+  note_list: ['n2', 'n1', 'n3'],
+  attribute_list: [
+    {_class: 'SrcAttribute', type: 'Date', value: '2026-12-20'},
+    {_class: 'SrcAttribute', type: 'Language', value: 'uk'},
+    {_class: 'SrcAttribute', type: 'Title: en', value: 'Title'},
+  ],
+  extended: {notes: [original, english, russian]},
+}
+
+const sourcePut = data => ({
+  method: 'PUT',
+  url: '/api/sources/s1',
+  data: {_class: 'Source', ...data},
+})
+
+describe('post translations', () => {
+  it('reads the language of translation notes', () => {
+    expect(translationNoteLanguage(english)).toBe('en')
+    expect(
+      translationNoteLanguage({type: {string: 'Translation: pt_BR'}})
+    ).toBe('pt_BR')
+    expect(translationNoteLanguage(original)).toBe('')
+  })
+
+  it('keeps translations out of the post note', () => {
+    expect(blogPostNote(source)).toBe(original)
+  })
+
+  it('lists the original and translations with their titles', () => {
+    expect(postLanguage(source)).toBe('uk')
+    expect(postTranslations(source).map(t => [t.lang, t.title])).toEqual([
+      ['en', 'Title'],
+      ['ru', ''],
+    ])
+    const versions = postVersions(source, original)
+    expect(versions.map(v => [v.lang, v.title, v.markdown])).toEqual([
+      ['uk', 'Назва', 'Оригінал'],
+      ['en', 'Title', 'English'],
+      ['ru', 'Назва', 'Русский'],
+    ])
+  })
+
+  it('shows the version in the interface language', () => {
+    const versions = postVersions(source, original)
+    expect(versionForLanguage(versions, 'en').lang).toBe('en')
+    expect(versionForLanguage(versions, 'en_GB').lang).toBe('en')
+    expect(versionForLanguage(versions, 'ru').lang).toBe('ru')
+    expect(versionForLanguage(versions, 'de').lang).toBe('uk')
+  })
+
+  it('writes the language and titles as attributes', () => {
+    const attributes = withTranslationAttributes(source.attribute_list, {
+      language: 'uk',
+      translations: [
+        {lang: 'de', title: ' Titel '},
+        {lang: 'ru', title: ''},
+      ],
+    })
+    expect(attributes.map(a => [a.type, a.value])).toEqual([
+      ['Date', '2026-12-20'],
+      ['Language', 'uk'],
+      ['Title: de', 'Titel'],
+    ])
+  })
+})
+
+describe('saving translations', () => {
+  const data = translations => ({
+    language: 'uk',
+    private: false,
+    translations,
+  })
+
+  it('adds new translations before the post refers to them', () => {
+    const requests = withTranslationRequests(
+      [sourcePut({...source, extended: undefined})],
+      source,
+      data([
+        {lang: 'en', title: 'Title', text: english.text},
+        {lang: 'ru', title: '', text: russian.text},
+        {lang: 'de', title: 'Titel', text: text('Deutsch')},
+      ])
+    )
+    expect(requests.map(r => r.method)).toEqual(['POST', 'PUT'])
+    const [post, put] = requests
+    expect(post.data.type).toBe('Translation: de')
+    expect(post.data.tag_list).toEqual(['blog'])
+    expect(put.data.note_list).toEqual(['n1', 'n2', 'n3', post.data.handle])
+    expect(
+      put.data.attribute_list.find(a => a.type === 'Title: de').value
+    ).toBe('Titel')
+  })
+
+  it('updates changed translations and deletes removed ones after', () => {
+    const requests = withTranslationRequests(
+      [sourcePut(source)],
+      source,
+      data([{lang: 'en', title: 'Title', text: text('English, revised')}])
+    )
+    expect(requests.map(r => [r.method, r.url])).toEqual([
+      ['PUT', '/api/sources/s1'],
+      ['PUT', '/api/notes/n2'],
+      ['DELETE', '/api/notes/n3'],
+    ])
+    expect(requests[0].data.note_list).toEqual(['n1', 'n2'])
+    expect(requests[1].data.text.string).toBe('English, revised')
+  })
+
+  it('makes translations private before a private post', () => {
+    const requests = withTranslationRequests(
+      [sourcePut({...source, private: true})],
+      source,
+      {...data([{lang: 'en', title: '', text: english.text}]), private: true}
+    )
+    expect(requests.map(r => r.url)).toEqual([
+      '/api/notes/n2',
+      '/api/sources/s1',
+      '/api/notes/n3',
+    ])
+    expect(requests[0].data.private).toBe(true)
+  })
+
+  it('drops empty translations and leaves other requests alone', () => {
+    const before = {method: 'POST', url: '/api/notes/', data: {}}
+    const requests = withTranslationRequests(
+      [before, sourcePut(source)],
+      source,
+      data([
+        {lang: 'en', title: 'Title', text: english.text},
+        {lang: 'ru', title: '', text: text('  ')},
+      ])
+    )
+    expect(requests[0]).toBe(before)
+    expect(requests.map(r => r.method)).toEqual(['POST', 'PUT', 'DELETE'])
+  })
+
+  it('changes nothing without translation data', () => {
+    const requests = [sourcePut(source)]
+    expect(withTranslationRequests(requests, source, {})).toBe(requests)
+  })
+})
+
+describe('language names', () => {
+  it('names languages in the interface language', () => {
+    expect(languageName('en', 'en')).toBe('English')
+    expect(languageName('uk', 'uk')).toBe('Українська')
+    expect(languageName('', 'en')).toBe('')
+  })
+})

@@ -2,6 +2,7 @@
 // stored as a source attribute.
 
 import {intlLocale, makeHandle, toWritableObject} from './util.js'
+import {isTranslationNote} from './blogTranslations.js'
 
 // The source attribute type holding a post's date as "YYYY-MM-DD".
 export const BLOG_DATE_ATTRIBUTE = 'Date'
@@ -54,12 +55,13 @@ export function withBlogDate(attributeList, value) {
   ]
 }
 
-// The first note of a post that exists, from its extended notes.
+// The first note of a post that exists and is not a translation, from its
+// extended notes: the post's text in its original language.
 export function blogPostNote(source) {
   const notes = source?.extended?.notes ?? []
   return (source?.note_list ?? [])
     .map(handle => notes.find(note => note?.handle === handle))
-    .find(Boolean)
+    .find(note => note && !isTranslationNote(note))
 }
 
 // A post's date as {date, utc}. It is the date attribute if the source has
