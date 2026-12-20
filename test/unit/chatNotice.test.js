@@ -1,5 +1,6 @@
 import {describe, it, expect} from 'vitest'
 import {chatNotice, modelDisplayName} from '../../src/chatNotice.js'
+import {frontendLanguages} from '../../src/strings.js'
 
 describe('model display name', () => {
   it('names Claude models', () => {
@@ -50,5 +51,28 @@ describe('chat notice', () => {
 
   it('leaves out the model when none is set', () => {
     expect(chatNotice('uk', '')).toMatch(/^Асистент/)
+  })
+})
+
+describe('chat notice languages', () => {
+  it('has a text for every language of the interface', () => {
+    for (const lang of frontendLanguages) {
+      const notice = chatNotice(lang, 'anthropic:claude-sonnet-5-5')
+      expect(notice, lang).toContain('Claude Sonnet 5.5')
+      if (!lang.startsWith('en')) {
+        expect(notice, lang).not.toBe(
+          chatNotice('en', 'anthropic:claude-sonnet-5-5')
+        )
+      }
+    }
+  })
+
+  it('uses regional variants where they differ', () => {
+    expect(chatNotice('pt_BR', '')).toContain('registros')
+    expect(chatNotice('pt_PT', '')).toContain('registos')
+    expect(chatNotice('zh_TW', '')).toContain('網際網路')
+    expect(chatNotice('zh_HK', '')).toContain('網際網路')
+    expect(chatNotice('zh_CN', '')).toContain('互联网')
+    expect(chatNotice('de_AT', '')).toMatch(/^Der Assistent/)
   })
 })
