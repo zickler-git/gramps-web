@@ -12,7 +12,9 @@ import {invertFrame, placeArc, relateFanLayouts} from './layout/fanLayout.js'
 import {categoricalColors, categoricalOther, chartPalette} from './palette.js'
 import {LegendCategorical, LegendColorBar, isHoverDevice} from './util.js'
 import {chartNameDisplayFormat, fireEvent} from '../util.js'
-import {readerProfile} from '../personName.js'
+import {readerNameParts, readerProfile} from '../personName.js'
+import {needsLatin, transliterate} from '../latinScript.js'
+import {placeLanguage} from '../placeNames.js'
 
 // Values by which the arcs can be coloured. `fct` returns the value of a
 // person, and `type` says how values are mapped to colours.
@@ -72,7 +74,14 @@ export const fanColorModes = {
       if (surname === undefined) {
         return undefined
       }
-      return `${surname.prefix} ${surname.surname}`.trim()
+      const text = `${surname.prefix} ${surname.surname}`.trim()
+      // in the reader's script: the Latin form of the primary name, else
+      // transliterated
+      if (name === person?.primary_name) {
+        return readerNameParts({given: '', surname: text, suffix: ''}, person)
+          .surname
+      }
+      return needsLatin(text, placeLanguage()) ? transliterate(text) : text
     },
   },
   religion: {

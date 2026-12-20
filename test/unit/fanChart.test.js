@@ -382,3 +382,28 @@ describe('FanChart', () => {
     expect(chart.node.querySelector('#legend').childElementCount).toBe(0)
   })
 })
+
+describe('surname colours in the reader script', () => {
+  it('show surnames in Latin for readers of other scripts', async () => {
+    const {fanColorModes: modes} = await import('../../src/charts/FanChart.js')
+    const {setPlaceLanguage} = await import('../../src/placeNames.js')
+    const {setLatinNames} = await import('../../src/personName.js')
+    const name = (surname, type = 'Birth Name') => ({
+      type,
+      first_name: '',
+      surname_list: [{prefix: '', surname}],
+    })
+    const person = {handle: 'h1', primary_name: name('Явлінський')}
+    setLatinNames([])
+    setPlaceLanguage('uk')
+    expect(modes.surname.fct(person)).toBe('Явлінський')
+    setPlaceLanguage('de')
+    expect(modes.surname.fct(person)).toBe('Yavlinskyi')
+    setLatinNames([
+      {handle: 'h1', alternate_names: [name('Yavlinsky', 'Latin form')]},
+    ])
+    expect(modes.surname.fct(person)).toBe('Yavlinsky')
+    setPlaceLanguage('')
+    setLatinNames([])
+  })
+})
