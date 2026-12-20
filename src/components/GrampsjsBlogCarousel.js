@@ -7,17 +7,14 @@ import '@awesome.me/webawesome/dist/components/carousel-item/carousel-item.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {IMAGE_PLACEHOLDER} from '../inlineImages.js'
+import {essayPlainText} from '../essay.js'
 import {blogPostNote, formatBlogPostDate} from '../blog.js'
 import {fireEvent} from '../util.js'
 import './GrampsjsImg.js'
 
 // The start of a post's text, cut at a word after about `length` characters
 export function blogExcerpt(source, length = 160) {
-  const text = (blogPostNote(source)?.text?.string ?? '')
-    .replaceAll(IMAGE_PLACEHOLDER, '')
-    .replace(/\s+/g, ' ')
-    .trim()
+  const text = essayPlainText(blogPostNote(source)?.text?.string)
   if (text.length <= length) {
     return text
   }

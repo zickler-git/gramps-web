@@ -5,7 +5,7 @@ import './GrampsjsImg.js'
 import './GrampsjsGallery.js'
 import './GrampsjsNoteContent.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {IMAGE_PLACEHOLDER} from '../inlineImages.js'
+import {essayPlainText} from '../essay.js'
 import {formatBlogPostDate} from '../blog.js'
 
 export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
@@ -94,10 +94,7 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
   }
 
   getPreviewText() {
-    const all = this.data?.extended?.notes[0]?.text?.string?.replaceAll(
-      IMAGE_PLACEHOLDER,
-      ''
-    )
+    const all = essayPlainText(this.data?.extended?.notes?.[0]?.text?.string)
     if (!all) {
       return ''
     }

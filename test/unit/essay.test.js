@@ -1,0 +1,151 @@
+import {describe, it, expect} from 'vitest'
+import {
+  essayMarkup,
+  essayPlainText,
+  essayReferences,
+  headingSlug,
+  objectLabel,
+} from '../../src/essay.js'
+
+const objects = {
+  'person:I0042': {label: 'Герш Явлінський', handle: 'h42'},
+  'media:O0017': {
+    label: 'Метрика',
+    handle: 'm17',
+    mime: 'image/jpeg',
+    checksum: 'abc',
+  },
+  'media:O0018': {label: '', handle: 'm18', mime: 'image/png', checksum: ''},
+}
+
+const dom = htmlString => {
+  const div = document.createElement('div')
+  div.innerHTML = htmlString
+  return div
+}
+
+describe('essayReferences', () => {
+  it('collects references and media images once each', () => {
+    const md = `[[person:I0042]] і [[person:I0042|прадід]], [[source:S0017]]
+
+![Метрика](media:O0017)
+![Ще](media:O0017)
+![Зовні](https://example.com/a.jpg)`
+    expect(essayReferences(md)).toEqual({
+      person: ['I0042'],
+      source: ['S0017'],
+      media: ['O0017'],
+    })
+  })
+})
+
+describe('essayMarkup', () => {
+  it('links references with the label or the given text', () => {
+    const {html} = essayMarkup(
+      '[[person:I0042]] та [[person:I0042|прадід Герш]] і [[person:I9999]]',
+      objects
+    )
+    const links = dom(html).querySelectorAll('a.ref')
+    expect(
+      [...links].map(a => [a.getAttribute('href'), a.textContent])
+    ).toEqual([
+      ['/person/I0042', 'Герш Явлінський'],
+      ['/person/I0042', 'прадід Герш'],
+    ])
+    expect(dom(html).querySelector('span.ref.missing').textContent).toBe(
+      'I9999'
+    )
+  })
+
+  it('shows one image as a figure and several side by side', () => {
+    const one = dom(essayMarkup('![Метрика 1910](media:O0017)', objects).html)
+    expect(one.querySelector('.gallery')).toBeNull()
+    const img = one.querySelector('figure grampsjs-img')
+    expect(img.getAttribute('handle')).toBe('m17')
+    expect(one.querySelector('figcaption').textContent).toBe('Метрика 1910')
+    expect(one.querySelector('figure a').getAttribute('href')).toBe(
+      '/media/O0017'
+    )
+
+    const two = dom(
+      essayMarkup('![A](media:O0017)\n![B](media:O0018)', objects).html
+    )
+    expect(two.querySelectorAll('.gallery figure')).toHaveLength(2)
+  })
+
+  it('shows a placeholder for an unknown image', () => {
+    const div = dom(essayMarkup('![Нема](media:O0404)', objects).html)
+    expect(div.querySelector('figure.missing').textContent).toContain('O0404')
+  })
+
+  it('makes callouts of marked quotes', () => {
+    const div = dom(
+      essayMarkup(
+        '> [!NOTE] **Що встановлено.** Родину простежено.\n\n> [!WARNING]\n> Слабке місце.\n\n> Звичайна цитата',
+        objects
+      ).html
+    )
+    const note = div.querySelector('.callout.note')
+    expect(note.querySelector('p strong').textContent).toBe('Що встановлено.')
+    expect(note.textContent).not.toContain('[!NOTE]')
+    expect(div.querySelector('.callout.warning').textContent.trim()).toBe(
+      'Слабке місце.'
+    )
+    expect(div.querySelector('blockquote').textContent.trim()).toBe(
+      'Звичайна цитата'
+    )
+  })
+
+  it('gives headings ids and lists them in the contents', () => {
+    const {html, toc} = essayMarkup(
+      '# Вступ\n\n## 1. Герш і Хиня\n\n### Діти\n\n## 1. Герш і Хиня\n\n#### Дрібниця',
+      objects
+    )
+    expect(toc).toEqual([
+      {id: '1-герш-і-хиня', text: '1. Герш і Хиня', level: 2},
+      {id: 'діти', text: 'Діти', level: 3},
+      {id: '1-герш-і-хиня-2', text: '1. Герш і Хиня', level: 2},
+    ])
+    const div = dom(html)
+    expect(div.querySelector('h1')).toBeNull()
+    expect(div.querySelector('h2#вступ')).not.toBeNull()
+  })
+
+  it('wraps tables so they can scroll', () => {
+    const div = dom(essayMarkup('| A | B |\n|---|---|\n| 1 | 2 |').html)
+    expect(div.querySelector('div.table > table td').textContent).toBe('1')
+  })
+})
+
+describe('essayPlainText', () => {
+  it('keeps the words and leaves out images and markup', () => {
+    expect(
+      essayPlainText(
+        '## Розділ\n\n> [!NOTE] **Що встановлено.** Про [[person:I0042]].\n\n![Фото](media:O0017)\n\n- один\n- два',
+        objects
+      )
+    ).toBe('Розділ. Що встановлено. Про Герш Явлінський. один два')
+  })
+})
+
+describe('headingSlug', () => {
+  it('keeps letters of any script and makes ids unique', () => {
+    const used = new Set()
+    expect(headingSlug('Що встановлено?', used)).toBe('що-встановлено')
+    expect(headingSlug('Що встановлено!', used)).toBe('що-встановлено-2')
+    expect(headingSlug('!!!', used)).toBe('section')
+  })
+})
+
+describe('objectLabel', () => {
+  it('names people, families and sources', () => {
+    const p = {name_given: 'Герш', name_surname: 'Явлінський'}
+    expect(objectLabel('person', {profile: p})).toBe('Герш Явлінський')
+    expect(
+      objectLabel('family', {
+        profile: {father: p, mother: {name_given: 'Хиня'}},
+      })
+    ).toBe('Герш Явлінський і Хиня')
+    expect(objectLabel('source', {title: 'Метрики'})).toBe('Метрики')
+  })
+})
