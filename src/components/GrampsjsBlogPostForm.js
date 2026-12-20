@@ -4,7 +4,7 @@ import {keyed} from 'lit/directives/keyed.js'
 import '@material/web/button/text-button.js'
 import '@material/web/textfield/filled-text-field.js'
 
-import './GrampsjsEditor.js'
+import './GrampsjsEssayEditor.js'
 import './GrampsjsFormString.js'
 import './GrampsjsFormPrivate.js'
 import './GrampsjsGallery.js'
@@ -172,14 +172,12 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
 
       <h3 class="label">${this._('Content')}</h3>
       <p>
-        <grampsjs-editor
-          @formdata:changed="${this._handleEditor}"
+        <grampsjs-essay-editor
+          @essay-editor:changed="${this._handleEditor}"
           id="blog-post-content-editor"
-          allowImages
-          savedByForm
-          .initialData="${this._savedText}"
+          .value="${this._savedText.string ?? ''}"
           .appState="${this.appState}"
-        ></grampsjs-editor>
+        ></grampsjs-essay-editor>
       </p>
 
       <h3 class="label">${this._('Media')}</h3>
@@ -275,9 +273,12 @@ export class GrampsjsBlogPostForm extends GrampsjsNewObjectTagsMixin(
     this._set({date: e.target.value})
   }
 
+  // the essay is Markdown, kept as a note's plain text
   _handleEditor(e) {
     e.stopPropagation()
-    this._set({text: e.detail?.data ?? EMPTY_TEXT})
+    this._set({
+      text: {_class: 'StyledText', string: e.detail?.markdown ?? '', tags: []},
+    })
   }
 
   // the form handles the data of its fields, which the page doesn't see

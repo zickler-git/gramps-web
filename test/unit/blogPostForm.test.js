@@ -1,6 +1,8 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest'
 import {clearDraftsWithPrefix} from '../../src/api.js'
 import {GrampsjsBlogPostForm} from '../../src/components/GrampsjsBlogPostForm.js'
+// the rich text editor, no longer in the form, keeps its own test here
+import '../../src/components/GrampsjsEditor.js'
 
 vi.mock('../../src/api.js', async importActual => {
   const actual = await importActual()
@@ -203,7 +205,7 @@ describe('blog post form: changes', () => {
 
   it('takes the text from the editor', () => {
     const form = makeForm(source())
-    const event = {detail: {data: text('New')}, stopPropagation: vi.fn()}
+    const event = {detail: {markdown: 'New'}, stopPropagation: vi.fn()}
     form._handleEditor(event)
     expect(form.data.text).toEqual(text('New'))
   })
@@ -381,9 +383,8 @@ describe('blog post form: rendering', () => {
       expect(root.getElementById('source-name').value).toBe('My post')
       expect(root.getElementById('blog-post-date').value).toBe('2024-03-05')
       expect(root.getElementById('author').value).toBe('Me')
-      const editor = root.querySelector('grampsjs-editor')
-      expect(editor.initialData).toEqual(text('Hello'))
-      expect(editor.savedByForm).toBe(true)
+      const editor = root.querySelector('grampsjs-essay-editor')
+      expect(editor.value).toBe('Hello')
       expect(root.querySelector('grampsjs-tags').hideTags).toEqual(['Blog'])
       const link = root.getElementById('source-link')
       expect(link.getAttribute('href')).toBe('/source/S1')
@@ -399,9 +400,9 @@ describe('blog post form: rendering', () => {
     }
   })
 
-  // a draft records initialData as its base and is dropped when the base
-  // differs from the saved text, so the edited text must not become it
-  it('keeps the saved text as the initial data of the editor', async () => {
+  // a draft records the saved text as its base and is dropped when the base
+  // differs from it, so the edited text must not become it
+  it('keeps the saved text as the value of the editor', async () => {
     const form = document.createElement('grampsjs-blog-post-form')
     form.appState = {
       path: {page: 'blog', pageId: 'S1'},
@@ -413,11 +414,11 @@ describe('blog post form: rendering', () => {
     document.body.appendChild(form)
     try {
       await form.updateComplete
-      form._handleEditor({detail: {data: text('Edited')}, stopPropagation() {}})
+      form._handleEditor({detail: {markdown: 'Edited'}, stopPropagation() {}})
       await form.updateComplete
-      const editor = form.shadowRoot.querySelector('grampsjs-editor')
+      const editor = form.shadowRoot.querySelector('grampsjs-essay-editor')
       expect(form.data.text).toEqual(text('Edited'))
-      expect(editor.initialData).toEqual(text('Hello'))
+      expect(editor.value).toBe('Hello')
       form.source = source({
         extended: {
           ...source().extended,
@@ -425,8 +426,8 @@ describe('blog post form: rendering', () => {
         },
       })
       await form.updateComplete
-      const newEditor = form.shadowRoot.querySelector('grampsjs-editor')
-      expect(newEditor.initialData).toEqual(text('Edited'))
+      const newEditor = form.shadowRoot.querySelector('grampsjs-essay-editor')
+      expect(newEditor.value).toBe('Edited')
     } finally {
       form.remove()
     }
