@@ -11,7 +11,7 @@ export const DEFAULT_DASHBOARD_LAYOUT = Object.freeze({
   columns: Object.freeze({
     first: Object.freeze(['getStarted', 'homePerson', 'anniversaries']),
     second: Object.freeze(['recentlyChanged']),
-    third: Object.freeze(['recentBlog', 'statistics', 'plugins']),
+    third: Object.freeze(['contact', 'recentBlog', 'statistics', 'plugins']),
   }),
   hidden: Object.freeze([]),
 })

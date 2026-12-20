@@ -31,7 +31,7 @@ describe('normalizeDashboardLayout', () => {
       'anniversaries',
     ])
     expect(layout.columns.second).toEqual(['recentlyChanged'])
-    expect(layout.columns.third).toEqual(['recentBlog', 'plugins'])
+    expect(layout.columns.third).toEqual(['contact', 'recentBlog', 'plugins'])
     expect(layout.hidden).toEqual(['anniversaries'])
   })
 

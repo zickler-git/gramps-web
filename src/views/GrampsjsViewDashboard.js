@@ -31,6 +31,7 @@ import {
   getTreeName,
 } from '../api.js'
 import {fireEvent, treeIsEmpty} from '../util.js'
+import {dashboardContact, dashboardContactTexts} from '../dashboardContact.js'
 import {getCards} from '../plugins/registry.js'
 import {
   DASHBOARD_COLUMNS,
@@ -47,6 +48,7 @@ import {
 // the names shown for the sections while the layout is edited
 const SECTION_LABELS = {
   getStarted: 'Get started',
+  contact: 'Contact',
   homePerson: 'Home Person',
   anniversaries: 'Anniversaries',
   recentlyChanged: 'Recently changed',
@@ -129,6 +131,15 @@ export class GrampsjsViewDashboard extends GrampsjsView {
 
         .column {
           overflow-x: hidden;
+        }
+
+        .contact p {
+          line-height: 1.5;
+        }
+
+        .contact .contact-person a {
+          color: var(--md-sys-color-primary);
+          overflow-wrap: anywhere;
         }
 
         .column.first {
@@ -400,12 +411,32 @@ export class GrampsjsViewDashboard extends GrampsjsView {
     `
   }
 
+  // Whom to write to with questions, when the server names a contact
+  _renderContact() {
+    const contact = dashboardContact(this.appState.frontendConfig)
+    if (!contact) {
+      return ''
+    }
+    const {title, text} = dashboardContactTexts(this.appState.i18n?.lang)
+    return html`
+      <div class="contact">
+        <h3>${title}</h3>
+        <p>${text}</p>
+        <p class="contact-person">
+          ${contact.name ? html`<strong>${contact.name}</strong><br />` : ''}
+          <a href="mailto:${contact.email}">${contact.email}</a>
+        </p>
+      </div>
+    `
+  }
+
   // The content of each section by id, or '' when it has nothing to show.
   // Each section brings its own panel <div>.
   _renderSections() {
     const counts = this.appState.dbInfo?.object_counts
     return {
       getStarted: this._renderGetStarted(),
+      contact: this._renderContact(),
       homePerson:
         counts?.people || this.homePersonGrampsId
           ? html`
