@@ -6,11 +6,11 @@
 // go with the note wherever it is attached.
 //
 // Readers see a note in their interface language if it has a translation
-// into it; a note in Cyrillic for a reader who doesn't read it can be
-// translated by the translation service (translateUrl/note), which saves a
+// into it; a note in another script or language can be translated by the
+// translation service (translateUrl/note), which saves a
 // machine translation.
 
-import {needsLatin} from './latinScript.js'
+import {mayNeedTranslation} from './textLanguage.js'
 import {translationNoteLanguage} from './blogTranslations.js'
 
 const NOTE_LINK = 'gramps://Note/handle/'
@@ -63,10 +63,11 @@ export function translationFor(translations, lang) {
 }
 
 // Whether a reader of the language may want the note translated: it is in
-// Cyrillic and they don't read Cyrillic
+// another script or language (see textLanguage.js)
 export function canTranslateNote(note, lang) {
   return (
-    !translationNoteLanguage(note) && needsLatin(note?.text?.string ?? '', lang)
+    !translationNoteLanguage(note) &&
+    mayNeedTranslation(note?.text?.string ?? '', lang)
   )
 }
 

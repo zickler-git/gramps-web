@@ -1,13 +1,14 @@
 // A short text from the records (an event description, a photo caption, a
 // source title, an attribute value) in the reader's language. Texts in
-// Cyrillic for a reader who doesn't read it are translated on the fly by
+// another script, or in another language that can be told (see
+// textLanguage.js), are translated on the fly by
 // the translation service (translateUrl/texts), which keeps the
 // translations; the original is shown on hover. The texts of a page are
 // collected and sent at once.
 
 import {LitElement, css, html} from 'lit'
 
-import {needsLatin} from '../latinScript.js'
+import {mayNeedTranslation} from '../textLanguage.js'
 import {fetchTextTranslations} from '../noteTranslations.js'
 import {languageName} from '../blogTranslations.js'
 import {linkUrls} from '../util.js'
@@ -76,7 +77,7 @@ export function readerText(appState, text, lang) {
   if (
     !text ||
     !appState?.frontendConfig?.translateUrl ||
-    !needsLatin(text, lang)
+    !mayNeedTranslation(text, lang, {unsure: false})
   ) {
     return text ?? ''
   }

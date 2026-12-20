@@ -24,6 +24,9 @@ import {
 import {languageName, translationNoteType} from '../blogTranslations.js'
 import {readerTranslationTexts} from '../readerTranslation.js'
 
+// notes found to be in the reader's language already, as "lang:handle"
+const sameLanguage = new Set()
+
 export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
   static get styles() {
     return [
@@ -133,12 +136,18 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
     this._translating = note.handle
     this._failed = ''
     try {
-      await fetchNoteTranslation(
+      const result = await fetchNoteTranslation(
         this.appState,
         note.handle,
         lang,
         languageName(lang, 'en')
       )
+      if (result.same) {
+        // already in the reader's language
+        sameLanguage.add(`${lang}:${note.handle}`)
+        this._translating = ''
+        return
+      }
       const shown = new Set(this._showOriginal)
       shown.delete(note.handle)
       this._showOriginal = shown
@@ -214,7 +223,8 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
       </button>`)
     } else if (
       this.appState.frontendConfig?.translateUrl &&
-      canTranslateNote(obj, lang)
+      canTranslateNote(obj, lang) &&
+      !sameLanguage.has(`${lang}:${obj.handle}`)
     ) {
       parts.push(
         this._translating === obj.handle

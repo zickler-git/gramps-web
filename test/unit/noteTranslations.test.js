@@ -49,10 +49,19 @@ describe('note translations', () => {
     expect(translationFor(found, 'uk')).toBe(null)
   })
 
-  it('are offered for Cyrillic notes to other readers', () => {
+  it('are offered for notes in another script or language', () => {
     expect(canTranslateNote(original, 'en')).toBe(true)
     expect(canTranslateNote(original, 'uk')).toBe(false)
-    expect(canTranslateNote({...original, text: {string: 'Born.'}}, 'de')).toBe(
+    expect(
+      canTranslateNote(
+        {
+          ...original,
+          text: {string: 'He was born in Cherkasy and died in Berlin.'},
+        },
+        'uk'
+      )
+    ).toBe(true)
+    expect(canTranslateNote({...original, text: {string: 'Born.'}}, 'en')).toBe(
       false
     )
   })
