@@ -14,6 +14,11 @@ import {
   postVersions,
   versionForLanguage,
 } from '../blogTranslations.js'
+import {
+  fetchMachineTranslation,
+  needsMachineTranslation,
+  readerTranslationTexts,
+} from '../readerTranslation.js'
 import './GrampsjsEssay.js'
 
 export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
@@ -66,6 +71,41 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
           border: 1px solid var(--grampsjs-color-shade-200, #ccc);
           background: transparent;
           color: var(--grampsjs-text-secondary-color);
+          cursor: pointer;
+        }
+
+        .languages-inner {
+          display: contents;
+        }
+
+        .language.translate {
+          border-style: dashed;
+        }
+
+        .language:disabled {
+          cursor: progress;
+          opacity: 0.7;
+        }
+
+        .translate-error {
+          font-size: 13px;
+          color: var(--md-sys-color-error, #b3261e);
+          align-self: center;
+        }
+
+        .machine-notice {
+          font-size: 14px;
+          color: var(--grampsjs-text-secondary-color);
+          margin: 0 0 1em 0;
+        }
+
+        button.link {
+          font: inherit;
+          background: none;
+          border: none;
+          padding: 0 0 0 4px;
+          color: var(--md-sys-color-primary);
+          text-decoration: underline;
           cursor: pointer;
         }
 
@@ -132,6 +172,10 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
       _objects: {type: Object},
       // the language the reader chose, null for the interface language
       _lang: {type: String},
+      // the machine translation into the reader's language, if any
+      _machine: {type: Object},
+      // '' | 'loading' | 'error'
+      _machineState: {type: String},
     }
   }
 
@@ -142,6 +186,10 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     // the objects the essay refers to
     this._objects = {}
     this._lang = null
+    this._machine = null
+    this._machineState = ''
+    // the post and language the machine translation was looked up for
+    this._machineKey = ''
   }
 
   willUpdate(changed) {
@@ -151,10 +199,121 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     ) {
       this._lang = null
     }
+    const key = this._machineLookupKey
+    if (key !== this._machineKey) {
+      this._machineKey = key
+      this._machine = null
+      this._machineState = ''
+      if (key) {
+        this._loadMachineTranslation(true)
+      }
+    }
+  }
+
+  get _uiLang() {
+    return this.appState?.i18n?.lang ?? ''
+  }
+
+  // The post's versions by its authors, without a machine translation
+  get _ownVersions() {
+    return postVersions(this.source, blogPostNote(this.source) ?? this.note)
   }
 
   get _versions() {
-    return postVersions(this.source, blogPostNote(this.source) ?? this.note)
+    return this._machine
+      ? [...this._ownVersions, this._machine]
+      : this._ownVersions
+  }
+
+  // what a machine translation depends on: the post as changed last and
+  // the reader's language, '' when it needs none
+  get _machineLookupKey() {
+    if (
+      !this.source?.gramps_id ||
+      !this.appState?.frontendConfig?.translateUrl ||
+      !needsMachineTranslation(this._ownVersions, this._uiLang)
+    ) {
+      return ''
+    }
+    return `${this.source.gramps_id}:${this.source.change}:${this._uiLang}`
+  }
+
+  // A machine translation, from the service's cache (shown if there is one)
+  // or, when the reader asks for it, translated now
+  async _loadMachineTranslation(cachedOnly) {
+    const key = this._machineKey
+    const lang = this._uiLang
+    if (!cachedOnly) {
+      this._machineState = 'loading'
+    }
+    try {
+      const machine = await fetchMachineTranslation(
+        this.appState,
+        this.source.gramps_id,
+        lang,
+        {
+          cachedOnly,
+          targetName: languageName(lang, 'en'),
+          sourceName: languageName(this._ownVersions[0].lang, 'en'),
+        }
+      )
+      if (key !== this._machineKey) {
+        return
+      }
+      this._machine = machine
+      this._machineState = ''
+      if (machine && !cachedOnly) {
+        this._lang = machine.lang
+      }
+    } catch {
+      if (key === this._machineKey) {
+        // looking up the cache fails quietly
+        this._machineState = cachedOnly ? '' : 'error'
+      }
+    }
+  }
+
+  // The reader's way to a machine translation, when the post has no version
+  // in their language
+  _renderMachineButton() {
+    if (!this._machineKey || this._machine) {
+      return ''
+    }
+    const texts = readerTranslationTexts(this._uiLang)
+    const loading = this._machineState === 'loading'
+    return html`
+      <button
+        class="language translate"
+        ?disabled="${loading}"
+        @click="${() => this._loadMachineTranslation(false)}"
+      >
+        ${loading ? texts.translating : texts.translate}
+      </button>
+      ${this._machineState === 'error'
+        ? html`<span class="translate-error">${texts.failed}</span>`
+        : ''}
+    `
+  }
+
+  // Above a machine translation: what it is, and the way back
+  _renderMachineNotice(versions, version) {
+    if (!version.machine) {
+      return ''
+    }
+    const texts = readerTranslationTexts(this._uiLang)
+    return html`
+      <div class="machine-notice">
+        ${texts.notice}
+        <button
+          class="link no-print"
+          @click="${() => {
+            this._lang = versions[0].lang
+          }}"
+        >
+          ${texts.showOriginal}
+        </button>
+      </div>
+    `
   }
 
   // the version shown, out of the versions of the post
@@ -170,11 +329,23 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
 
   // The languages of the post to choose from, when it has translations
   _renderLanguages(versions, current) {
-    if (versions.length < 2) {
+    const button = this._renderMachineButton()
+    if (versions.length < 2 && !button) {
       return ''
     }
     return html`
       <div class="languages no-print" role="group">
+        ${versions.length < 2
+          ? ''
+          : this._renderLanguageButtons(versions, current)}
+        ${button}
+      </div>
+    `
+  }
+
+  _renderLanguageButtons(versions, current) {
+    return html`
+      <div class="languages-inner">
         ${versions.map(
           v => html`<button
             class="language ${v === current ? 'current' : ''}"
@@ -201,6 +372,7 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
       <article lang="${version.lang || ''}">
         ${this._renderLanguages(versions, version)}
         <h1>${version.title}</h1>
+        ${this._renderMachineNotice(versions, version)}
         <div class="date">
           <span>
             ${[
