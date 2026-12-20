@@ -8,6 +8,7 @@ import {GrampsjsObject} from './GrampsjsObject.js'
 import './GrampsjsIcon.js'
 import './GrampsjsFormEditCitationDetails.js'
 import {emptyDate, fireEvent, linkUrls, objectIconPath} from '../util.js'
+import './GrampsjsReaderText.js'
 
 const confidence = {
   0: 'Very Low',
@@ -61,7 +62,15 @@ export class GrampsjsCitation extends GrampsjsObject {
           ? html`
               <div>
                 <dt>${this._('Page')}</dt>
-                <dd>${linkUrls(this.data.page, false)}</dd>
+                <dd>
+                  ${this.edit
+                    ? linkUrls(this.data.page, false)
+                    : html`<grampsjs-reader-text
+                        links
+                        .text="${this.data.page}"
+                        .appState="${this.appState}"
+                      ></grampsjs-reader-text>`}
+                </dd>
               </div>
             `
           : ''}

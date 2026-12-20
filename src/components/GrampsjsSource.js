@@ -10,6 +10,7 @@ import './GrampsjsEditableTitle.js'
 import './GrampsjsIcon.js'
 import './GrampsjsFormEditSourceData.js'
 import {fireEvent, linkUrls, objectIconPath} from '../util.js'
+import {onReaderTexts, readerText} from './GrampsjsReaderText.js'
 
 export class GrampsjsSource extends GrampsjsObject {
   constructor() {
@@ -20,11 +21,27 @@ export class GrampsjsSource extends GrampsjsObject {
     this._objectIcon = objectIconPath.source
   }
 
+  connectedCallback() {
+    super.connectedCallback()
+    this._stopReaderTexts = onReaderTexts(() => this.requestUpdate())
+  }
+
+  disconnectedCallback() {
+    this._stopReaderTexts?.()
+    super.disconnectedCallback()
+  }
+
   renderProfile() {
     return html`
       <h2>
         <grampsjs-editable-title
-          .value="${this.data.title}"
+          .value="${this.edit
+            ? this.data.title
+            : readerText(
+                this.appState,
+                this.data.title,
+                this.appState.i18n.lang
+              )}"
           prop="title"
           placeholder="${this._('Source')}"
           required
@@ -46,7 +63,14 @@ export class GrampsjsSource extends GrampsjsObject {
           ? html`
               <div>
                 <dt>${this._('Author')}</dt>
-                <dd>${this.data.author}</dd>
+                <dd>
+                  ${this.edit
+                    ? this.data.author
+                    : html`<grampsjs-reader-text
+                        .text="${this.data.author ?? ''}"
+                        .appState="${this.appState}"
+                      ></grampsjs-reader-text>`}
+                </dd>
               </div>
             `
           : ''}

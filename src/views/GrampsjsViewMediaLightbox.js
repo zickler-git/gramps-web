@@ -21,6 +21,7 @@ import '../components/GrampsjsIcon.js'
 import {isPlayableMime} from '../components/GrampsjsMediaPlayer.js'
 import {getMediaUrl} from '../api.js'
 import {getMediaRegions} from '../util.js'
+import '../components/GrampsjsReaderText.js'
 
 // Make sure to synchronize this with the CSS variable --grampsjs-lightbox-toolbar-height in GrampsjsLightbox.js
 const LIGHTBOX_TOOLBAR_HEIGHT = 70
@@ -137,7 +138,10 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
       >
         <div slot="image">${this._innerContainerContent()}</div>
         <span slot="description"
-          >${this._data?.desc || ''}
+          ><grampsjs-reader-text
+            .text="${this._data?.desc || ''}"
+            .appState="${this.appState}"
+          ></grampsjs-reader-text>
           ${this._data?.profile?.date
             ? html`<span class="date">${this._data?.profile?.date}</span>`
             : ''}</span

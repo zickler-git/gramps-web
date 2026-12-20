@@ -7,8 +7,9 @@ import './GrampsjsFormEditAttribute.js'
 import './GrampsjsIcon.js'
 import './GrampsjsRefDetails.js'
 
-import {fireEvent, linkUrls} from '../util.js'
+import {fireEvent} from '../util.js'
 import {renderPrivacyIcon, rowPrivacy} from '../objectRender.js'
+import './GrampsjsReaderText.js'
 
 export class GrampsjsAttributes extends GrampsjsEditableList {
   static get styles() {
@@ -64,7 +65,13 @@ export class GrampsjsAttributes extends GrampsjsEditableList {
     const value =
       obj.value.length > 200 ? `${obj.value.slice(0, 200)}…` : obj.value
     return html`
-      ${this.edit ? value : linkUrls(value, false)}
+      ${this.edit
+        ? value
+        : html`<grampsjs-reader-text
+            links
+            .text="${value}"
+            .appState="${this.appState}"
+          ></grampsjs-reader-text>`}
       ${renderPrivacyIcon(rowPrivacy(obj), this.appState)}
       <span slot="supporting-text">${this._(obj.type)}</span>
       <grampsjs-icon

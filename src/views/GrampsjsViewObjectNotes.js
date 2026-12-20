@@ -13,6 +13,16 @@ import '../components/GrampsjsFormEditNote.js'
 import '../components/GrampsjsIcon.js'
 import '../components/GrampsjsTooltip.js'
 import {fireEvent, makeHandle, toWritableObject} from '../util.js'
+import {
+  canTranslateNote,
+  fetchNoteTranslation,
+  noteTranslations,
+  translationCandidates,
+  translationFor,
+  translationHtml,
+} from '../noteTranslations.js'
+import {languageName, translationNoteType} from '../blogTranslations.js'
+import {readerTranslationTexts} from '../readerTranslation.js'
 
 export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
   static get styles() {
@@ -37,6 +47,32 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
         div.note-edit-meta {
           margin-bottom: 1.2em;
         }
+
+        div.note-translation {
+          font-size: 13px;
+          color: var(--grampsjs-body-font-color-60);
+          margin-top: -1em;
+          margin-bottom: 0.6em;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px 12px;
+          align-items: center;
+        }
+
+        div.note-translation a,
+        div.note-translation button.link {
+          color: var(--mdc-theme-primary);
+          cursor: pointer;
+          background: none;
+          border: none;
+          padding: 0;
+          font: inherit;
+          text-decoration: underline;
+        }
+
+        div.note-translation .machine {
+          color: #b26a00;
+        }
       `,
     ]
   }
@@ -45,6 +81,10 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
     return {
       numberOfNotes: {type: Number},
       objType: {type: String},
+      _translations: {state: true},
+      _showOriginal: {state: true},
+      _translating: {state: true},
+      _failed: {state: true},
     }
   }
 
@@ -52,6 +92,147 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
     super()
     this.numberOfNotes = 0
     this.objType = ''
+    // translations by the handle of the original note
+    this._translations = new Map()
+    this._showOriginal = new Set()
+    this._translating = ''
+    this._failed = ''
+  }
+
+  _arrangeData(objects) {
+    super._arrangeData(objects)
+    this._loadTranslations()
+  }
+
+  // The translations of the notes: the notes that link to them
+  async _loadTranslations() {
+    const notes = this._data.filter(n => n.gramps_id)
+    const handles = [...new Set(notes.flatMap(translationCandidates))]
+    if (handles.length === 0) {
+      this._translations = new Map()
+      return
+    }
+    const options = encodeURIComponent(
+      JSON.stringify({link_format: '/{obj_class}/{gramps_id}'})
+    )
+    const res = await this.appState.apiGet(
+      `/api/notes/?locale=${
+        this.appState.i18n.lang || 'en'
+      }&formats=html&format_options=${options}&handles=${handles.join(',')}`
+    )
+    if (!('data' in res)) {
+      return
+    }
+    this._translations = new Map(
+      notes.map(note => [note.handle, noteTranslations(note, res.data)])
+    )
+  }
+
+  async _translateNote(note) {
+    const lang = this.appState.i18n.lang
+    this._translating = note.handle
+    this._failed = ''
+    try {
+      await fetchNoteTranslation(
+        this.appState,
+        note.handle,
+        lang,
+        languageName(lang, 'en')
+      )
+      const shown = new Set(this._showOriginal)
+      shown.delete(note.handle)
+      this._showOriginal = shown
+      await this._reloadNotes()
+    } catch {
+      this._failed = note.handle
+    }
+    this._translating = ''
+  }
+
+  async _markReviewed(translation) {
+    const {handle} = translation.note
+    const res = await this.appState.apiGet(`/api/notes/${handle}`)
+    if (!('data' in res)) {
+      return
+    }
+    const data = {
+      ...toWritableObject(res.data),
+      type: translationNoteType(translation.lang, false),
+    }
+    const put = await this.appState.apiPut(`/api/notes/${handle}`, data)
+    if ('error' in put) {
+      fireEvent(this, 'grampsjs:error', {message: put.error})
+      return
+    }
+    this._loadTranslations()
+  }
+
+  _toggleOriginal(handle) {
+    const shown = new Set(this._showOriginal)
+    if (shown.has(handle)) {
+      shown.delete(handle)
+    } else {
+      shown.add(handle)
+    }
+    this._showOriginal = shown
+  }
+
+  // The line under a note: for readers its translation and a button to see
+  // the original, or a button to translate it; for editors its translations
+  _renderTranslation(obj, translation, translations) {
+    const lang = this.appState.i18n.lang
+    const texts = readerTranslationTexts(lang)
+    const showOriginal = this._showOriginal.has(obj.handle)
+    const parts = []
+    if (this.edit) {
+      for (const t of translations) {
+        parts.push(html`<span>
+          <a href="/note/${t.note.gramps_id}">${languageName(t.lang, lang)}</a>
+          ${t.machine
+            ? html`·
+                <span class="machine"
+                  >${this._(
+                    'Machine translation, not reviewed by a person'
+                  )}</span
+                >
+                ·
+                <button class="link" @click="${() => this._markReviewed(t)}">
+                  ${this._('Mark as reviewed')}
+                </button>`
+            : ''}
+        </span>`)
+      }
+    } else if (translation) {
+      if (translation.machine && !showOriginal) {
+        parts.push(html`<span>${texts.notice}</span>`)
+      }
+      parts.push(html`<button
+        class="link"
+        @click="${() => this._toggleOriginal(obj.handle)}"
+      >
+        ${showOriginal ? texts.showTranslation : texts.showOriginal}
+      </button>`)
+    } else if (
+      this.appState.frontendConfig?.translateUrl &&
+      canTranslateNote(obj, lang)
+    ) {
+      parts.push(
+        this._translating === obj.handle
+          ? html`<span>${texts.translating}</span>`
+          : html`<button
+              class="link"
+              @click="${() => this._translateNote(obj)}"
+            >
+              ${texts.translateNote}
+            </button>`
+      )
+      if (this._failed === obj.handle) {
+        parts.push(html`<span>${texts.failed}</span>`)
+      }
+    }
+    return parts.length
+      ? html`<div class="note-translation">${parts}</div>`
+      : ''
   }
 
   // eslint-disable-next-line class-methods-use-this
@@ -136,16 +317,24 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
     `
   }
 
-  // eslint-disable-next-line class-methods-use-this
   renderNote(obj, i) {
+    const translations = this._translations.get(obj.handle) ?? []
+    const translation = translationFor(translations, this.appState.i18n.lang)
+    const shown =
+      translation && !this.edit && !this._showOriginal.has(obj.handle)
+        ? translationHtml(
+            translation.note.formatted?.html || translation.note.text?.string
+          )
+        : obj?.formatted?.html || obj?.text?.string || ''
     return html`
       <div class="note-content">
         <grampsjs-note-content
           framed
           grampsId="${obj.gramps_id}"
-          content="${obj?.formatted?.html || obj?.text?.string || ''}"
+          content="${shown}"
         ></grampsjs-note-content>
       </div>
+      ${this._renderTranslation(obj, translation, translations)}
       ${this.edit || !obj.gramps_id
         ? ''
         : html`<div class="note-meta">

@@ -33,6 +33,7 @@ import '@material/web/iconbutton/icon-button.js'
 import '@material/web/dialog/dialog.js'
 import '@material/web/button/text-button.js'
 import '@material/web/button/filled-tonal-button.js'
+import {onReaderTexts, readerText} from './GrampsjsReaderText.js'
 
 export class GrampsjsMediaObject extends GrampsjsObject {
   static get styles() {
@@ -127,11 +128,13 @@ export class GrampsjsMediaObject extends GrampsjsObject {
 
   connectedCallback() {
     super.connectedCallback()
+    this._stopReaderTexts = onReaderTexts(() => this.requestUpdate())
     window.addEventListener('keydown', this._handleKeyDown)
   }
 
   disconnectedCallback() {
     window.removeEventListener('keydown', this._handleKeyDown)
+    this._stopReaderTexts?.()
     super.disconnectedCallback()
   }
 
@@ -149,7 +152,13 @@ export class GrampsjsMediaObject extends GrampsjsObject {
     return html`
       <h2>
         <grampsjs-editable-title
-          .value="${this.data.desc}"
+          .value="${this.edit
+            ? this.data.desc
+            : readerText(
+                this.appState,
+                this.data.desc,
+                this.appState.i18n.lang
+              )}"
           prop="desc"
           placeholder="${this._('Media Object')}"
           ?editable="${this.edit}"

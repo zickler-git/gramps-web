@@ -13,6 +13,7 @@ import {emptyDate, fireEvent, objectIconPath} from '../util.js'
 import {personProfileName} from '../personName.js'
 import {localizePlaceText} from '../placeNames.js'
 import './GrampsjsObjectLink.js'
+import './GrampsjsReaderText.js'
 
 export class GrampsjsEvent extends GrampsjsObject {
   static get styles() {
@@ -61,7 +62,14 @@ export class GrampsjsEvent extends GrampsjsObject {
         ? html` <dl>
             <div>
               <dt>${this._('Description')}</dt>
-              <dd>${this.data.description}</dd>
+              <dd>
+                ${this.edit
+                  ? this.data.description
+                  : html`<grampsjs-reader-text
+                      .text="${this.data.description ?? ''}"
+                      .appState="${this.appState}"
+                    ></grampsjs-reader-text>`}
+              </dd>
             </div>
           </dl>`
         : ''}

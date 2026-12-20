@@ -14,6 +14,7 @@ import './GrampsjsFormEventRef.js'
 import './GrampsjsFormEditEventInContext.js'
 import './GrampsjsFormNewEvent.js'
 import './GrampsjsObjectForm.js'
+import './GrampsjsReaderText.js'
 
 /*
 The ref to the event at index `j`, matched by handle and occurrence, since
@@ -141,9 +142,20 @@ export class GrampsjsEvents extends GrampsjsEditableList {
   _getSecondaryText(obj) {
     const detail = objectDetail('event', obj, this.appState.i18n.strings) || ''
     const context = obj.profile?.context || ''
-    const titleLine = [obj.description, context].filter(Boolean).join(' • ')
+    const description = obj.description
+      ? html`<grampsjs-reader-text
+          .text="${obj.description}"
+          .appState="${this.appState}"
+        ></grampsjs-reader-text>`
+      : ''
     return html`
-      ${titleLine ? html`<span class="one-line">${titleLine}</span>` : ''}
+      ${description || context
+        ? html`<span class="one-line"
+            >${description}${description && context
+              ? ' • '
+              : ''}${context}</span
+          >`
+        : ''}
       ${detail}
     `
   }
