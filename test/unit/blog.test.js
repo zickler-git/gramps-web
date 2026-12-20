@@ -16,7 +16,10 @@ import {
   localIsoDate,
 } from '../../src/blog.js'
 import {GrampsjsViewBlog} from '../../src/views/GrampsjsViewBlog.js'
-import {GrampsjsViewRecentBlogPosts} from '../../src/views/GrampsjsViewRecentBlogPosts.js'
+import {
+  CAROUSEL_POST_COUNT,
+  GrampsjsViewRecentBlogPosts,
+} from '../../src/views/GrampsjsViewRecentBlogPosts.js'
 
 const dateAttr = value => ({_class: 'SrcAttribute', type: 'Date', value})
 
@@ -263,14 +266,14 @@ describe('latest blog post widget: fetching', () => {
     const widget = new GrampsjsViewRecentBlogPosts()
     const apiGet = vi.fn(url =>
       Promise.resolve(
-        url.startsWith('/api/sources/?') ? responses.list : responses.post
+        url.includes('handles=') ? responses.post : responses.list
       )
     )
     widget.appState = {apiGet, i18n: {lang: 'en'}}
     return widget
   }
 
-  it('fetches the media of the latest post only', async () => {
+  it('fetches the media and notes of the latest posts, newest first', async () => {
     const widget = makeWidget({
       list: {
         data: [
@@ -278,18 +281,44 @@ describe('latest blog post widget: fetching', () => {
           {handle: 'new', change: 1, attribute_list: [dateAttr('2026-01-01')]},
         ],
       },
-      post: {data: {handle: 'new', gramps_id: 'S2', title: 'New'}},
+      // the API returns the posts in its own order
+      post: {
+        data: [
+          {handle: 'old', gramps_id: 'S1', title: 'Old'},
+          {handle: 'new', gramps_id: 'S2', title: 'New'},
+        ],
+      },
     })
 
     await widget._updateGetData(widget.getUrl())
 
     const [[listUrl], [postUrl]] = widget.appState.apiGet.mock.calls
     expect(listUrl).not.toContain('extend')
-    expect(postUrl).toMatch(/^\/api\/sources\/new\?extend=media_list&/)
-    expect(widget._data.data).toEqual([
-      {handle: 'new', gramps_id: 'S2', title: 'New'},
-    ])
+    expect(postUrl).toMatch(
+      /^\/api\/sources\/\?handles=new,old&extend=media_list,note_list&/
+    )
+    expect(widget._data.data.map(post => post.gramps_id)).toEqual(['S2', 'S1'])
     expect(widget.error).toBe(false)
+  })
+
+  it('fetches at most the carousel count of posts', async () => {
+    const widget = makeWidget({
+      list: {
+        data: Array.from({length: CAROUSEL_POST_COUNT + 3}, (_, i) => ({
+          handle: `h${i}`,
+          change: i,
+        })),
+      },
+      post: {data: []},
+    })
+
+    await widget._updateGetData(widget.getUrl())
+
+    const [, [postUrl]] = widget.appState.apiGet.mock.calls
+    const handles = new URLSearchParams(postUrl.split('?')[1])
+      .get('handles')
+      .split(',')
+    expect(handles).toHaveLength(CAROUSEL_POST_COUNT)
   })
 
   it('has no data and makes one request when there are no posts', async () => {

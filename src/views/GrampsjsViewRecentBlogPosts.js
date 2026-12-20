@@ -2,7 +2,11 @@ import {html, css} from 'lit'
 
 import {GrampsjsConnectedComponent} from '../components/GrampsjsConnectedComponent.js'
 import '../components/GrampsjsSearchResultList.js'
-import {blogRules, formatBlogPostDate, sortBlogPosts} from '../blog.js'
+import '../components/GrampsjsBlogCarousel.js'
+import {blogRules, sortBlogPosts} from '../blog.js'
+
+// how many of the latest posts the carousel shows
+export const CAROUSEL_POST_COUNT = 5
 
 export class GrampsjsViewRecentBlogPosts extends GrampsjsConnectedComponent {
   static get styles() {
@@ -18,35 +22,43 @@ export class GrampsjsViewRecentBlogPosts extends GrampsjsConnectedComponent {
         h3 {
           margin-bottom: 15px;
         }
+
+        .heading {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 8px;
+        }
+
+        .heading a {
+          font-size: 14px;
+          margin-right: 16px;
+        }
+
+        grampsjs-blog-carousel {
+          margin: 0 var(--grampsjs-block-inset, 0);
+        }
       `,
     ]
   }
 
   renderContent() {
-    if (!this._data?.data?.length) {
+    const posts = this._data?.data ?? []
+    if (!posts.length) {
       return html`
         <h3>${this._('Latest Blog Post')}</h3>
         <p>${this._('None')}.</p>
       `
     }
-    const [latest] = this._data.data
     return html`
-      <h3>${this._('Latest Blog Post')}</h3>
-      <grampsjs-search-result-list
-        large
-        linked
-        .data="${[
-          {
-            object: latest,
-            object_type: 'source',
-            path: `blog/${latest.gramps_id}`,
-            secondary: formatBlogPostDate(latest, this.appState.i18n.lang),
-          },
-        ]}"
+      <div class="heading">
+        <h3>${this._(posts.length > 1 ? 'Blog' : 'Latest Blog Post')}</h3>
+        <a href="/blog">${this._('All posts')}</a>
+      </div>
+      <grampsjs-blog-carousel
+        .posts="${posts}"
         .appState="${this.appState}"
-        noSep
-      >
-      </grampsjs-search-result-list>
+      ></grampsjs-blog-carousel>
     `
   }
 
@@ -70,27 +82,32 @@ export class GrampsjsViewRecentBlogPosts extends GrampsjsConnectedComponent {
   }
 
   // The API can't sort by the date attribute, so this fetches the dates of
-  // all posts, sorts them here and then fetches the latest post with its
-  // media.
+  // all posts, sorts them here and then fetches the latest posts with their
+  // media and notes.
   async _updateGetData(url) {
     const list = await this.appState.apiGet(url)
     if ('error' in list) {
       this._setError(list)
       return
     }
-    const [latest] = sortBlogPosts(list.data ?? [])
-    if (!latest) {
+    const latest = sortBlogPosts(list.data ?? []).slice(0, CAROUSEL_POST_COUNT)
+    if (!latest.length) {
       this._setData([])
       return
     }
+    const handles = latest.map(post => post.handle)
     const data = await this.appState.apiGet(
-      `/api/sources/${latest.handle}?extend=media_list&keys=handle,gramps_id,title,attribute_list,change,media_list,extended`
+      `/api/sources/?handles=${handles.join(
+        ','
+      )}&extend=media_list,note_list&keys=handle,gramps_id,title,attribute_list,change,media_list,note_list,extended`
     )
     if ('error' in data) {
       this._setError(data)
       return
     }
-    this._setData([data.data])
+    // the API returns the posts in its own order
+    const byHandle = new Map((data.data ?? []).map(post => [post.handle, post]))
+    this._setData(handles.map(handle => byHandle.get(handle)).filter(Boolean))
   }
 
   _setData(data) {
