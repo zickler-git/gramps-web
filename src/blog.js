@@ -251,3 +251,32 @@ export function blogMediaRequests(data) {
       data: media,
     }))
 }
+
+// The tags of the posts other than the Blog tag, as [{handle, name, count}]
+// sorted by how many posts have them, then by name. `tags` are all tags of
+// the tree; tags no post has are left out.
+export function blogPostTags(posts, tags) {
+  const counts = new Map()
+  for (const post of posts) {
+    for (const handle of new Set(post.tag_list ?? [])) {
+      counts.set(handle, (counts.get(handle) ?? 0) + 1)
+    }
+  }
+  return (tags ?? [])
+    .filter(tag => counts.has(tag.handle) && tag.name !== 'Blog')
+    .map(tag => ({
+      handle: tag.handle,
+      name: tag.name,
+      count: counts.get(tag.handle),
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
+// The posts that have the tag with the given handle, or all of them
+// without one
+export function filterBlogPostsByTag(posts, tagHandle) {
+  if (!tagHandle) {
+    return posts
+  }
+  return posts.filter(post => (post.tag_list ?? []).includes(tagHandle))
+}

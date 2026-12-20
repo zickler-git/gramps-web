@@ -3,6 +3,9 @@ import {mdiPlus} from '@mdi/js'
 
 import '@material/web/fab/fab.js'
 import '@material/web/button/filled-tonal-button.js'
+import '@material/web/button/text-button.js'
+import '@material/web/chips/chip-set.js'
+import '@material/web/chips/filter-chip.js'
 import {GrampsjsView} from './GrampsjsView.js'
 import '../components/GrampsjsBlogPostPreview.js'
 import '../components/GrampsjsIcon.js'
@@ -10,7 +13,17 @@ import '../components/GrampsjsIcon.js'
 import {GrampsjsStaleDataMixin} from '../mixins/GrampsjsStaleDataMixin.js'
 
 import {fireEvent} from '../util.js'
-import {blogRules, grampsIdRules, sortBlogPosts} from '../blog.js'
+import {
+  blogPostTags,
+  blogRules,
+  filterBlogPostsByTag,
+  grampsIdRules,
+  sortBlogPosts,
+} from '../blog.js'
+import {fetchAllTags} from '../tags.js'
+
+// the tag bar shows this many rows of tags until it is expanded
+const TAG_ROWS = 2
 
 export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
   static get styles() {
@@ -57,6 +70,30 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
           outline-offset: -2px;
         }
 
+        #tags {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          margin: 0 16px 24px 16px;
+        }
+
+        md-chip-set {
+          flex: 1;
+          overflow: hidden;
+          /* rows of 32px chips with 8px between them */
+          max-height: calc(${TAG_ROWS} * 32px + ${TAG_ROWS - 1} * 8px);
+        }
+
+        #tags.expanded md-chip-set {
+          max-height: none;
+        }
+
+        md-filter-chip {
+          --md-filter-chip-selected-container-color: var(
+            --md-sys-color-secondary-container
+          );
+        }
+
         md-fab {
           position: fixed;
           bottom: 32px;
@@ -71,6 +108,10 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
       _dataSources: {type: Array},
       _dataNotes: {type: Array},
       _totalCount: {type: Number},
+      _tags: {type: Array},
+      _tag: {type: String},
+      _tagsExpanded: {type: Boolean},
+      _tagsOverflow: {type: Boolean},
       _page: {type: Number},
       _pages: {type: Number},
     }
@@ -85,11 +126,21 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
     this._firstLoaded = false
     this._totalCount = -1
     this._pages = -1
+    this._tags = []
+    this._tag = ''
+    this._tagsExpanded = false
+    this._tagsOverflow = false
+    this._resizeObserver = new ResizeObserver(() => this._checkTagsOverflow())
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    this._resizeObserver.disconnect()
   }
 
   renderContent() {
     return html`
-      ${this.renderPosts()}
+      ${this.renderTags()} ${this.renderPosts()}
       ${this._totalCount > 0 ? this.renderPagination() : ''}
       ${this.appState.permissions.canAdd ? this.renderFab() : ''}
     `
@@ -105,6 +156,69 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
         ></grampsjs-icon>
       </md-fab>
     `
+  }
+
+  // The tags of the posts as chips: a click shows only the posts with the
+  // tag, another click shows all posts again
+  renderTags() {
+    if (!this._tags.length) {
+      return ''
+    }
+    return html`
+      <div id="tags" class="${this._tagsExpanded ? 'expanded' : ''}">
+        <md-chip-set aria-label="${this._('Tags')}">
+          ${this._tags.map(
+            tag => html`
+              <md-filter-chip
+                label="${tag.name} · ${tag.count}"
+                ?selected="${tag.handle === this._tag}"
+                @click="${e => this._handleClickTag(e, tag.handle)}"
+              ></md-filter-chip>
+            `
+          )}
+        </md-chip-set>
+        ${this._tagsOverflow || this._tagsExpanded
+          ? html`<md-text-button @click="${this._toggleTagsExpanded}"
+              >${this._tagsExpanded
+                ? this._('Show less')
+                : this._('Show more')}</md-text-button
+            >`
+          : ''}
+      </div>
+    `
+  }
+
+  _toggleTagsExpanded() {
+    this._tagsExpanded = !this._tagsExpanded
+  }
+
+  _handleClickTag(e, handle) {
+    // the chip's own state follows _tag
+    e.preventDefault()
+    this._tag = this._tag === handle ? '' : handle
+    this._page = 1
+    this._fetchData()
+  }
+
+  updated(changed) {
+    super.updated?.(changed)
+    if (changed.has('_tags')) {
+      const chipSet = this.renderRoot.querySelector('md-chip-set')
+      this._resizeObserver.disconnect()
+      if (chipSet) {
+        this._resizeObserver.observe(chipSet)
+      }
+      this._checkTagsOverflow()
+    }
+  }
+
+  // whether the tags need more rows than are shown
+  _checkTagsOverflow() {
+    const chipSet = this.renderRoot?.querySelector('md-chip-set')
+    if (!chipSet || this._tagsExpanded) {
+      return
+    }
+    this._tagsOverflow = chipSet.scrollHeight > chipSet.clientHeight + 1
   }
 
   _handleClickAdd() {
@@ -185,10 +299,12 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
   async _fetchData() {
     this.loading = true
     try {
-      const posts = await this._fetchSortedPosts()
-      if (posts === null) {
+      const allPosts = await this._fetchSortedPosts()
+      if (allPosts === null) {
         return
       }
+      await this._updateTags(allPosts)
+      const posts = filterBlogPostsByTag(allPosts, this._tag)
       this._totalCount = posts.length
       this._pages = Math.ceil(this._totalCount / this._pageSize)
       const start = (this._page - 1) * this._pageSize
@@ -201,11 +317,20 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
     }
   }
 
+  // the tags of all posts; a selected tag no post has any more is cleared
+  async _updateTags(posts) {
+    const tags = await fetchAllTags(this.appState)
+    this._tags = blogPostTags(posts, Array.isArray(tags?.data) ? tags.data : [])
+    if (this._tag && !this._tags.some(tag => tag.handle === this._tag)) {
+      this._tag = ''
+    }
+  }
+
   async _fetchSortedPosts() {
     const data = await this.appState.apiGet(
       `/api/sources/?rules=${encodeURIComponent(
         JSON.stringify(blogRules)
-      )}&keys=handle,gramps_id,attribute_list,change`
+      )}&keys=handle,gramps_id,attribute_list,change,tag_list`
     )
     if ('error' in data) {
       this.error = true
