@@ -1,7 +1,7 @@
 // A short text from the records (an event description, a photo caption, a
 // source title, an attribute value) in the reader's language. Texts in
 // another script, or in another language that can be told (see
-// textLanguage.js), are translated on the fly by
+// textLanguage.js; Ukrainian and Russian too), are translated on the fly by
 // the translation service (translateUrl/texts), which keeps the
 // translations; the original is shown on hover. The texts of a page are
 // collected and sent at once.
@@ -77,7 +77,7 @@ export function readerText(appState, text, lang) {
   if (
     !text ||
     !appState?.frontendConfig?.translateUrl ||
-    !mayNeedTranslation(text, lang, {unsure: false})
+    !mayNeedTranslation(text, lang, {unsure: false, cyrillicLanguages: true})
   ) {
     return text ?? ''
   }
