@@ -71,7 +71,7 @@ describe('chart definitions', () => {
       ['I1', 1001],
     ])
     expect(generations(fan, {})).toEqual([
-      ['I1', 5],
+      ['I1', 11],
       ['I1', 2],
     ])
   })

@@ -427,7 +427,7 @@ export const chartDefinitions = {
 
   fan: {
     settings: [
-      ancestorsSetting('fanChartAnc', 4),
+      ancestorsSetting('fanChartAnc', 10),
       nameDisplayFormatSetting('fanChartNameDisplayFormat'),
     ],
     editable: false,
