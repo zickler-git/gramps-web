@@ -111,6 +111,30 @@ export class GrampsjsViewDashboard extends GrampsjsView {
     return [
       super.styles,
       css`
+        /* less space above the page title than other views have */
+        :host {
+          margin-top: 16px;
+        }
+
+        /* the tree's name, with the button to customize the page on the
+           same row at the end side, so it takes no height of its own */
+        .header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          justify-content: space-between;
+          column-gap: 16px;
+          row-gap: 8px;
+          margin-bottom: 16px;
+        }
+
+        /* the title takes the room the button leaves; on narrow screens
+           the button wraps below it */
+        .header > .welcome {
+          flex: 1 1 0;
+          min-width: min(100%, 280px);
+        }
+
         /* the column count follows the width beside the navigation */
         .dashboard-container {
           container-type: inline-size;
@@ -127,7 +151,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           grid-template-rows: auto 1fr;
-          column-gap: 24px;
+          column-gap: 16px;
           align-items: start;
         }
 
@@ -162,7 +186,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         /* three columns, each at most 560px wide */
         @container (min-width: 1500px) {
           .dashboard {
-            max-width: calc(3 * 560px + 2 * 24px);
+            max-width: calc(3 * 560px + 2 * 16px);
           }
 
           .columns {
@@ -197,7 +221,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
            is edited, the blocks sit inside an edit item */
         .column > div,
         .column > .edit-item > div {
-          margin-bottom: 24px;
+          margin-bottom: 16px;
           /* lists bring their own 16px inset, which the title and other
              content match, so all start 24px from the panel's edge */
           padding: 20px 8px 12px 8px;
@@ -227,7 +251,13 @@ export class GrampsjsViewDashboard extends GrampsjsView {
           flex-wrap: wrap;
           justify-content: flex-end;
           align-items: center;
-          margin: 0 0 16px 0;
+          /* the end of the header row; while editing, a row of its own */
+          margin-left: auto;
+        }
+
+        /* the editing controls and their hint take a row of their own */
+        .layout-bar.editing {
+          flex-basis: 100%;
         }
 
         .layout-bar .hint {
@@ -237,7 +267,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         }
 
         .edit-item {
-          margin-bottom: 24px;
+          margin-bottom: 16px;
           border: 2px dashed var(--md-sys-color-outline-variant, #ccc);
           border-radius: 14px;
           padding: 4px;
@@ -286,7 +316,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
           align-items: start;
           /* auto columns would stretch to fill the width */
           justify-content: start;
-          margin: 10px 0 16px 0;
+          margin: 0;
         }
 
         .welcome.no-image {
@@ -625,7 +655,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
       `
     }
     return html`
-      <div class="layout-bar">
+      <div class="layout-bar editing">
         <span class="hint"
           >${this._(
             'The layout is shared by everyone who uses this tree.'
@@ -686,7 +716,9 @@ export class GrampsjsViewDashboard extends GrampsjsView {
     return html`
       <div class="dashboard-container">
         <div class="dashboard">
-          ${this._renderWelcome(treeName)} ${this._renderLayoutBar()}
+          <div class="header">
+            ${this._renderWelcome(treeName)} ${this._renderLayoutBar()}
+          </div>
           <div class="columns">
             ${DASHBOARD_COLUMNS.map(
               column => html`

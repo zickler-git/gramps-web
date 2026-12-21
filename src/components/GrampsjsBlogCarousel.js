@@ -59,6 +59,12 @@ export class GrampsjsBlogCarousel extends GrampsjsAppStateMixin(LitElement) {
           --slide-gap: 16px;
         }
 
+        /* every card as tall as the tallest, so a short one starts at the
+           top instead of floating in the middle */
+        wa-carousel::part(scroll-container) {
+          align-items: stretch;
+        }
+
         wa-carousel::part(pagination) {
           margin-top: 8px;
         }
@@ -70,6 +76,7 @@ export class GrampsjsBlogCarousel extends GrampsjsAppStateMixin(LitElement) {
         a.slide {
           display: flex;
           flex-direction: column;
+          flex: 1 1 auto;
           width: 100%;
           color: inherit;
           text-decoration: none;
