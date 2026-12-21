@@ -44,6 +44,10 @@ import {chartNameDisplayFormat, menuSelectionHandler} from '../util.js'
 // Chart components and filter rules also count the selected person's
 // generation.
 
+// The default number of descendant generations: high enough that every chart
+// of descendants shows the whole branch
+const MAX_DESCENDANT_GENERATIONS = 1000
+
 const treeExtend = 'event_ref_list,primary_parent_family,family_list'
 
 const ancestorRule = (grampsId, generations) => ({
@@ -90,7 +94,7 @@ const nameDisplayFormatSetting = key => ({
     value: format,
     label: format,
   })),
-  default: chartNameDisplayFormat.surnameThenGiven,
+  default: chartNameDisplayFormat.givenThenSurname,
 })
 
 // Whether generations run in columns or in rows, with ancestors above. As
@@ -314,7 +318,7 @@ export const chartDefinitions = {
 
   descendant: {
     settings: [
-      descendantsSetting('descendantChartDesc', 1),
+      descendantsSetting('descendantChartDesc', MAX_DESCENDANT_GENERATIONS),
       orientationSetting('descendantChartOrientation', {descendants: true}),
       nameDisplayFormatSetting('descendantChartNameDisplayFormat'),
     ],
@@ -346,7 +350,7 @@ export const chartDefinitions = {
   hourglass: {
     settings: [
       ancestorsSetting('hourglassChartAnc', 2),
-      descendantsSetting('hourglassChartDesc', 1),
+      descendantsSetting('hourglassChartDesc', MAX_DESCENDANT_GENERATIONS),
       orientationSetting('hourglassChartOrientation'),
       nameDisplayFormatSetting('hourglassChartNameDisplayFormat'),
     ],

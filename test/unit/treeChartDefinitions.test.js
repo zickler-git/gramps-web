@@ -23,7 +23,7 @@ describe('chart definitions', () => {
       ancestors: 2,
       descendants: 4,
       orientation: 'horizontal',
-      nameDisplayFormat: chartNameDisplayFormat.surnameThenGiven,
+      nameDisplayFormat: chartNameDisplayFormat.givenThenSurname,
     })
   })
 
@@ -68,7 +68,7 @@ describe('chart definitions', () => {
     ])
     expect(generations(hourglass, {})).toEqual([
       ['I1', 3],
-      ['I1', 2],
+      ['I1', 1001],
     ])
     expect(generations(fan, {})).toEqual([
       ['I1', 5],
