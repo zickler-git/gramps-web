@@ -91,7 +91,7 @@ The "Print / PDF" button on an essay prepares it for printing or saving as PDF: 
 
 ### Tags and "Quick start"
 
-Essays get tags: the surnames of the families they are about, places and periods. On the blog page, a click on a tag shows only the essays with it. On the Home page, the "Quick start" block collects the surnames: the "Blog" part lists the surname tags with the number of essays, the "Family Tree" part lists the branches of the families. A tag counts as a surname when someone in the tree has that surname; different spellings (Явлінський, Явлинский, Евлинскій) match. To show a branch in the "Family Tree" part, add the same tag to the founder of the branch. Editors see in the block which surnames have no founder yet, with the oldest person of that surname as a suggestion.
+Essays get tags: the surnames of the families they are about, places and periods. On the blog page, a click on a tag shows only the essays with it. On the Home page, the "Quick start" block collects the surnames: the "Blog" part lists the surname tags with the number of essays, the "Family Tree" part lists the branches of the families. A tag counts as a surname when someone in the tree has that surname; different spellings (Явлінський, Явлинский, Евлинскій) match. To show a branch in the "Family Tree" part, add the same tag to the founder of the branch. Editors see in the block which surnames have no founder yet, with the oldest person of that surname as a suggestion. A click on a surname in the "Family Tree" part opens the descendant tree of the founder. On the blog page the selected tag moves to the front of the list, so it shows even when the list is folded; the "All tags" button unfolds the rest.
 
 ## 5. The tree
 
@@ -105,7 +105,7 @@ Menu "Family Tree". Choose the view at the top:
 
 **Moving around.** Click a person's card to put them at the centre. Hover to see a short summary; the "Person Details" link opens their page. Buttons next to the tree: back to the home person, back, centre, "Fit to window".
 
-**How many generations.** The gear button "Preferences": number of generations, direction (horizontal or vertical), "Name Display Format". "Download" saves the tree as an image.
+**How many generations.** The gear button "Preferences": number of generations, direction (horizontal or vertical), "Name Display Format". "Download" saves the tree as an image. By default the trees show all ancestors and descendants (the fan chart 10 generations) and names with the given name first ("Given Name First"). Changed preferences are remembered only in your browser.
 
 The **home person** is where the tree starts and what relationships are counted from. Set it on the Home page with "Set Home Person". If your account is linked to a person in the tree, that person becomes your home person.
 
@@ -134,6 +134,12 @@ A person's page is where everything about them is gathered. At the top: the name
 - Write **notes** in whatever language suits you. A reader of another language (including Ukrainian or Russian) sees "Translate this note" under it; the translation is saved for everyone as a machine translation until someone reviews it. "Show original" brings back the author's text.
 - **Short texts** — event descriptions, photo captions, source titles — are translated automatically as you read; hover to see the original. Keep them short and without abbreviations only insiders understand.
 - **Dates**: as complete as possible; mark uncertain ones as approximate ("about 1850").
+
+### Repositories, anniversaries and bookmarks
+
+- **Repositories** are the archives, libraries and websites that hold the sources: TsDIAL, AGAD, FamilySearch and others. A source points to its repository, with the call number (fond, opys, file) next to it. Documents kept by the family are in the repository «Родинний архів» (family archive). All repositories are in the "Lists" menu.
+- **Anniversaries** is a block on the Home page: events from the tree that happened on this day in past years, and how many years ago. Events without an exact day and month do not appear there.
+- **Bookmarks** are your own list: the "Bookmark this" button on the page of any object adds it to the "Bookmarks" menu. Bookmarks are kept only in your browser; others do not see them.
 
 ## 7. The Assistant
 

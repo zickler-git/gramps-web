@@ -91,7 +91,7 @@ Przycisk „Drukuj / PDF” na stronie eseju przygotowuje go do druku lub zapisu
 
 ### Znaczniki i „Szybki start”
 
-Eseje otrzymują znaczniki: nazwiska rodzin, których dotyczą, miejsca i okresy. Na stronie bloga kliknięcie znacznika pokazuje tylko eseje z nim. Na stronie głównej blok „Szybki start” zbiera nazwiska: część „Blog” pokazuje znaczniki-nazwiska z liczbą esejów, część „Drzewo genealogiczne” — gałęzie rodzin. Znacznik uznaje się za nazwisko, jeśli ktoś w drzewie nosi to nazwisko; różne zapisy (Явлінський, Явлинский, Евлинскій) są traktowane jako to samo. Aby gałąź pojawiła się w części „Drzewo genealogiczne”, dodaj ten sam znacznik protoplaście gałęzi. Redaktorzy widzą w bloku, które nazwiska nie mają jeszcze protoplasty, a jako podpowiedź — najstarszą osobę o tym nazwisku.
+Eseje otrzymują znaczniki: nazwiska rodzin, których dotyczą, miejsca i okresy. Na stronie bloga kliknięcie znacznika pokazuje tylko eseje z nim. Na stronie głównej blok „Szybki start” zbiera nazwiska: część „Blog” pokazuje znaczniki-nazwiska z liczbą esejów, część „Drzewo genealogiczne” — gałęzie rodzin. Znacznik uznaje się za nazwisko, jeśli ktoś w drzewie nosi to nazwisko; różne zapisy (Явлінський, Явлинский, Евлинскій) są traktowane jako to samo. Aby gałąź pojawiła się w części „Drzewo genealogiczne”, dodaj ten sam znacznik protoplaście gałęzi. Redaktorzy widzą w bloku, które nazwiska nie mają jeszcze protoplasty, a jako podpowiedź — najstarszą osobę o tym nazwisku. Kliknięcie nazwiska w części „Drzewo genealogiczne” otwiera drzewo potomków założyciela. Na stronie bloga wybrany znacznik przechodzi na początek listy, więc widać go także wtedy, gdy lista jest zwinięta; przycisk „Wszystkie tagi” rozwija pozostałe.
 
 ## 5. Drzewo
 
@@ -105,7 +105,7 @@ Menu „Drzewo genealogiczne”. U góry wybiera się widok:
 
 **Poruszanie się.** Kliknij kartę osoby, aby umieścić ją w środku drzewa. Po najechaniu myszą widać krótkie informacje; odnośnik „Szczegóły osoby” otwiera jej stronę. Przyciski obok drzewa: powrót do osoby początkowej, wstecz, wyśrodkuj, „Dopasuj do okna”.
 
-**Ile pokoleń.** Przycisk z kołem zębatym „Preferencje”: liczba pokoleń, kierunek (poziomo lub pionowo), „Format wyświetlania nazwy”. „Ściągnij” zapisuje drzewo jako obraz.
+**Ile pokoleń.** Przycisk z kołem zębatym „Preferencje”: liczba pokoleń, kierunek (poziomo lub pionowo), „Format wyświetlania nazwy”. „Ściągnij” zapisuje drzewo jako obraz. Domyślnie drzewa pokazują wszystkich przodków i potomków (wykres kołowy — 10 pokoleń), a imiona w formacie „Pierwsze Imię”. Zmienione ustawienia są zapamiętywane tylko w Twojej przeglądarce.
 
 **Osoba początkowa** to punkt wyjścia drzewa i liczenia pokrewieństwa. Ustawia się ją na stronie głównej przyciskiem „Oznacz jako osobę początkową”. Jeśli Twoje konto jest powiązane z osobą w drzewie, ona staje się osobą początkową.
 
@@ -134,6 +134,12 @@ Na stronie osoby zebrane jest wszystko o niej. U góry: imię, lata życia i „
 - **Notatki** pisz w języku, w którym Ci wygodnie. Czytelnik innego języka (także ukraińskiego czy rosyjskiego) widzi pod notatką „Przetłumacz tę notatkę”; tłumaczenie zapisuje się dla wszystkich jako maszynowe, dopóki ktoś go nie sprawdzi. „Pokaż oryginał” przywraca tekst autora.
 - **Krótkie teksty** — opisy wydarzeń, podpisy zdjęć, tytuły źródeł — są tłumaczone automatycznie podczas czytania; oryginał widać po najechaniu myszą. Pisz je zwięźle i bez skrótów zrozumiałych tylko dla wtajemniczonych.
 - **Daty** jak najpełniejsze; niepewne oznaczaj jako przybliżone („około 1850”).
+
+### Repozytoria, rocznice i zakładki
+
+- **Repozytoria** to archiwa, biblioteki i strony internetowe, w których przechowywane są źródła: CPAH we Lwowie (ЦДІАЛ), AGAD, FamilySearch i inne. Źródło wskazuje swoje repozytorium, a obok zapisana jest sygnatura (zespół, opis, jednostka). Dokumenty przechowywane w rodzinie zebrano w repozytorium «Родинний архів» (archiwum rodzinne). Wszystkie repozytoria są w menu „Listy”.
+- **Rocznice** to blok na stronie głównej: wydarzenia z drzewa, które miały miejsce tego dnia w minionych latach, i ile lat minęło. Wydarzenia bez dokładnego dnia i miesiąca się tam nie pojawiają.
+- **Zakładki** to Twoja własna lista: przycisk „Dodaj do zakładek” na stronie dowolnego obiektu dodaje go do menu „Zakładki”. Zakładki są przechowywane tylko w Twojej przeglądarce; inni ich nie widzą.
 
 ## 7. Asystent
 

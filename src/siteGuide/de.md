@@ -90,7 +90,7 @@ Die Schaltfläche „Drucken / PDF“ auf der Seite eines Essays bereitet ihn zu
 
 ### Tags und „Schnellstart“
 
-Essays bekommen Tags: die Familiennamen, um die es geht, Orte und Zeiträume. Auf der Blogseite zeigt ein Klick auf ein Tag nur die Essays damit. Auf der Startseite sammelt der Block „Schnellstart“ die Familiennamen: Der Teil „Blog“ zeigt die Namens-Tags mit der Zahl der Essays, der Teil „Stammbaum“ die Zweige der Familien. Ein Tag gilt als Familienname, wenn jemand im Stammbaum diesen Namen trägt; verschiedene Schreibweisen (Явлінський, Явлинский, Евлинскій) gelten als gleich. Damit ein Zweig im Teil „Stammbaum“ erscheint, geben Sie dasselbe Tag dem Stammvater des Zweigs. Bearbeiter sehen im Block, welchen Namen noch kein Stammvater zugeordnet ist, und als Vorschlag die älteste Person mit diesem Namen.
+Essays bekommen Tags: die Familiennamen, um die es geht, Orte und Zeiträume. Auf der Blogseite zeigt ein Klick auf ein Tag nur die Essays damit. Auf der Startseite sammelt der Block „Schnellstart“ die Familiennamen: Der Teil „Blog“ zeigt die Namens-Tags mit der Zahl der Essays, der Teil „Stammbaum“ die Zweige der Familien. Ein Tag gilt als Familienname, wenn jemand im Stammbaum diesen Namen trägt; verschiedene Schreibweisen (Явлінський, Явлинский, Евлинскій) gelten als gleich. Damit ein Zweig im Teil „Stammbaum“ erscheint, geben Sie dasselbe Tag dem Stammvater des Zweigs. Bearbeiter sehen im Block, welchen Namen noch kein Stammvater zugeordnet ist, und als Vorschlag die älteste Person mit diesem Namen. Ein Klick auf einen Familiennamen im Teil „Stammbaum“ öffnet den Nachkommenbaum des Stammvaters. Auf der Blogseite rückt das gewählte Tag an den Anfang der Liste, sodass es auch bei eingeklappter Liste sichtbar ist; die Schaltfläche „Alle Tags“ klappt die übrigen aus.
 
 ## 5. Der Stammbaum
 
@@ -104,7 +104,7 @@ Menü „Stammbaum“. Oben wählt man die Ansicht:
 
 **Durch den Baum gehen.** Klicken Sie auf die Karte einer Person, um sie in die Mitte zu setzen. Beim Darüberfahren erscheint eine Kurzinfo; der Link „Personendetails“ öffnet ihre Seite. Schaltflächen neben dem Baum: zurück zur Hauptperson, zurück, zentrieren, „An Fenster anpassen“.
 
-**Wie viele Generationen.** Die Zahnrad-Schaltfläche „Einstellungen“: Zahl der Generationen, Richtung (waagerecht oder senkrecht), „Name Anzeigeformat“. „Herunterladen“ speichert den Baum als Bild.
+**Wie viele Generationen.** Die Zahnrad-Schaltfläche „Einstellungen“: Zahl der Generationen, Richtung (waagerecht oder senkrecht), „Name Anzeigeformat“. „Herunterladen“ speichert den Baum als Bild. Standardmäßig zeigen die Bäume alle Vorfahren und Nachkommen (das Fächerdiagramm 10 Generationen) und die Namen mit dem Vornamen zuerst („Vorname zuerst“). Geänderte Einstellungen werden nur in Ihrem Browser gespeichert.
 
 Die **Hauptperson** ist der Ausgangspunkt des Baums und der Verwandtschaftsangaben. Man setzt sie auf der Startseite mit „Hauptperson setzen“. Ist Ihr Konto mit einer Person im Stammbaum verknüpft, wird diese zur Hauptperson.
 
@@ -133,6 +133,12 @@ Auf der Seite einer Person ist alles über sie gesammelt. Oben: Name, Lebensjahr
 - **Notizen** schreiben Sie in der Sprache, die Ihnen liegt. Wer eine andere Sprache liest (auch Ukrainisch oder Russisch), sieht darunter „Diese Notiz übersetzen“; die Übersetzung wird für alle als maschinell gespeichert, bis jemand sie prüft. „Original anzeigen“ zeigt wieder den Text des Autors.
 - **Kurze Texte** — Ereignisbeschreibungen, Bildunterschriften, Quellentitel — werden beim Lesen automatisch übersetzt; das Original sieht man beim Darüberfahren. Schreiben Sie sie knapp und ohne Abkürzungen, die nur Eingeweihte verstehen.
 - **Daten** möglichst vollständig; unsichere als ungefähr markieren („um 1850“).
+
+### Archive, Jahrestage und Lesezeichen
+
+- **Archive (Aufbewahrungsorte)** sind die Archive, Bibliotheken und Websites, in denen die Quellen liegen: TsDIAL, AGAD, FamilySearch und andere. Eine Quelle verweist auf ihren Aufbewahrungsort, daneben steht die Signatur (Fonds, Verzeichnis, Akte). Dokumente im Besitz der Familie sind im Aufbewahrungsort «Родинний архів» (Familienarchiv) gesammelt. Alle Aufbewahrungsorte stehen im Menü „Listen“.
+- **Jahrestage** ist ein Block auf der Startseite: Ereignisse aus dem Stammbaum, die an diesem Tag in früheren Jahren stattfanden, und wie viele Jahre seitdem vergangen sind. Ereignisse ohne genauen Tag und Monat erscheinen dort nicht.
+- **Lesezeichen** sind Ihre eigene Liste: Die Schaltfläche „Lesezeichen setzen“ auf der Seite eines beliebigen Objekts fügt es dem Menü „Lesezeichen“ hinzu. Lesezeichen werden nur in Ihrem Browser gespeichert; andere sehen sie nicht.
 
 ## 7. Der Assistent
 
