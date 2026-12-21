@@ -141,7 +141,38 @@ A person's page is where everything about them is gathered. At the top: the name
 - **Anniversaries** is a block on the Home page: events from the tree that happened on this day in past years, and how many years ago. Events without an exact day and month do not appear there.
 - **Bookmarks** are your own list: the "Bookmark this" button on the page of any object adds it to the "Bookmarks" menu. Bookmarks are kept only in your browser; others do not see them.
 
-## 7. The Assistant
+## 7. The map
+
+The "Map" menu shows the tree's places on a map: each marker is a place where something happened (a birth, a marriage, a move, a death). Only places with coordinates appear; if a place is missing, ask an editor to add its coordinates.
+
+- **A place.** Click a marker and a panel opens at the side with the events that happened there and the people connected with them.
+- **Search.** The "Search" field at the top finds places ("Places") and people ("People"). The map zooms to the place you choose.
+- **A person's path.** Choose a person in the search: only their places remain, joined by lines in the order of the events. The "Ancestors" button shows the places of all their ancestors — the geography of the family. The map button on a person's page leads here too.
+
+### Historical maps and time
+
+The layers button in the lower left corner of the map switches the background:
+
+- **"Base Map"** — today's map;
+- **"Historical Map"** — states, borders and names as they were in the chosen year (data from OpenHistoricalMap).
+
+The year is set with the **slider at the bottom** of the map; the current year is shown to its right. Move the slider to watch the borders change: in 1900 the Ternopil region was in Austria-Hungary and the Cherkasy region in the Russian Empire. On the base map the slider is inactive until the year filter is on.
+
+**Filter** — the button with lines at the right of the search field:
+
+- **"Year"** — only places with events near the slider's year: ±1, ±10, ±25, ±50 or ±100 years. The slider then moves this window through time, showing where the family lived in different decades. "Off" turns the filter off.
+- **"Event Type"** — only the chosen events, for example only births or burials.
+
+They work best together: the historical map, the year filter and the slider show the family's places within the borders of their time.
+
+**Also in the layers menu:**
+
+- **"Wikidata buildings"** — zoom in far and well-known buildings appear: churches, synagogues, town halls. Editors can add a building to the tree as a place.
+- **"Your maps"** — scans of old maps fitted to the terrain; a slider sets their opacity for comparison with today's map.
+
+The button on the right shows where you are now, and the map remembers the chosen layers and the last view in your browser.
+
+## 8. The Assistant
 
 The Assistant (menu "AI Assistant") is Claude, an artificial-intelligence model by Anthropic. It looks for the answer to your question in our tree and replies in the language of the question, with links to people, events and places.
 
@@ -159,7 +190,7 @@ The Assistant (menu "AI Assistant") is Claude, an artificial-intelligence model 
 - know what is not in the tree, and it must not make it up;
 - be free of mistakes: check anything important through the links.
 
-## 8. Summary
+## 9. Summary
 
 - The site is the family's private shared book: the tree, person pages, documents and essays.
 - Everyone can add to it according to their role: people, events, photos, memories, essays, preferably with sources.

@@ -25,10 +25,10 @@ describe('site guide', () => {
     )
   })
 
-  it.each(LANGS)('has the eight sections in %s', async lang => {
+  it.each(LANGS)('has the nine sections in %s', async lang => {
     const {markdown} = await loadSiteGuide(lang)
     const sections = markdown.match(/^## \d\. /gm) ?? []
-    expect(sections).toHaveLength(8)
+    expect(sections).toHaveLength(9)
     expect(markdown).toContain('{{admin}}')
     expect(markdown).toContain('{{contact}}')
     expect(markdown).toContain('`[[person:I0042]]`')

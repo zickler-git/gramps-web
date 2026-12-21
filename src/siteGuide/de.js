@@ -141,7 +141,38 @@ Auf der Seite einer Person ist alles über sie gesammelt. Oben: Name, Lebensjahr
 - **Jahrestage** ist ein Block auf der Startseite: Ereignisse aus dem Stammbaum, die an diesem Tag in früheren Jahren stattfanden, und wie viele Jahre seitdem vergangen sind. Ereignisse ohne genauen Tag und Monat erscheinen dort nicht.
 - **Lesezeichen** sind Ihre eigene Liste: Die Schaltfläche „Lesezeichen setzen“ auf der Seite eines beliebigen Objekts fügt es dem Menü „Lesezeichen“ hinzu. Lesezeichen werden nur in Ihrem Browser gespeichert; andere sehen sie nicht.
 
-## 7. Der Assistent
+## 7. Die Landkarte
+
+Das Menü „Landkarte“ zeigt die Orte des Stammbaums auf einer Karte: Jede Markierung ist ein Ort, an dem etwas geschah (Geburt, Heirat, Umzug, Tod). Es erscheinen nur Orte mit Koordinaten; fehlt ein Ort, bitten Sie einen Bearbeiter, seine Koordinaten einzutragen.
+
+- **Ein Ort.** Klicken Sie auf eine Markierung, und seitlich öffnet sich ein Feld mit den Ereignissen an diesem Ort und den Menschen, die damit verbunden sind.
+- **Suche.** Das Suchfeld oben findet Orte und Personen. Die Karte zoomt zum gewählten Ort.
+- **Der Weg einer Person.** Wählen Sie in der Suche eine Person: Nur ihre Orte bleiben, verbunden durch Linien in der Reihenfolge der Ereignisse. Die Schaltfläche „Vorfahren“ zeigt die Orte aller ihrer Vorfahren — die Geografie der Familie. Auch „In Landkarte öffnen“ auf der Personenseite führt hierher.
+
+### Historische Karten und die Zeit
+
+Die Ebenen-Schaltfläche unten links auf der Karte wechselt den Hintergrund:
+
+- **„Basiskarte“** — die heutige Karte;
+- **„Historische Karte“** — Staaten, Grenzen und Namen so, wie sie im gewählten Jahr waren (Daten von OpenHistoricalMap).
+
+Das Jahr stellt man mit dem **Schieberegler unten** auf der Karte ein; das aktuelle Jahr steht rechts daneben. Verschiebt man ihn, sieht man, wie sich die Grenzen änderten: 1900 lag die Gegend um Ternopil in Österreich-Ungarn, die um Tscherkassy im Russischen Reich. Auf der Basiskarte ist der Regler inaktiv, solange der Jahresfilter aus ist.
+
+**Filter** — die Schaltfläche mit Strichen rechts im Suchfeld:
+
+- **„Jahr“** — nur Orte mit Ereignissen nahe dem Jahr des Reglers: ±1, ±10, ±25, ±50 oder ±100 Jahre. Der Regler verschiebt dann dieses Zeitfenster, und man sieht, wo die Familie in verschiedenen Jahrzehnten lebte. Die erste Schaltfläche schaltet den Filter aus.
+- **Ereignistyp** — nur die gewählten Ereignisse, etwa nur Geburten oder Beerdigungen.
+
+Am anschaulichsten ist alles zusammen: historische Karte, Jahresfilter und Regler zeigen die Orte der Familie in den Grenzen ihrer Zeit.
+
+**Außerdem im Ebenen-Menü:**
+
+- **„Gebäude in Wikidata“** — stark vergrößert erscheinen bekannte Gebäude: Kirchen, Synagogen, Rathäuser. Bearbeiter können ein Gebäude als Ort in den Stammbaum aufnehmen.
+- **„Deine Karten“** — Scans alter Karten, ins Gelände eingepasst; ein Regler stellt ihre Deckkraft ein, zum Vergleich mit der heutigen Karte.
+
+Die Schaltfläche rechts zeigt, wo Sie gerade sind, und die Karte merkt sich die gewählten Ebenen und die letzte Ansicht in Ihrem Browser.
+
+## 8. Der Assistent
 
 Der Assistent (Menü „KI-Assistent“) ist Claude, ein KI-Modell von Anthropic. Er sucht die Antwort auf Ihre Frage in unserem Stammbaum und antwortet in der Sprache der Frage, mit Links zu Personen, Ereignissen und Orten.
 
@@ -159,7 +190,7 @@ Der Assistent (Menü „KI-Assistent“) ist Claude, ein KI-Modell von Anthropic
 - wissen, was nicht im Stammbaum steht, und er darf es nicht erfinden;
 - fehlerfrei sein: Prüfen Sie Wichtiges über die Links.
 
-## 8. Zusammenfassung
+## 9. Zusammenfassung
 
 - Die Website ist das geschlossene gemeinsame Buch der Familie: Stammbaum, Personenseiten, Dokumente und Essays.
 - Jeder kann es je nach Rolle ergänzen: mit Personen, Ereignissen, Fotos, Erinnerungen, Essays — am besten mit Quellen.

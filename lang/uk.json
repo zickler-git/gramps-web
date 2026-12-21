@@ -337,5 +337,14 @@
     "Mentioned in essays": "Згадки в нарисах",
     "Families: their stories in the blog and their branches in the tree.": "Родини: їхні історії в блозі та їхні гілки в дереві.",
     "No founder chosen yet. Add the family tag to the founder of the branch:": "Родоначальника ще не вибрано. Додайте мітку родини родоначальнику гілки:",
-    "oldest with this surname": "найстарший з цим прізвищем"
+    "oldest with this surname": "найстарший з цим прізвищем",
+    "The map could not be loaded.": "Не вдалося завантажити мапу.",
+    "Your maps": "Ваші карти",
+    "External": "Зовнішні",
+    "Opacity": "Непрозорість",
+    "Zoom in to see Wikidata buildings": "Наблизьте мапу, щоб побачити будівлі з Wikidata",
+    "Wikidata buildings": "Будівлі з Wikidata",
+    "No buildings here": "Тут немає будівель",
+    "Too many requests. Please try again later.": "Забагато запитів. Спробуйте пізніше.",
+    "External search failed": "Зовнішній пошук не вдався"
 }

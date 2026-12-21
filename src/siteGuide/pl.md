@@ -140,7 +140,38 @@ Na stronie osoby zebrane jest wszystko o niej. U góry: imię, lata życia i „
 - **Rocznice** to blok na stronie głównej: wydarzenia z drzewa, które miały miejsce tego dnia w minionych latach, i ile lat minęło. Wydarzenia bez dokładnego dnia i miesiąca się tam nie pojawiają.
 - **Zakładki** to Twoja własna lista: przycisk „Dodaj do zakładek” na stronie dowolnego obiektu dodaje go do menu „Zakładki”. Zakładki są przechowywane tylko w Twojej przeglądarce; inni ich nie widzą.
 
-## 7. Asystent
+## 7. Mapa
+
+Menu „Mapa” pokazuje miejsca z drzewa na mapie: każdy znacznik to miejsce, gdzie coś się wydarzyło (narodziny, ślub, przeprowadzka, śmierć). Na mapie są tylko miejsca ze współrzędnymi; jeśli jakiegoś brakuje, poproś redaktora o dodanie współrzędnych.
+
+- **Miejsce.** Kliknij znacznik, a z boku otworzy się panel z wydarzeniami, które tam zaszły, i osobami z nimi związanymi.
+- **Wyszukiwanie.** Pole wyszukiwania u góry znajduje miejsca i osoby. Mapa przybliży wybrane miejsce.
+- **Droga osoby.** Wybierz osobę w wyszukiwaniu: na mapie zostaną tylko jej miejsca, połączone liniami w kolejności wydarzeń. Przycisk przodków pokazuje miejsca wszystkich jej przodków — geografię rodu. Na mapę prowadzi też „Otwórz na mapie” na stronie osoby.
+
+### Mapy historyczne i czas
+
+Przycisk warstw w lewym dolnym rogu mapy przełącza podkład:
+
+- **„Mapa bazowa”** — współczesna mapa;
+- **„Mapa historyczna”** — państwa, granice i nazwy takie, jakie były w wybranym roku (dane OpenHistoricalMap).
+
+Rok wybiera się **suwakiem na dole** mapy, a bieżący rok widać po jego prawej stronie. Przesuwając suwak, widać, jak zmieniały się granice: w 1900 roku okolice Tarnopola należały do Austro-Węgier, a okolice Czerkas do Imperium Rosyjskiego. Na mapie bazowej suwak jest nieaktywny, dopóki nie włączy się filtra roku.
+
+**Filtr** — przycisk z kreskami po prawej stronie pola wyszukiwania:
+
+- **„Rok”** — tylko miejsca z wydarzeniami w pobliżu roku z suwaka: ±1, ±10, ±25, ±50 lub ±100 lat. Suwak przesuwa wtedy to „okno” w czasie i widać, gdzie rodzina mieszkała w różnych dekadach. Pierwszy przycisk wyłącza filtr.
+- **Typ wydarzenia** — tylko wybrane wydarzenia, na przykład tylko narodziny lub pochówki.
+
+Najbardziej obrazowo działają razem: mapa historyczna, filtr roku i suwak pokazują miejsca rodziny w granicach ich czasów.
+
+**Jeszcze w menu warstw:**
+
+- **„Budynki z Wikidata”** — po mocnym przybliżeniu pojawiają się znane budynki: kościoły, synagogi, ratusze. Redaktor może dodać budynek do drzewa jako miejsce.
+- **„Twoje mapy”** — skany starych map dopasowane do terenu; suwak ustawia ich krycie, aby porównać je ze współczesną mapą.
+
+Przycisk po prawej pokazuje, gdzie jesteś, a wybrane warstwy i ostatni widok mapa zapamiętuje w twojej przeglądarce.
+
+## 8. Asystent
 
 Asystent (menu „Asystent AI”) to Claude, model sztucznej inteligencji firmy Anthropic. Szuka odpowiedzi na Twoje pytanie w naszym drzewie i odpowiada w języku pytania, z odnośnikami do osób, wydarzeń i miejsc.
 
@@ -158,7 +189,7 @@ Asystent (menu „Asystent AI”) to Claude, model sztucznej inteligencji firmy 
 - wiedzieć tego, czego nie ma w drzewie, i nie powinien tego wymyślać;
 - być nieomylny: ważne rzeczy sprawdzaj przez odnośniki.
 
-## 8. Podsumowanie
+## 9. Podsumowanie
 
 - Strona to zamknięta wspólna księga rodziny: drzewo, strony osób, dokumenty i eseje.
 - Każdy może ją uzupełniać zgodnie ze swoją rolą: osobami, wydarzeniami, zdjęciami, wspomnieniami, esejami, najlepiej ze źródłami.

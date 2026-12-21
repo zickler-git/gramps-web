@@ -335,5 +335,15 @@
     "Mentioned in essays": "Wzmianki w esejach",
     "Families: their stories in the blog and their branches in the tree.": "Rodziny: ich historie na blogu i ich gałęzie w drzewie.",
     "No founder chosen yet. Add the family tag to the founder of the branch:": "Nie wybrano jeszcze protoplasty. Dodaj znacznik rodziny protoplaście gałęzi:",
-    "oldest with this surname": "najstarszy z tym nazwiskiem"
+    "oldest with this surname": "najstarszy z tym nazwiskiem",
+    "The map could not be loaded.": "Nie udało się wczytać mapy.",
+    "Base Map": "Mapa bazowa",
+    "Your maps": "Twoje mapy",
+    "External": "Zewnętrzne",
+    "Opacity": "Krycie",
+    "Zoom in to see Wikidata buildings": "Przybliż mapę, aby zobaczyć budynki z Wikidata",
+    "Wikidata buildings": "Budynki z Wikidata",
+    "No buildings here": "Brak budynków w tym miejscu",
+    "Too many requests. Please try again later.": "Zbyt wiele zapytań. Spróbuj ponownie później.",
+    "External search failed": "Wyszukiwanie zewnętrzne nie powiodło się"
 }
