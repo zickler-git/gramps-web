@@ -294,3 +294,11 @@ export function blogTagFromSearch(search) {
 export function blogUrlWithTag(name) {
   return name ? `/blog?tag=${encodeURIComponent(name)}` : '/blog'
 }
+
+// The tags with the selected one first, so it shows even when the list is
+// folded; the others keep their order, and the selected tag goes back to its
+// place once it is no longer selected
+export function selectedTagFirst(tags, tagHandle) {
+  const selected = tags.find(tag => tag.handle === tagHandle)
+  return selected ? [selected, ...tags.filter(tag => tag !== selected)] : tags
+}

@@ -1,5 +1,9 @@
 import {describe, it, expect} from 'vitest'
-import {blogPostTags, filterBlogPostsByTag} from '../../src/blog.js'
+import {
+  blogPostTags,
+  filterBlogPostsByTag,
+  selectedTagFirst,
+} from '../../src/blog.js'
 
 const tags = [
   {handle: 'blog', name: 'Blog'},
@@ -41,5 +45,22 @@ describe('filterBlogPostsByTag', () => {
 
   it('keeps all posts without a tag', () => {
     expect(filterBlogPostsByTag(posts, '')).toBe(posts)
+  })
+})
+
+describe('selectedTagFirst', () => {
+  const tags = [{handle: 'a'}, {handle: 'b'}, {handle: 'c'}]
+
+  it('puts the selected tag first and keeps the order of the others', () => {
+    expect(selectedTagFirst(tags, 'c').map(tag => tag.handle)).toEqual([
+      'c',
+      'a',
+      'b',
+    ])
+  })
+
+  it('keeps the order without a selected tag', () => {
+    expect(selectedTagFirst(tags, '')).toEqual(tags)
+    expect(selectedTagFirst(tags, 'x')).toEqual(tags)
   })
 })

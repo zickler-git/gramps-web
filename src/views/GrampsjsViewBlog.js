@@ -20,6 +20,7 @@ import {
   blogUrlWithTag,
   filterBlogPostsByTag,
   grampsIdRules,
+  selectedTagFirst,
   sortBlogPosts,
 } from '../blog.js'
 import {fetchAllTags} from '../tags.js'
@@ -172,7 +173,7 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
     return html`
       <div id="tags" class="${this._tagsExpanded ? 'expanded' : ''}">
         <md-chip-set aria-label="${this._('Tags')}">
-          ${this._tags.map(
+          ${selectedTagFirst(this._tags, this._tag).map(
             tag => html`
               <md-filter-chip
                 label="${tag.name} · ${tag.count}"
