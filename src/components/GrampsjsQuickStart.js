@@ -242,7 +242,7 @@ export class GrampsjsQuickStart extends GrampsjsStaleDataMixin(
                     ${tree.map(
                       entry => html`
                         <a
-                          href="/tree/${entry.person.grampsId}"
+                          href="/tree/descendant/${entry.person.grampsId}"
                           title="${this._display(
                             this._names[entry.person.handle] ?? ''
                           )}"
