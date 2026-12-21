@@ -186,7 +186,7 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
           ? html`<md-text-button @click="${this._toggleTagsExpanded}"
               >${this._tagsExpanded
                 ? this._('Show less')
-                : this._('Show more')}</md-text-button
+                : this._('All tags')}</md-text-button
             >`
           : ''}
       </div>
