@@ -3,6 +3,7 @@
 ## 1. About the site
 
 - **What is here.** The history of our family: a tree of people, families, events and places; photos, documents and other material; essays about people and branches of the family.
+- **Accuracy.** Most of the research was done with the help of artificial intelligence, so there may be inaccuracies or mistakes.
 - **Where it is.** At family.yavlinsky.me, on a rented server in Europe (OVH). The site runs on Gramps Web, an open-source genealogy program, with our own additions: the blog, translations and the assistant.
 - **Who has access.** Only the family. The site is private: to see it you need an account, which the administrator creates.
 - **Who runs it.** {{admin}}. The administrator creates accounts, assigns roles and looks after the backups.

@@ -4,6 +4,7 @@ export default `**Worum es geht.** Diese Seite erklärt, wie unsere Familienwebs
 ## 1. Über die Website
 
 - **Was es hier gibt.** Die Geschichte unserer Familie: ein Stammbaum mit Personen, Familien, Ereignissen und Orten; Fotos, Dokumente und andere Materialien; Essays über Menschen und Zweige der Familie.
+- **Genauigkeit.** Der Großteil der Forschung wurde mit Hilfe künstlicher Intelligenz durchgeführt, daher sind Ungenauigkeiten oder Fehler möglich.
 - **Wo sie liegt.** Unter family.yavlinsky.me, auf einem gemieteten Server in Europa (OVH). Die Website läuft mit Gramps Web, einem quelloffenen Genealogieprogramm, mit unseren eigenen Ergänzungen: Blog, Übersetzungen und Assistent.
 - **Wer Zugang hat.** Nur die Familie. Die Website ist geschlossen: Um sie zu sehen, braucht man ein Konto, das der Administrator anlegt.
 - **Wer sie betreut.** {{admin}}. Der Administrator legt Konten an, vergibt Rollen und kümmert sich um die Sicherungen.

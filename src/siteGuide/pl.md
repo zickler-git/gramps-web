@@ -3,6 +3,7 @@
 ## 1. O stronie
 
 - **Co tu jest.** Historia naszej rodziny: drzewo z osobami, rodzinami, wydarzeniami i miejscami; zdjęcia, dokumenty i inne materiały; eseje o ludziach i gałęziach rodziny.
+- **Dokładność.** Większość badań przeprowadzono z pomocą sztucznej inteligencji, dlatego możliwe są nieścisłości lub błędy.
 - **Gdzie jest.** Pod adresem family.yavlinsky.me, na wynajętym serwerze w Europie (OVH). Strona działa na Gramps Web, otwartym programie genealogicznym, z naszymi dodatkami: blogiem, tłumaczeniami i asystentem.
 - **Kto ma dostęp.** Tylko rodzina. Strona jest zamknięta: żeby ją zobaczyć, potrzebne jest konto, które zakłada administrator.
 - **Kto ją prowadzi.** {{admin}}. Administrator zakłada konta, nadaje role i dba o kopie zapasowe.
