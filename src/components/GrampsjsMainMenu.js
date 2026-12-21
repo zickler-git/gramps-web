@@ -33,6 +33,8 @@ import {
   mdiTimeline,
   mdiTimelineOutline,
   mdiPuzzleOutline,
+  mdiChevronDown,
+  mdiChevronUp,
 } from '@mdi/js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
@@ -42,57 +44,60 @@ import {getViews, translate} from '../plugins/registry.js'
 import './GrampsjsIcon.js'
 import './GrampsjsTooltip.js'
 
-// The destinations in groups. Each has the pages it is selected on: the page
-// it leads to and the pages below it, such as a task under the tasks. Object
-// pages are reached from many places, so they select no destination. The
-// icon is an outline one, and the filled one when selected.
-const GROUPS = [
-  [
-    {id: 'home', href: '/', pages: ['home'], label: 'Home'},
-    {id: 'guide', href: '/guide', pages: ['guide'], label: 'Site Instruction'},
-    {id: 'blog', href: '/blog', pages: ['blog'], label: 'Blog'},
-    {id: 'tree', href: '/tree', pages: ['tree'], label: 'Family Tree'},
-    {
-      id: 'timeline',
-      href: '/timeline',
-      pages: ['timeline'],
-      label: 'Timeline',
-    },
-    {id: 'map', href: '/map', pages: ['map'], label: 'Map'},
-    {
-      id: 'dna',
-      href: '/dna-matches',
-      pages: ['dna-matches', 'dna-chromosome', 'ydna'],
-      label: 'DNA',
-    },
-    {id: 'lists', href: '/people', pages: LISTS_PAGES, label: 'Lists'},
-    {id: 'media', href: '/medialist', pages: ['medialist'], label: 'Media'},
-    {id: 'chat', href: '/chat', pages: ['chat'], label: 'AI Assistant'},
-  ],
-  [
-    {id: 'recent', href: '/recent', pages: ['recent'], label: 'History'},
-    {
-      id: 'bookmarks',
-      href: '/bookmarks',
-      pages: ['bookmarks'],
-      label: '_Bookmarks',
-    },
-    {id: 'tasks', href: '/tasks', pages: ['tasks', 'task'], label: 'Tasks'},
-    {
-      id: 'reports',
-      href: '/reports',
-      pages: ['reports', 'report'],
-      label: '_Reports',
-    },
-    {id: 'export', href: '/export', pages: ['export'], label: 'Export'},
-    {
-      id: 'revisions',
-      href: '/revisions',
-      pages: ['revisions', 'revision'],
-      label: 'Revisions',
-    },
-  ],
+// The destinations: the main ones always shown, the rest under "More". Each
+// has the pages it is selected on: the page it leads to and the pages below
+// it, such as a task under the tasks. Object pages are reached from many
+// places, so they select no destination. The icon is an outline one, and the
+// filled one when selected.
+export const MAIN_ITEMS = [
+  {id: 'home', href: '/', pages: ['home'], label: 'Home'},
+  {id: 'guide', href: '/guide', pages: ['guide'], label: 'Site Instruction'},
+  {id: 'blog', href: '/blog', pages: ['blog'], label: 'Blog'},
+  {id: 'tree', href: '/tree', pages: ['tree'], label: 'Family Tree'},
+  {
+    id: 'timeline',
+    href: '/timeline',
+    pages: ['timeline'],
+    label: 'Timeline',
+  },
+  {id: 'map', href: '/map', pages: ['map'], label: 'Map'},
+  {
+    id: 'bookmarks',
+    href: '/bookmarks',
+    pages: ['bookmarks'],
+    label: '_Bookmarks',
+  },
+  {id: 'tasks', href: '/tasks', pages: ['tasks', 'task'], label: 'Tasks'},
+  {id: 'chat', href: '/chat', pages: ['chat'], label: 'AI Assistant'},
 ]
+
+export const MORE_ITEMS = [
+  {id: 'media', href: '/medialist', pages: ['medialist'], label: 'Media'},
+  {id: 'lists', href: '/people', pages: LISTS_PAGES, label: 'Lists'},
+  {
+    id: 'dna',
+    href: '/dna-matches',
+    pages: ['dna-matches', 'dna-chromosome', 'ydna'],
+    label: 'DNA',
+  },
+  {id: 'recent', href: '/recent', pages: ['recent'], label: 'History'},
+  {
+    id: 'revisions',
+    href: '/revisions',
+    pages: ['revisions', 'revision'],
+    label: 'Revisions',
+  },
+  {
+    id: 'reports',
+    href: '/reports',
+    pages: ['reports', 'report'],
+    label: '_Reports',
+  },
+  {id: 'export', href: '/export', pages: ['export'], label: 'Export'},
+]
+
+// whether "More" was left open, kept per browser
+const MORE_OPEN_KEY = 'grampsjs_menu_more'
 
 // [outline, filled] icons; a single one where MDI has no outline variant
 const ICONS = {
@@ -130,20 +135,32 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
           padding: 8px 12px 12px 12px;
         }
 
-        .group + .group {
+        .group + .group,
+        .group + .more {
           margin-top: 28px;
         }
 
-        .group {
+        .group,
+        .more {
           display: flex;
           flex-direction: column;
           gap: 2px;
         }
 
+        /* the toggle looks like an entry, in the secondary text colour */
+        .more-toggle {
+          border: none;
+          background: none;
+          width: 100%;
+          font-family: inherit;
+          cursor: pointer;
+        }
+
         a,
         a:link,
         a:visited,
-        a:hover {
+        a:hover,
+        .more-toggle {
           position: relative;
           display: flex;
           align-items: center;
@@ -163,7 +180,12 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
           --md-focus-ring-shape: 8px;
         }
 
-        a grampsjs-icon {
+        .more-toggle {
+          color: var(--md-sys-color-on-surface-variant);
+        }
+
+        a grampsjs-icon,
+        .more-toggle grampsjs-icon {
           flex: 0 0 auto;
           color: var(--md-sys-color-on-surface-variant);
         }
@@ -202,13 +224,63 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
   static get properties() {
     return {
       rail: {type: Boolean, reflect: true},
+      _moreOpen: {state: true},
     }
   }
 
   constructor() {
     super()
     this.rail = false
+    this._moreOpen = readMoreOpen()
     this._handlePluginsChanged = () => this.requestUpdate()
+  }
+
+  _toggleMore() {
+    this._moreOpen = !this._moreOpen
+    try {
+      localStorage.setItem(MORE_OPEN_KEY, this._moreOpen ? '1' : '0')
+    } catch {
+      // storage unavailable: the choice lasts until reload
+    }
+  }
+
+  // "More" is open when the user left it open, and always while one of its
+  // destinations is the current page, so the selected entry stays in view
+  _isMoreShown(items) {
+    return (
+      this._moreOpen ||
+      items.some(item => item.pages.includes(this.appState.path.page))
+    )
+  }
+
+  _moreToggle(open) {
+    const text = this._('More')
+    return html`
+      <button
+        id="nav-more"
+        class="more-toggle"
+        aria-expanded="${open ? 'true' : 'false'}"
+        aria-controls="nav-more-group"
+        aria-label="${text}"
+        @click="${this._toggleMore}"
+      >
+        <md-focus-ring inward></md-focus-ring>
+        <md-ripple></md-ripple>
+        <grampsjs-icon
+          path="${open ? mdiChevronUp : mdiChevronDown}"
+          color="currentColor"
+        ></grampsjs-icon>
+        <span class="label">${text}</span>
+      </button>
+      ${this.rail
+        ? html`<grampsjs-tooltip
+            for="nav-more"
+            placement="right"
+            .appState="${this.appState}"
+            >${text}</grampsjs-tooltip
+          >`
+        : ''}
+    `
   }
 
   connectedCallback() {
@@ -289,20 +361,34 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
   }
 
   render() {
+    const shown = items => items.filter(item => this._isShown(item.id))
+    const more = shown(MORE_ITEMS)
+    const moreOpen = this._isMoreShown(more)
     return html`
       <nav aria-label="${this._('Menu')}">
-        ${[
-          ...GROUPS.map(group =>
-            group
-              .filter(item => this._isShown(item.id))
-              .map(item => this._item(item))
-          ),
-          this._pluginItems(),
-        ]
+        ${[shown(MAIN_ITEMS).map(item => this._item(item)), this._pluginItems()]
           .filter(group => group.length > 0)
           .map(group => html`<div class="group">${group}</div>`)}
+        ${more.length > 0
+          ? html`<div class="more">
+              ${this._moreToggle(moreOpen)}
+              ${moreOpen
+                ? html`<div class="group" id="nav-more-group">
+                    ${more.map(item => this._item(item))}
+                  </div>`
+                : ''}
+            </div>`
+          : ''}
       </nav>
     `
+  }
+}
+
+function readMoreOpen() {
+  try {
+    return localStorage.getItem(MORE_OPEN_KEY) === '1'
+  } catch {
+    return false
   }
 }
 

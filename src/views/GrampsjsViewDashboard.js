@@ -286,7 +286,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
           align-items: start;
           /* auto columns would stretch to fill the width */
           justify-content: start;
-          margin: 10px 0 32px 0;
+          margin: 10px 0 16px 0;
         }
 
         .welcome.no-image {
@@ -299,6 +299,15 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         .welcome h2 {
           grid-area: title;
           margin: 0 0 12px 0;
+        }
+
+        /* without a note the title alone sits above the blocks */
+        .welcome.no-note h2 {
+          margin-bottom: 0;
+        }
+
+        .welcome.no-note {
+          grid-template-rows: auto;
         }
 
         .welcome-image {
@@ -345,7 +354,11 @@ export class GrampsjsViewDashboard extends GrampsjsView {
       return ''
     }
     return html`
-      <div class="welcome ${imageHandle ? '' : 'no-image'}">
+      <div
+        class="welcome ${imageHandle ? '' : 'no-image'} ${noteHandle
+          ? ''
+          : 'no-note'}"
+      >
         ${treeName ? html`<h2>${treeName}</h2>` : ''}
         ${imageHandle
           ? html`<div class="welcome-image">
