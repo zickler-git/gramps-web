@@ -20,7 +20,7 @@ describe('chart definitions', () => {
       hourglassChartDesc: 4,
     })
     expect(values).toEqual({
-      ancestors: 2,
+      ancestors: 1000,
       descendants: 4,
       orientation: 'horizontal',
       nameDisplayFormat: chartNameDisplayFormat.givenThenSurname,
@@ -67,7 +67,7 @@ describe('chart definitions', () => {
       ['I1', 4],
     ])
     expect(generations(hourglass, {})).toEqual([
-      ['I1', 3],
+      ['I1', 1001],
       ['I1', 1001],
     ])
     expect(generations(fan, {})).toEqual([

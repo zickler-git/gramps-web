@@ -349,7 +349,7 @@ export const chartDefinitions = {
 
   hourglass: {
     settings: [
-      ancestorsSetting('hourglassChartAnc', 2),
+      ancestorsSetting('hourglassChartAnc', WHOLE_TREE),
       descendantsSetting('hourglassChartDesc', WHOLE_TREE),
       orientationSetting('hourglassChartOrientation'),
       nameDisplayFormatSetting('hourglassChartNameDisplayFormat'),
