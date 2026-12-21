@@ -1,5 +1,5 @@
 /*
-The number of objects of each type in the tree, as a table whose rows lead
+The number of objects of each type in the tree, as a list whose rows lead
 to the lists
 */
 
@@ -32,64 +32,50 @@ export class GrampsjsStatistics extends GrampsjsAppStateMixin(LitElement) {
           display: block;
         }
 
-        table {
-          width: 100%;
+        /* one link per type, the whole row clickable. A list rather than a
+           table: Safari does not position a link's overlay against a table
+           row, so the overlays of all rows covered the page and every tap
+           opened the last row's list */
+        ul {
+          list-style: none;
           margin: 0 0 8px 0;
-          border-collapse: collapse;
+          padding: 0;
         }
 
-        tr {
-          position: relative;
-        }
-
-        tr:hover td {
-          background-color: var(--grampsjs-body-font-color-5);
-        }
-
-        td {
-          padding: 8px 16px;
-        }
-
-        td:first-child {
-          border-radius: 8px 0 0 8px;
-        }
-
-        td:last-child {
-          border-radius: 0 8px 8px 0;
-        }
-
-        td.label a,
-        td.label a:link,
-        td.label a:visited,
-        td.label a:hover {
+        a,
+        a:link,
+        a:visited,
+        a:hover {
           display: flex;
           align-items: center;
           gap: 12px;
+          padding: 8px 16px;
+          border-radius: 8px;
           color: var(--grampsjs-body-font-color);
           text-decoration: none;
           outline: none;
         }
 
-        /* the link covers the whole row */
-        td.label a::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: 8px;
+        a:hover {
+          background-color: var(--grampsjs-body-font-color-5);
         }
 
-        td.label a:focus-visible::after {
+        a:focus-visible {
           outline: 2px solid var(--md-sys-color-primary);
           outline-offset: -2px;
         }
 
-        td.label grampsjs-icon {
+        grampsjs-icon {
           flex: none;
           color: var(--grampsjs-text-secondary-color);
         }
 
-        td.number {
-          text-align: right;
+        .label {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .number {
           font-weight: var(--grampsjs-font-weight-medium);
           font-variant-numeric: tabular-nums;
         }
@@ -112,26 +98,24 @@ export class GrampsjsStatistics extends GrampsjsAppStateMixin(LitElement) {
     const format = this._numberFormat()
     return html`
       <h3>${this._('Statistics')}</h3>
-      <table>
+      <ul>
         ${TYPES.filter(([key]) => key in this.data).map(
           ([key, icon, path, label]) => html`
-            <tr>
-              <td class="label">
-                <a href="/${path}">
-                  <grampsjs-icon
-                    path="${objectIconPath[icon]}"
-                    color="currentColor"
-                    height="20"
-                    width="20"
-                  ></grampsjs-icon>
-                  ${this._(label)}
-                </a>
-              </td>
-              <td class="number">${format.format(this.data[key])}</td>
-            </tr>
+            <li>
+              <a href="/${path}">
+                <grampsjs-icon
+                  path="${objectIconPath[icon]}"
+                  color="currentColor"
+                  height="20"
+                  width="20"
+                ></grampsjs-icon>
+                <span class="label">${this._(label)}</span>
+                <span class="number">${format.format(this.data[key])}</span>
+              </a>
+            </li>
           `
         )}
-      </table>
+      </ul>
     `
   }
 
