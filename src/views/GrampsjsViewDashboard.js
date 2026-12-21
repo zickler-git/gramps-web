@@ -132,7 +132,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
            the button wraps below it */
         .header > .welcome {
           flex: 1 1 0;
-          min-width: min(100%, 280px);
+          min-width: min(100%, 120px);
         }
 
         /* the column count follows the width beside the navigation */
@@ -338,6 +338,12 @@ export class GrampsjsViewDashboard extends GrampsjsView {
 
         .welcome.no-note {
           grid-template-rows: auto;
+        }
+
+        /* the title alone needs no grid, whose empty rows would add gaps
+           on narrow screens */
+        .welcome.no-note.no-image {
+          display: block;
         }
 
         .welcome-image {
