@@ -67,7 +67,7 @@ Eseje pisze się w prostym Markdownie. Karta „Podgląd” w edytorze od razu p
 - Ramki: wiersz `> [!NOTE]`, `> [!TIP]` lub `> [!WARNING]` nad akapitem zaczynającym się od `> `.
 - Kod osoby lub zdjęcia (np. I0042) widać w adresie jej strony.
 
-Akapit to jeden wiersz; między akapitami zostaw pusty wiersz. Osoby wspomniane w eseju dostają na swojej stronie rozdział „Mentioned in essays”.
+Akapit to jeden wiersz; między akapitami zostaw pusty wiersz. Osoby wspomniane w eseju dostają na swojej stronie rozdział „Wzmianki w esejach”.
 
 Edytor nie pokazuje tekstu tak, jak będzie wyglądał: piszesz znaczniki, a wynik widać w „Podglądzie”. Znaczników nie trzeba pamiętać: przyciski nad tekstem wstawiają je za Ciebie — rozdział, pogrubienie, listę, ramkę, tabelę, zdjęcie z drzewa lub nowe zdjęcie, odnośnik do osoby, rodziny, miejsca lub źródła.
 

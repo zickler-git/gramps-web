@@ -68,7 +68,7 @@ Essays werden in einfachem Markdown geschrieben. Der Reiter „Vorschau“ im Ed
 - Rahmen: eine Zeile \`> [!NOTE]\`, \`> [!TIP]\` oder \`> [!WARNING]\` über einem Absatz, der mit \`> \` beginnt.
 - Den Code einer Person oder eines Fotos (z. B. I0042) sieht man in der Adresse ihrer Seite.
 
-Ein Absatz ist eine Zeile; zwischen Absätzen bleibt eine Leerzeile. Personen, die in einem Essay erwähnt werden, erhalten auf ihrer Seite den Abschnitt „Mentioned in essays“.
+Ein Absatz ist eine Zeile; zwischen Absätzen bleibt eine Leerzeile. Personen, die in einem Essay erwähnt werden, erhalten auf ihrer Seite den Abschnitt „In Essays erwähnt“.
 
 Der Editor zeigt den Text nicht so, wie er auf der Seite aussieht: Sie schreiben das Markup, und die „Vorschau“ zeigt das Ergebnis. Das Markup muss man sich nicht merken: Die Schaltflächen über dem Text fügen es ein — Abschnitt, fett, Liste, Rahmen, Tabelle, Foto aus dem Stammbaum oder neues Foto, Link zu einer Person, Familie, einem Ort oder einer Quelle.
 
