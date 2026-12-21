@@ -260,9 +260,9 @@ describe('GrampsjsViewTree', () => {
       view._changeNumberSetting(separation, field)
       view._resetSettings()
       vi.runAllTimers()
-      expect(field.value).toBe('2')
+      expect(field.value).toBe('1000')
       expect(updateSettings).toHaveBeenCalledOnce()
-      expect(updateSettings.mock.calls[0][0].relationshipChartAnc).toBe(2)
+      expect(updateSettings.mock.calls[0][0].relationshipChartAnc).toBe(1000)
     })
   })
 
@@ -752,7 +752,7 @@ describe('expanded branches', () => {
     const {view, apiGet, expand} = makeBranchView()
     expand('F')
     expect(lastRules(apiGet)).toEqual([
-      {name: 'IsLessThanNthGenerationAncestorOf', values: ['I1', 4]},
+      {name: 'IsLessThanNthGenerationAncestorOf', values: ['I1', 1001]},
       {name: 'IsLessThanNthGenerationDescendantOf', values: ['I1', 2]},
       {name: 'IsLessThanNthGenerationAncestorOf', values: ['I2', 2]},
     ])

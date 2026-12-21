@@ -44,9 +44,9 @@ import {chartNameDisplayFormat, menuSelectionHandler} from '../util.js'
 // Chart components and filter rules also count the selected person's
 // generation.
 
-// The default number of descendant generations: high enough that every chart
-// of descendants shows the whole branch
-const MAX_DESCENDANT_GENERATIONS = 1000
+// The default number of generations, and degrees of separation, high enough
+// that a chart shows the whole tree
+const WHOLE_TREE = 1000
 
 const treeExtend = 'event_ref_list,primary_parent_family,family_list'
 
@@ -288,7 +288,7 @@ function renderConnectionControls(view) {
 export const chartDefinitions = {
   ancestor: {
     settings: [
-      ancestorsSetting('treeChartAnc', 3),
+      ancestorsSetting('treeChartAnc', WHOLE_TREE),
       orientationSetting('treeChartOrientation'),
       nameDisplayFormatSetting('treeChartNameDisplayFormat'),
     ],
@@ -318,7 +318,7 @@ export const chartDefinitions = {
 
   descendant: {
     settings: [
-      descendantsSetting('descendantChartDesc', MAX_DESCENDANT_GENERATIONS),
+      descendantsSetting('descendantChartDesc', WHOLE_TREE),
       orientationSetting('descendantChartOrientation', {descendants: true}),
       nameDisplayFormatSetting('descendantChartNameDisplayFormat'),
     ],
@@ -350,7 +350,7 @@ export const chartDefinitions = {
   hourglass: {
     settings: [
       ancestorsSetting('hourglassChartAnc', 2),
-      descendantsSetting('hourglassChartDesc', MAX_DESCENDANT_GENERATIONS),
+      descendantsSetting('hourglassChartDesc', WHOLE_TREE),
       orientationSetting('hourglassChartOrientation'),
       nameDisplayFormatSetting('hourglassChartNameDisplayFormat'),
     ],
@@ -388,7 +388,7 @@ export const chartDefinitions = {
         label: 'Max Degree of Separation',
         type: 'number',
         min: 0,
-        default: 2,
+        default: WHOLE_TREE,
       },
       nameDisplayFormatSetting('relationshipChartNameDisplayFormat'),
     ],
