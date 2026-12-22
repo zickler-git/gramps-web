@@ -140,7 +140,7 @@ Auf der Seite einer Person ist alles über sie gesammelt. Oben: Name, Lebensjahr
 
 - **Archive (Aufbewahrungsorte)** sind die Archive, Bibliotheken und Websites, in denen die Quellen liegen: TsDIAL, AGAD, FamilySearch und andere. Eine Quelle verweist auf ihren Aufbewahrungsort, daneben steht die Signatur (Fonds, Verzeichnis, Akte). Dokumente im Besitz der Familie sind im Aufbewahrungsort «Родинний архів» (Familienarchiv) gesammelt. Alle Aufbewahrungsorte stehen im Menü „Listen“.
 - **Jahrestage** ist ein Block auf der Startseite: Ereignisse aus dem Stammbaum, die an diesem Tag in früheren Jahren stattfanden, und wie viele Jahre seitdem vergangen sind. Ereignisse ohne genauen Tag und Monat erscheinen dort nicht.
-- **Lesezeichen** sind Ihre eigene Liste: Die Schaltfläche „Lesezeichen setzen“ auf der Seite eines beliebigen Objekts fügt es dem Menü „Lesezeichen“ hinzu. Jeder Essay hat dieselbe Schaltfläche neben „Drucken / PDF“; Essays mit Lesezeichen stehen oben auf der Seite „Lesezeichen“. Lesezeichen gehören zu Ihrem Konto und sind auf allen Ihren Geräten gleich; andere sehen sie nicht.
+- **Lesezeichen** sind Ihre eigene Liste: Die Schaltfläche „Lesezeichen setzen“ auf der Seite eines beliebigen Objekts fügt es dem Menü „Lesezeichen“ hinzu. Jeder Essay hat ein Lesezeichen-Symbol in der Zeile mit Autor und Datum, vor „Drucken / PDF“; Essays mit Lesezeichen stehen oben auf der Seite „Lesezeichen“. Lesezeichen gehören zu Ihrem Konto und sind auf allen Ihren Geräten gleich; andere sehen sie nicht.
 
 ## 7. Die Landkarte
 

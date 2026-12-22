@@ -6,7 +6,9 @@ import {isPlayableMime} from './GrampsjsMediaPlayer.js'
 import './GrampsjsGallery.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {mdiBookmark, mdiBookmarkOutline, mdiPrinterOutline} from '@mdi/js'
+import '@material/web/iconbutton/icon-button.js'
 import '@material/web/button/text-button.js'
+import './GrampsjsTooltip.js'
 import './GrampsjsIcon.js'
 import {BLOG_BOOKMARKS, blogPostNote, formatBlogPostDate} from '../blog.js'
 import {fireEvent} from '../util.js'
@@ -121,17 +123,32 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: 4px 16px;
+          gap: 4px 8px;
         }
 
+        /* icons only, right after the date; they keep together */
         .date .buttons {
-          display: flex;
-          flex-wrap: wrap;
-          margin-left: -12px;
+          display: inline-flex;
+          align-items: center;
+          margin: -8px 0;
         }
 
         .date md-text-button {
           --md-text-button-label-text-color: var(
+            --grampsjs-text-secondary-color
+          );
+          --md-text-button-icon-color: var(--grampsjs-text-secondary-color);
+        }
+
+        .date md-icon-button {
+          --md-icon-button-icon-color: var(--grampsjs-text-secondary-color);
+          --md-icon-button-hover-icon-color: var(
+            --grampsjs-text-secondary-color
+          );
+          --md-icon-button-focus-icon-color: var(
+            --grampsjs-text-secondary-color
+          );
+          --md-icon-button-pressed-icon-color: var(
             --grampsjs-text-secondary-color
           );
         }
@@ -374,6 +391,9 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     }
     const versions = this._versions
     const version = this._currentVersion(versions)
+    const bookmarkLabel = this._bookmarked
+      ? this._('Remove bookmark')
+      : this._('Bookmark this')
     return html`
       <article lang="${version.lang || ''}">
         ${this._renderLanguages(versions, version)}
@@ -389,17 +409,23 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
               .join(' · ')}
           </span>
           <span class="buttons no-print">
-            <md-text-button class="bookmark" @click="${this._toggleBookmark}">
+            <md-icon-button
+              id="button-bookmark"
+              class="bookmark"
+              aria-label="${bookmarkLabel}"
+              @click="${this._toggleBookmark}"
+            >
               <grampsjs-icon
-                slot="icon"
                 path="${this._bookmarked ? mdiBookmark : mdiBookmarkOutline}"
                 color="currentColor"
               ></grampsjs-icon>
-              ${this._bookmarked
-                ? this._('Remove bookmark')
-                : this._('Bookmark this')}
-            </md-text-button>
-            <md-text-button @click="${this._print}">
+            </md-icon-button>
+            <grampsjs-tooltip
+              for="button-bookmark"
+              content="${bookmarkLabel}"
+              .appState="${this.appState}"
+            ></grampsjs-tooltip>
+            <md-text-button class="print" @click="${this._print}">
               <grampsjs-icon
                 slot="icon"
                 path="${mdiPrinterOutline}"

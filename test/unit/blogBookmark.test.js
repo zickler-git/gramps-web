@@ -38,27 +38,27 @@ describe('bookmarking an essay', () => {
     document.body.innerHTML = ''
   })
 
-  it('has the bookmark button before "Print / PDF"', async () => {
+  it('has the bookmark icon before "Print / PDF", after the date', async () => {
     const el = await renderPost()
-    const buttons = [
-      ...el.shadowRoot.querySelectorAll('.buttons md-text-button'),
-    ]
-    expect(buttons.map(b => b.textContent.trim())).toEqual([
-      'Bookmark this',
-      'Print / PDF',
-    ])
+    const buttons = el.shadowRoot.querySelector('.date .buttons')
+    const bookmark = buttons.querySelector('md-icon-button.bookmark')
+    expect(bookmark.getAttribute('aria-label')).toBe('Bookmark this')
+    expect(bookmark.textContent.trim()).toBe('')
+    expect(bookmark.nextElementSibling.tagName).toBe('GRAMPSJS-TOOLTIP')
+    const print = buttons.querySelector('md-text-button.print')
+    expect(print.textContent.trim()).toBe('Print / PDF')
   })
 
   it('adds and removes the essay under the blog bookmarks', async () => {
     const el = await renderPost()
-    const button = el.shadowRoot.querySelector('md-text-button.bookmark')
+    const button = el.shadowRoot.querySelector('md-icon-button.bookmark')
     button.click()
     await el.updateComplete
     expect(getTreeBookmarks()).toEqual({blog: ['post-handle']})
-    expect(button.textContent.trim()).toBe('Remove bookmark')
+    expect(button.getAttribute('aria-label')).toBe('Remove bookmark')
     button.click()
     await el.updateComplete
     expect(getTreeBookmarks()).toEqual({blog: []})
-    expect(button.textContent.trim()).toBe('Bookmark this')
+    expect(button.getAttribute('aria-label')).toBe('Bookmark this')
   })
 })
