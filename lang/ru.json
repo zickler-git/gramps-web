@@ -624,5 +624,7 @@
     "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "Действуют везде, где этот пользователь входит; он может их изменить. Без базового лица используется связанное лицо.",
     "Not set": "Не задано",
     "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "Язык, тема, символы и вид древа сохраняются за вашей учётной записью; остальное — на этом устройстве",
-    "Account home person": "Базовое лицо"
+    "Account home person": "Базовое лицо",
+    "Log in to Family Archives": "Войти в Family Archives",
+    "Register to Family Archives": "Зарегистрироваться в Family Archives"
 }

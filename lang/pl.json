@@ -350,5 +350,7 @@
     "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "Obowiązują wszędzie, gdzie ten użytkownik się loguje; może je zmienić. Bez osoby głównej używana jest powiązana osoba.",
     "Not set": "Nie ustawiono",
     "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "Język, motyw, symbole i widok drzewa są zapisane na Twoim koncie; reszta — na tym urządzeniu",
-    "Account home person": "Osoba początkowa"
+    "Account home person": "Osoba początkowa",
+    "Log in to Family Archives": "Zaloguj się do Family Archives",
+    "Register to Family Archives": "Zarejestruj się w Family Archives"
 }

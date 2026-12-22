@@ -559,5 +559,7 @@
   "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.",
   "Not set": "Not set",
   "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "Language, theme, symbols and the tree view follow your account; the rest is saved on this device",
-  "Account home person": "Home person"
+  "Account home person": "Home person",
+  "Log in to Family Archives": "Log in to Family Archives",
+  "Register to Family Archives": "Register to Family Archives"
 }

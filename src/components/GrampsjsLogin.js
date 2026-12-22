@@ -296,7 +296,7 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
           @submit="${this._submitLogin}"
           @keydown="${this._handleFormKeydown}"
         >
-          <h2>${this._('Log in to Gramps Web')}</h2>
+          <h2>${this._('Log in to Family Archives')}</h2>
           ${localAuthDisabled
             ? ''
             : html`

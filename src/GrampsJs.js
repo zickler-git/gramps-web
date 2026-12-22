@@ -1070,7 +1070,7 @@ export class GrampsJs extends LitElement {
 
   _updateTitle() {
     const {page, pageId} = this.appState.path
-    const suffix = getTreeName(this.appState) || 'Gramps Web'
+    const suffix = getTreeName(this.appState) || 'Family Archives'
     if (OBJECT_PAGES.has(page) && pageId) {
       document.title = `${pageId} · ${suffix}`
       return
