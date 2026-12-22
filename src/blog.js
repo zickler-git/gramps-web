@@ -57,6 +57,9 @@ export function withBlogDate(attributeList, value) {
 
 // The first note of a post that exists and is not a translation, from its
 // extended notes: the post's text in its original language.
+// Bookmarks of essays are kept under their own key, by source handle
+export const BLOG_BOOKMARKS = 'blog'
+
 export function blogPostNote(source) {
   const notes = source?.extended?.notes ?? []
   return (source?.note_list ?? [])

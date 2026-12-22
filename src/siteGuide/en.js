@@ -141,7 +141,7 @@ A person's page is where everything about them is gathered. At the top: the name
 
 - **Repositories** are the archives, libraries and websites that hold the sources: TsDIAL, AGAD, FamilySearch and others. A source points to its repository, with the call number (fond, opys, file) next to it. Documents kept by the family are in the repository «Родинний архів» (family archive). All repositories are in the "Lists" menu.
 - **Anniversaries** is a block on the Home page: events from the tree that happened on this day in past years, and how many years ago. Events without an exact day and month do not appear there.
-- **Bookmarks** are your own list: the "Bookmark this" button on the page of any object adds it to the "Bookmarks" menu. Bookmarks are kept only in your browser; others do not see them.
+- **Bookmarks** are your own list: the "Bookmark this" button on the page of any object adds it to the "Bookmarks" menu. Every essay has the same button, next to "Print / PDF"; bookmarked essays are listed at the top of the "Bookmarks" page. Bookmarks are kept with your account, so they are the same on all your devices; others do not see them.
 
 ## 7. The map
 

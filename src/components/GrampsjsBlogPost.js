@@ -5,11 +5,12 @@ import './GrampsjsImg.js'
 import {isPlayableMime} from './GrampsjsMediaPlayer.js'
 import './GrampsjsGallery.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {mdiPrinterOutline} from '@mdi/js'
+import {mdiBookmark, mdiBookmarkOutline, mdiPrinterOutline} from '@mdi/js'
 import '@material/web/button/text-button.js'
 import './GrampsjsIcon.js'
-import {blogPostNote, formatBlogPostDate} from '../blog.js'
+import {BLOG_BOOKMARKS, blogPostNote, formatBlogPostDate} from '../blog.js'
 import {fireEvent} from '../util.js'
+import {addBookmark, deleteBookmark, hasBookmark} from '../api.js'
 import {
   languageName,
   postVersions,
@@ -123,11 +124,16 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
           gap: 4px 16px;
         }
 
+        .date .buttons {
+          display: flex;
+          flex-wrap: wrap;
+          margin-left: -12px;
+        }
+
         .date md-text-button {
           --md-text-button-label-text-color: var(
             --grampsjs-text-secondary-color
           );
-          margin-left: -12px;
         }
 
         @media (min-width: 768px) {
@@ -169,6 +175,7 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
   static get properties() {
     return {
       source: {type: Object},
+      _bookmarked: {type: Boolean},
       note: {type: Object},
       _objects: {type: Object},
       // the language the reader chose, null for the interface language
@@ -183,6 +190,8 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
   constructor() {
     super()
     this.source = {}
+    this._bookmarked = false
+    this._boundBookmarkChanged = () => this._updateBookmarked()
     this.note = {}
     // the objects the essay refers to
     this._objects = {}
@@ -194,6 +203,9 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
   }
 
   willUpdate(changed) {
+    if (changed.has('source')) {
+      this._updateBookmarked()
+    }
     if (
       changed.has('source') &&
       changed.get('source')?.handle !== this.source?.handle
@@ -376,14 +388,26 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
               .filter(Boolean)
               .join(' · ')}
           </span>
-          <md-text-button class="no-print" @click="${this._print}">
-            <grampsjs-icon
-              slot="icon"
-              path="${mdiPrinterOutline}"
-              color="currentColor"
-            ></grampsjs-icon>
-            ${this._('Print')} / PDF
-          </md-text-button>
+          <span class="buttons no-print">
+            <md-text-button class="bookmark" @click="${this._toggleBookmark}">
+              <grampsjs-icon
+                slot="icon"
+                path="${this._bookmarked ? mdiBookmark : mdiBookmarkOutline}"
+                color="currentColor"
+              ></grampsjs-icon>
+              ${this._bookmarked
+                ? this._('Remove bookmark')
+                : this._('Bookmark this')}
+            </md-text-button>
+            <md-text-button @click="${this._print}">
+              <grampsjs-icon
+                slot="icon"
+                path="${mdiPrinterOutline}"
+                color="currentColor"
+              ></grampsjs-icon>
+              ${this._('Print')} / PDF
+            </md-text-button>
+          </span>
         </div>
         ${this.source?.media_list?.length
           ? html`<div id="image">${this._renderImage()}</div>`
@@ -399,6 +423,32 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
   }
 
   // The images further down load only when seen, so they are loaded before
+  connectedCallback() {
+    super.connectedCallback()
+    window.addEventListener('bookmark:changed', this._boundBookmarkChanged)
+  }
+
+  disconnectedCallback() {
+    window.removeEventListener('bookmark:changed', this._boundBookmarkChanged)
+    super.disconnectedCallback()
+  }
+
+  _updateBookmarked() {
+    const handle = this.source?.handle
+    this._bookmarked = !!handle && hasBookmark(BLOG_BOOKMARKS, handle)
+  }
+
+  _toggleBookmark() {
+    const {handle} = this.source
+    if (!handle) return
+    if (this._bookmarked) {
+      deleteBookmark(BLOG_BOOKMARKS, handle)
+    } else {
+      addBookmark(BLOG_BOOKMARKS, handle)
+    }
+    fireEvent(this, 'bookmark:changed')
+  }
+
   // printing: "Save as PDF" in the print dialog gives the PDF
   async _print() {
     const images = []

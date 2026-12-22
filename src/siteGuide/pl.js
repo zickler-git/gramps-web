@@ -141,7 +141,7 @@ Na stronie osoby zebrane jest wszystko o niej. U góry: imię, lata życia i „
 
 - **Repozytoria** to archiwa, biblioteki i strony internetowe, w których przechowywane są źródła: CPAH we Lwowie (ЦДІАЛ), AGAD, FamilySearch i inne. Źródło wskazuje swoje repozytorium, a obok zapisana jest sygnatura (zespół, opis, jednostka). Dokumenty przechowywane w rodzinie zebrano w repozytorium «Родинний архів» (archiwum rodzinne). Wszystkie repozytoria są w menu „Listy”.
 - **Rocznice** to blok na stronie głównej: wydarzenia z drzewa, które miały miejsce tego dnia w minionych latach, i ile lat minęło. Wydarzenia bez dokładnego dnia i miesiąca się tam nie pojawiają.
-- **Zakładki** to Twoja własna lista: przycisk „Dodaj do zakładek” na stronie dowolnego obiektu dodaje go do menu „Zakładki”. Zakładki są przechowywane tylko w Twojej przeglądarce; inni ich nie widzą.
+- **Zakładki** to Twoja własna lista: przycisk „Dodaj do zakładek” na stronie dowolnego obiektu dodaje go do menu „Zakładki”. Każdy esej ma taki sam przycisk obok „Drukuj / PDF”; eseje z zakładką są pokazane na górze strony „Zakładki”. Zakładki są zapisane na Twoim koncie, więc są takie same na wszystkich Twoich urządzeniach; inni ich nie widzą.
 
 ## 7. Mapa
 
