@@ -625,5 +625,15 @@
     "Account home person": "Hauptperson",
     "Log in to Family Archives": "Bei Family Archives anmelden",
     "Register to Family Archives": "Bei Family Archives registrieren",
-    "All posts": "Alle Essays"
+    "All posts": "Alle Essays",
+    "Time on the site": "Zeit auf der Website",
+    "Where the users of the tree spend their time, by section": "Wo die Benutzer des Stammbaums ihre Zeit verbringen, nach Bereichen",
+    "Last %s days": "Letzte %s Tage",
+    "No visits yet": "Noch keine Besuche",
+    "Last visit": "Letzter Besuch",
+    "Activity: user": "Benutzer",
+    "Activity: days": "Tage",
+    "Activity: total": "Gesamt",
+    "Activity: never": "Noch nie",
+    "Activity: other": "Sonstiges"
 }

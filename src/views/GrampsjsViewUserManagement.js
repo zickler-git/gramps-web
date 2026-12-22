@@ -19,6 +19,8 @@ import '../components/GrampsjsUsers.js'
 import '../components/GrampsjsShareUrl.js'
 import '../components/GrampsjsChatPermissions.js'
 import '../components/GrampsjsRelogin.js'
+import '../components/GrampsjsActivity.js'
+import {activityAvailable} from '../activity.js'
 
 export class GrampsjsViewUserManagement extends GrampsjsStaleDataMixin(
   GrampsjsView
@@ -158,6 +160,19 @@ export class GrampsjsViewUserManagement extends GrampsjsStaleDataMixin(
             <grampsjs-chat-permissions
               .appState="${this.appState}"
             ></grampsjs-chat-permissions>
+          </grampsjs-collapsible-section>`
+        : ''}
+      ${activityAvailable(this.appState) && this.userData.length
+        ? html`<grampsjs-collapsible-section
+            heading="${this._('Time on the site')}"
+            description="${this._(
+              'Where the users of the tree spend their time, by section'
+            )}"
+          >
+            <grampsjs-activity
+              .appState="${this.appState}"
+              .users="${this.userData}"
+            ></grampsjs-activity>
           </grampsjs-collapsible-section>`
         : ''}
       <grampsjs-users

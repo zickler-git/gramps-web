@@ -439,5 +439,15 @@
     "Account home person": "אדם הבית",
     "Log in to Family Archives": "כניסה ל־Family Archives",
     "Register to Family Archives": "הרשמה ל־Family Archives",
-    "All posts": "כל המסות"
+    "All posts": "כל המסות",
+    "Time on the site": "זמן באתר",
+    "Where the users of the tree spend their time, by section": "היכן משתמשי האילן מבלים את זמנם, לפי מדורים",
+    "Last %s days": "%s הימים האחרונים",
+    "No visits yet": "עדיין אין ביקורים",
+    "Last visit": "ביקור אחרון",
+    "Activity: user": "משתמש",
+    "Activity: days": "ימים",
+    "Activity: total": "סה״כ",
+    "Activity: never": "עדיין לא",
+    "Activity: other": "אחר"
 }

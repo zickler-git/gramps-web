@@ -37,6 +37,7 @@ import {appStateUpdatePermissions, getInitialAppState} from './appState.js'
 import {HistoryPoller, historyNotifications} from './historyPoller.js'
 import {fetchLinkedPerson, supportsPersonLink} from './userPersonLink.js'
 import {AccountPrefsSync} from './accountPrefs.js'
+import {ActivityTracker} from './activity.js'
 import {
   LOADING_STATE_INITIAL,
   LOADING_STATE_UNAUTHORIZED,
@@ -129,6 +130,8 @@ export class GrampsJs extends LitElement {
     this._linkedPersonGeneration = 0
     // the language, home person and a few other settings follow the account
     this._accountPrefs = new AccountPrefsSync(this.appState)
+    // time on the site by section, for the tree owner's overview
+    this._activity = new ActivityTracker(() => this.appState)
     this._historyPoller = new HistoryPoller(
       (endpoint, options) => this.appState.apiGet(endpoint, options),
       () => this.appState.auth.claims.sub
@@ -809,6 +812,7 @@ export class GrampsJs extends LitElement {
           this._setReady()
         }
         this._accountPrefs.start(this.appState)
+        this._activity.start()
         this._loadHomePersonInfo()
         this._loadLinkedPerson()
         this._loadPlaceNames()
@@ -1301,6 +1305,7 @@ export class GrampsJs extends LitElement {
 
   _handleLogout(e) {
     this._historyPoller.stop()
+    this._activity?.stop()
     this._linkedPersonGeneration += 1
     this._updateAppState({linkedPerson: null})
     this._metadataConfirmed = false

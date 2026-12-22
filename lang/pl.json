@@ -353,5 +353,15 @@
     "Account home person": "Osoba początkowa",
     "Log in to Family Archives": "Zaloguj się do Family Archives",
     "Register to Family Archives": "Zarejestruj się w Family Archives",
-    "All posts": "Wszystkie eseje"
+    "All posts": "Wszystkie eseje",
+    "Time on the site": "Czas na stronie",
+    "Where the users of the tree spend their time, by section": "Gdzie użytkownicy drzewa spędzają czas, według działów",
+    "Last %s days": "Ostatnie %s dni",
+    "No visits yet": "Brak odwiedzin",
+    "Last visit": "Ostatnia wizyta",
+    "Activity: user": "Użytkownik",
+    "Activity: days": "Dni",
+    "Activity: total": "Razem",
+    "Activity: never": "Jeszcze nie",
+    "Activity: other": "Inne"
 }

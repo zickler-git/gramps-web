@@ -562,5 +562,15 @@
   "Account home person": "Home person",
   "Log in to Family Archives": "Log in to Family Archives",
   "Register to Family Archives": "Register to Family Archives",
-  "All posts": "All posts"
+  "All posts": "All posts",
+  "Time on the site": "Time on the site",
+  "Where the users of the tree spend their time, by section": "Where the users of the tree spend their time, by section",
+  "Last %s days": "Last %s days",
+  "No visits yet": "No visits yet",
+  "Last visit": "Last visit",
+  "Activity: user": "User",
+  "Activity: days": "Days",
+  "Activity: total": "Total",
+  "Activity: never": "Never",
+  "Activity: other": "Other"
 }

@@ -354,5 +354,15 @@
     "Account home person": "Базова особа",
     "Log in to Family Archives": "Увійти до Family Archives",
     "Register to Family Archives": "Зареєструватися в Family Archives",
-    "All posts": "Усі нариси"
+    "All posts": "Усі нариси",
+    "Time on the site": "Час на сайті",
+    "Where the users of the tree spend their time, by section": "Де користувачі дерева проводять час, за розділами",
+    "Last %s days": "Останні %s днів",
+    "No visits yet": "Відвідувань ще немає",
+    "Last visit": "Останній візит",
+    "Activity: user": "Користувач",
+    "Activity: days": "Днів",
+    "Activity: total": "Разом",
+    "Activity: never": "Ще не заходив",
+    "Activity: other": "Інше"
 }

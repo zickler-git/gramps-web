@@ -627,5 +627,15 @@
     "Account home person": "Базовое лицо",
     "Log in to Family Archives": "Войти в Family Archives",
     "Register to Family Archives": "Зарегистрироваться в Family Archives",
-    "All posts": "Все очерки"
+    "All posts": "Все очерки",
+    "Time on the site": "Время на сайте",
+    "Where the users of the tree spend their time, by section": "Где пользователи древа проводят время, по разделам",
+    "Last %s days": "Последние %s дней",
+    "No visits yet": "Посещений пока нет",
+    "Last visit": "Последний визит",
+    "Activity: user": "Пользователь",
+    "Activity: days": "Дней",
+    "Activity: total": "Всего",
+    "Activity: never": "Ещё не заходил",
+    "Activity: other": "Другое"
 }
