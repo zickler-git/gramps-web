@@ -16,7 +16,14 @@ import {
   fetchActivity,
 } from '../activity.js'
 
-export const ACTIVITY_PERIODS = [7, 30, 90]
+// days; 0 is all the time
+export const ACTIVITY_PERIODS = [7, 30, 90, 365, 0]
+
+function periodLabel(days, translate) {
+  if (days === 0) return translate('All time')
+  if (days === 365) return translate('Past year')
+  return translate('Last %s days', days)
+}
 
 // Seconds as "2 h 15 min" in the reader's language
 export function formatDuration(seconds, locale) {
@@ -156,7 +163,7 @@ class GrampsjsActivity extends GrampsjsAppStateMixin(LitElement) {
         ${ACTIVITY_PERIODS.map(
           days => html`
             <md-filter-chip
-              label="${this._('Last %s days', days)}"
+              label="${periodLabel(days, (...args) => this._(...args))}"
               ?selected="${days === this._days}"
               @click="${() => this._selectDays(days)}"
             ></md-filter-chip>

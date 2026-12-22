@@ -635,5 +635,7 @@
     "Activity: days": "Tage",
     "Activity: total": "Gesamt",
     "Activity: never": "Noch nie",
-    "Activity: other": "Sonstiges"
+    "Activity: other": "Sonstiges",
+    "Past year": "Letztes Jahr",
+    "All time": "Gesamter Zeitraum"
 }

@@ -637,5 +637,7 @@
     "Activity: days": "Дней",
     "Activity: total": "Всего",
     "Activity: never": "Ещё не заходил",
-    "Activity: other": "Другое"
+    "Activity: other": "Другое",
+    "Past year": "Год",
+    "All time": "Всё время"
 }

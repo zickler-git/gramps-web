@@ -364,5 +364,7 @@
     "Activity: days": "Днів",
     "Activity: total": "Разом",
     "Activity: never": "Ще не заходив",
-    "Activity: other": "Інше"
+    "Activity: other": "Інше",
+    "Past year": "Рік",
+    "All time": "Весь час"
 }

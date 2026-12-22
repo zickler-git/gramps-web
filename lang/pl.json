@@ -363,5 +363,7 @@
     "Activity: days": "Dni",
     "Activity: total": "Razem",
     "Activity: never": "Jeszcze nie",
-    "Activity: other": "Inne"
+    "Activity: other": "Inne",
+    "Past year": "Rok",
+    "All time": "Cały czas"
 }

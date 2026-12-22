@@ -572,5 +572,7 @@
   "Activity: days": "Days",
   "Activity: total": "Total",
   "Activity: never": "Never",
-  "Activity: other": "Other"
+  "Activity: other": "Other",
+  "Past year": "Past year",
+  "All time": "All time"
 }
