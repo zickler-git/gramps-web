@@ -108,6 +108,8 @@ Menu „Drzewo genealogiczne”. U góry wybiera się widok:
 
 **Osoba początkowa** to punkt wyjścia drzewa i liczenia pokrewieństwa. Ustawia się ją na stronie głównej przyciskiem „Oznacz jako osobę początkową”. Jeśli Twoje konto jest powiązane z osobą w drzewie, ona staje się osobą początkową.
 
+Osoba początkowa, zakładki, język interfejsu, motyw, symbole i widok drzewa są zapisane na Twoim koncie: logując się z telefonu lub innego komputera, zobaczysz te same ustawienia. Właściciel drzewa może z góry ustawić krewnemu język i osobę początkową: „Ustawienia” → „Zarządzanie użytkownikami” → ołówek przy użytkowniku → „Ustawienia na wszystkich urządzeniach”.
+
 Z uprawnieniami redaktora można dodawać krewnych prosto z drzewa: przycisk z ołówkiem → „Dodaj członka rodziny” → ojciec, matka, dziecko lub małżonek.
 
 ## 6. Strony osób

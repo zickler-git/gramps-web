@@ -431,5 +431,10 @@
     "Opacity": "אטימות",
     "Zoom in to see Wikidata buildings": "יש להתקרב כדי לראות מבנים מוויקינתונים",
     "Wikidata buildings": "מבנים מוויקינתונים",
-    "No buildings here": "אין כאן מבנים"
+    "No buildings here": "אין כאן מבנים",
+    "Settings on every device": "הגדרות בכל המכשירים",
+    "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "חלות בכל מקום שבו משתמש זה מתחבר; הוא יכול לשנות אותן. ללא אדם מרכזי, משמש האדם המקושר.",
+    "Not set": "לא הוגדר",
+    "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "השפה, ערכת הנושא, הסמלים ותצוגת האילן נשמרים בחשבון שלך; השאר — במכשיר זה",
+    "Account home person": "אדם הבית"
 }

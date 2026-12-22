@@ -109,6 +109,8 @@ Menü „Stammbaum“. Oben wählt man die Ansicht:
 
 Die **Hauptperson** ist der Ausgangspunkt des Baums und der Verwandtschaftsangaben. Man setzt sie auf der Startseite mit „Hauptperson setzen“. Ist Ihr Konto mit einer Person im Stammbaum verknüpft, wird diese zur Hauptperson.
 
+Hauptperson, Lesezeichen, Sprache der Oberfläche, Design, Symbole und Stammbaumansicht gehören zu Ihrem Konto: Wer sich vom Handy oder einem anderen Computer anmeldet, findet dieselben Einstellungen vor. Der Eigentümer des Stammbaums kann einem Verwandten Sprache und Hauptperson im Voraus festlegen: „Einstellungen“ → „Benutzerverwaltung“ → Stift neben dem Benutzer → „Einstellungen auf allen Geräten“.
+
 Mit Bearbeiterrechten kann man Verwandte direkt im Baum hinzufügen: Stift-Schaltfläche → „Familienmitglied hinzufügen“ → Vater, Mutter, Kind oder Ehepartner(in).
 
 ## 6. Personenseiten

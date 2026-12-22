@@ -554,5 +554,10 @@
   "Mentioned in essays": "Mentioned in essays",
   "Families: their stories in the blog and their branches in the tree.": "Families: their stories in the blog and their branches in the tree.",
   "No founder chosen yet. Add the family tag to the founder of the branch:": "No founder chosen yet. Add the family tag to the founder of the branch:",
-  "oldest with this surname": "oldest with this surname"
+  "oldest with this surname": "oldest with this surname",
+  "Settings on every device": "Settings on every device",
+  "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.",
+  "Not set": "Not set",
+  "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "Language, theme, symbols and the tree view follow your account; the rest is saved on this device",
+  "Account home person": "Home person"
 }

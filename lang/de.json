@@ -617,5 +617,10 @@
     "Mentioned in essays": "In Essays erwähnt",
     "Families: their stories in the blog and their branches in the tree.": "Familien: ihre Geschichten im Blog und ihre Zweige im Stammbaum.",
     "No founder chosen yet. Add the family tag to the founder of the branch:": "Noch kein Stammvater gewählt. Fügen Sie dem Stammvater des Zweigs das Familien-Tag hinzu:",
-    "oldest with this surname": "ältester Träger dieses Namens"
+    "oldest with this surname": "ältester Träger dieses Namens",
+    "Settings on every device": "Einstellungen auf allen Geräten",
+    "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "Gelten überall, wo sich dieser Benutzer anmeldet; er kann sie ändern. Ohne Ausgangsperson wird die verknüpfte Person verwendet.",
+    "Not set": "Nicht festgelegt",
+    "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "Sprache, Design, Symbole und Stammbaumansicht gehören zu Ihrem Konto; der Rest wird auf diesem Gerät gespeichert",
+    "Account home person": "Hauptperson"
 }

@@ -6,6 +6,7 @@ import {html, css, LitElement} from 'lit'
 import '@material/web/select/filled-select.js'
 import '@material/web/select/select-option.js'
 import '@material/web/checkbox/checkbox.js'
+import {keyed} from 'lit/directives/keyed.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import './GrampsjsFormString.js'
@@ -57,6 +58,16 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
           flex: 1;
           min-width: 0;
         }
+
+        md-filled-select#lang {
+          width: 100%;
+        }
+
+        p.hint {
+          margin-top: 4px;
+          font-size: 14px;
+          color: var(--grampsjs-body-font-color-60, inherit);
+        }
       `,
     ]
   }
@@ -69,6 +80,10 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
       newUser: {type: Boolean},
       personLink: {type: Boolean},
       canwelcome: {type: Boolean},
+      // the account's settings (language, home person) the tree owner may
+      // set, or null when they cannot be set here
+      accountPrefs: {type: Object},
+      _translations: {type: Array},
     }
   }
 
@@ -80,6 +95,21 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
     this.newUser = false
     this.personLink = false
     this.canwelcome = false
+    this.accountPrefs = null
+    this._translations = []
+  }
+
+  firstUpdated() {
+    if (this.accountPrefs) {
+      this._fetchTranslations()
+    }
+  }
+
+  async _fetchTranslations() {
+    const res = await this.appState.apiGet('/api/translations/')
+    if (Array.isArray(res?.data)) {
+      this._translations = res.data
+    }
   }
 
   // Whether the new user chooses their password with the link in a welcome
@@ -175,6 +205,7 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
         ></grampsjs-help-button>
       </p>
       ${this.personLink ? this._renderPerson() : ''}
+      ${this.accountPrefs ? this._renderAccountPrefs() : ''}
     `
   }
 
@@ -193,6 +224,64 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
         @object-list:changed="${this._handlePersonChange}"
       ></grampsjs-form-select-object-list>
     `
+  }
+
+  // The language and home person the user gets on every device
+  _renderAccountPrefs() {
+    const {lang = '', homePersonHandle = ''} = this.accountPrefs
+    return html`
+      <h3 class="label">${this._('Settings on every device')}</h3>
+      <p class="hint">
+        ${this._(
+          'Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.'
+        )}
+      </p>
+      <p>
+        ${keyed(
+          this._translations.length,
+          html`<md-filled-select
+            id="lang"
+            label="${this._('Language')}"
+            @change="${this._handleLangChange}"
+          >
+            <md-select-option value="" ?selected="${!lang}">
+              <div slot="headline">${this._('Not set')}</div>
+            </md-select-option>
+            ${this._translations.map(
+              t => html`<md-select-option
+                value="${t.language}"
+                ?selected="${t.language === lang}"
+              >
+                <div slot="headline">${t.native}</div>
+              </md-select-option>`
+            )}
+          </md-filled-select>`
+        )}
+      </p>
+      <h3 class="label">${this._('Account home person')}</h3>
+      <grampsjs-form-select-object-list
+        id="home-person"
+        objectType="person"
+        fixedMenuPosition
+        .objectsInitial="${homePersonHandle
+          ? [{object_type: 'person', handle: homePersonHandle}]
+          : []}"
+        .appState="${this.appState}"
+        @select-object:changed="${this._handleHomePersonChange}"
+        @object-list:changed="${this._handleHomePersonChange}"
+      ></grampsjs-form-select-object-list>
+    `
+  }
+
+  _handleLangChange(e) {
+    this.accountPrefs = {...this.accountPrefs, lang: e.target.value}
+  }
+
+  _handleHomePersonChange(e) {
+    e.stopPropagation()
+    const [obj] = e.detail.objects
+    const handle = obj?.handle ?? obj?.object?.handle ?? ''
+    this.accountPrefs = {...this.accountPrefs, homePersonHandle: handle}
   }
 
   _handlePersonChange(e) {

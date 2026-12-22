@@ -24,6 +24,11 @@ import {fireEvent} from '../util.js'
 import {personName} from '../personName.js'
 import {mergeTargets} from '../userMerge.js'
 import {canLinkInTree} from '../userPersonLink.js'
+import {
+  accountPrefsAvailable,
+  fetchUsersAccountPrefs,
+  saveUserAccountPrefs,
+} from '../accountPrefs.js'
 import {userInitials} from '../userInitials.js'
 import {linkedProviderNames} from '../userSignIn.js'
 import {filterUsers, isPending, userFilterDefinitions} from '../userFilters.js'
@@ -446,9 +451,67 @@ export class GrampsjsUsers extends GrampsjsAppStateMixin(LitElement) {
     `
   }
 
-  _handleEditClick(e, username) {
+  async _handleEditClick(e, username) {
+    const [user] = this.data.filter(el => el.name === username)
+    this._editPrefs = await this._loadAccountPrefs(user)
     this.dialogContent = this._editUserDialog(username)
     this._openDialog()
+  }
+
+  // The language and home person the owner may set for the user, with the
+  // home person's handle for the picker; null when they cannot be set
+  async _loadAccountPrefs(user) {
+    if (!user?.user_id || !accountPrefsAvailable(this.appState)) {
+      return null
+    }
+    try {
+      const all = await fetchUsersAccountPrefs(this.appState)
+      const prefs = all[user.user_id] ?? {}
+      let homePersonHandle = ''
+      if (prefs.homePerson) {
+        const res = await this.appState.apiGet(
+          `/api/people/?gramps_id=${encodeURIComponent(
+            prefs.homePerson
+          )}&keys=handle`,
+          {background: true}
+        )
+        homePersonHandle = res?.data?.[0]?.handle ?? ''
+      }
+      return {lang: prefs.lang ?? '', homePersonHandle}
+    } catch {
+      return null
+    }
+  }
+
+  // Saves the language and home person changed in the edit dialog
+  async _saveAccountPrefs(user, edited) {
+    const before = this._editPrefs
+    if (!user?.user_id || !before || !edited) {
+      return
+    }
+    const changes = {}
+    if ((edited.lang || '') !== (before.lang || '')) {
+      changes.lang = edited.lang || null
+    }
+    if (edited.homePersonHandle !== before.homePersonHandle) {
+      let grampsId = null
+      if (edited.homePersonHandle) {
+        const res = await this.appState.apiGet(
+          `/api/people/${edited.homePersonHandle}?keys=gramps_id`,
+          {background: true}
+        )
+        grampsId = res?.data?.gramps_id ?? null
+      }
+      changes.homePerson = grampsId
+    }
+    if (Object.keys(changes).length === 0) {
+      return
+    }
+    try {
+      await saveUserAccountPrefs(this.appState, user.user_id, changes)
+    } catch (err) {
+      fireEvent(this, 'grampsjs:error', {message: err.message})
+    }
   }
 
   _handleDeleteClick(e, username) {
@@ -565,6 +628,7 @@ export class GrampsjsUsers extends GrampsjsAppStateMixin(LitElement) {
             .appState="${this.appState}"
             ?ismulti="${this.ismulti}"
             ?personLink="${this._canLinkPerson(user)}"
+            .accountPrefs="${this._editPrefs ?? null}"
           ></grampsjs-form-user>
         </div>
         <div slot="actions">
@@ -784,6 +848,10 @@ export class GrampsjsUsers extends GrampsjsAppStateMixin(LitElement) {
         existingUser ? 'user:updated' : 'user:added',
         existingUser ? form.data : {...form.data, welcome: form.welcome}
       )
+      if (existingUser) {
+        const [user] = this.data.filter(el => el.name === form.data.name)
+        this._saveAccountPrefs(user, form.accountPrefs)
+      }
       this.dialogContent = ''
     }
   }

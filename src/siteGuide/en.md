@@ -108,6 +108,8 @@ Menu "Family Tree". Choose the view at the top:
 
 The **home person** is where the tree starts and what relationships are counted from. Set it on the Home page with "Set Home Person". If your account is linked to a person in the tree, that person becomes your home person.
 
+The home person, bookmarks, interface language, theme, symbols and tree view are kept with your account: sign in from a phone or another computer and you get the same settings. The tree owner can set a relative's language and home person in advance: "Settings" → "User Management" → the pencil next to the user → "Settings on every device".
+
 With editor rights you can add relatives straight from the tree: the pencil button → "Add Family Member" → father, mother, child or spouse.
 
 ## 6. Person pages

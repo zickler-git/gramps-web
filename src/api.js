@@ -981,6 +981,16 @@ export function addBookmark(endpoint, handle) {
   }
   const stringData = JSON.stringify(data)
   localStorage.setItem('bookmarks', stringData)
+  fireEvent(window, 'bookmarks:changed')
+}
+
+// Replaces the bookmarks of the current tree (e.g. with the account's)
+export function setTreeBookmarks(bookmarks) {
+  const tree = getTreeId()
+  if (!tree) return
+  const data = getAllBookmarks()
+  data[tree] = bookmarks ?? {}
+  localStorage.setItem('bookmarks', JSON.stringify(data))
 }
 
 export function deleteBookmark(endpoint, handle) {
@@ -990,6 +1000,7 @@ export function deleteBookmark(endpoint, handle) {
     data[tree][endpoint] = [...data[tree][endpoint].filter(h => h !== handle)]
     const stringData = JSON.stringify(data)
     localStorage.setItem('bookmarks', stringData)
+    fireEvent(window, 'bookmarks:changed')
   }
 }
 

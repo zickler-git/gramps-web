@@ -34,6 +34,7 @@ import {personName} from '../personName.js'
 import {fetchLinkedPeople} from '../userPersonLink.js'
 import {applyScheme, DEFAULT_PRIMARY, DEFAULT_SECONDARY} from '../theme.js'
 import {DEFAULT_TREE_VIEW, TREE_VIEWS} from '../treeDefaults.js'
+import {accountPrefsAvailable} from '../accountPrefs.js'
 import {
   SYMBOL_SET_DEFAULT,
   SYMBOL_SET_OPTIONS,
@@ -172,7 +173,11 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
 
       <grampsjs-collapsible-section
         heading="${this._('Appearance')}"
-        description="${this._('Display preferences saved on this device')}"
+        description="${accountPrefsAvailable(this.appState)
+          ? this._(
+              'Language, theme, symbols and the tree view follow your account; the rest is saved on this device'
+            )
+          : this._('Display preferences saved on this device')}"
       >
         <h3>${this._('Select language')}</h3>
         ${this.renderLangSelect()}

@@ -619,5 +619,10 @@
     "Mentioned in essays": "Упоминания в очерках",
     "Families: their stories in the blog and their branches in the tree.": "Семьи: их истории в блоге и их ветви в древе.",
     "No founder chosen yet. Add the family tag to the founder of the branch:": "Родоначальник ещё не выбран. Добавьте метку семьи родоначальнику ветви:",
-    "oldest with this surname": "старший с этой фамилией"
+    "oldest with this surname": "старший с этой фамилией",
+    "Settings on every device": "Настройки на всех устройствах",
+    "Used wherever this user signs in; the user can change them. Without a home person, the linked person is used.": "Действуют везде, где этот пользователь входит; он может их изменить. Без базового лица используется связанное лицо.",
+    "Not set": "Не задано",
+    "Language, theme, symbols and the tree view follow your account; the rest is saved on this device": "Язык, тема, символы и вид древа сохраняются за вашей учётной записью; остальное — на этом устройстве",
+    "Account home person": "Базовое лицо"
 }

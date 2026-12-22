@@ -36,6 +36,7 @@ import {
 import {appStateUpdatePermissions, getInitialAppState} from './appState.js'
 import {HistoryPoller, historyNotifications} from './historyPoller.js'
 import {fetchLinkedPerson, supportsPersonLink} from './userPersonLink.js'
+import {AccountPrefsSync} from './accountPrefs.js'
 import {
   LOADING_STATE_INITIAL,
   LOADING_STATE_UNAUTHORIZED,
@@ -126,6 +127,8 @@ export class GrampsJs extends LitElement {
     this._linkedHomePersonTree = null
     // counts the lookups of the linked person; only the latest one applies
     this._linkedPersonGeneration = 0
+    // the language, home person and a few other settings follow the account
+    this._accountPrefs = new AccountPrefsSync(this.appState)
     this._historyPoller = new HistoryPoller(
       (endpoint, options) => this.appState.apiGet(endpoint, options),
       () => this.appState.auth.claims.sub
@@ -805,6 +808,7 @@ export class GrampsJs extends LitElement {
         if (setReady) {
           this._setReady()
         }
+        this._accountPrefs.start(this.appState)
         this._loadHomePersonInfo()
         this._loadLinkedPerson()
         this._loadPlaceNames()
@@ -950,6 +954,8 @@ export class GrampsJs extends LitElement {
     const person = supportsPersonLink(this.appState.dbInfo)
       ? await fetchLinkedPerson(this.appState)
       : null
+    // the account's home person, if it has one, comes first
+    await this._accountPrefs.ready
     // a later lookup or a logout came meanwhile
     if (generation !== this._linkedPersonGeneration) {
       return
@@ -1348,6 +1354,7 @@ export class GrampsJs extends LitElement {
 
   _handleSettings() {
     this._updateAppState({settings: getSettings()})
+    this._accountPrefs.settingsChanged(this.appState.settings)
     if (
       this.appState.settings?.homePerson &&
       this.appState.settings.homePerson !== this._homePersonLoadedId
