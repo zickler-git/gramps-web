@@ -100,6 +100,20 @@ export function formatUpdateDate(date, locale) {
   }).format(value)
 }
 
+// The date in numbers, with the abbreviated "year" where it is customary
+export function formatShortDate(date, locale) {
+  const value = new Date(`${date}T00:00:00Z`)
+  if (Number.isNaN(value.getTime())) return date
+  const text = new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(value)
+  const suffix = {uk: 'р.', ru: 'г.'}[String(locale).split(/[-_]/)[0]]
+  return suffix ? `${text}\u00a0${suffix}` : text
+}
+
 async function request(appState, method, id = '', body = undefined) {
   const base = appState.frontendConfig.translateUrl.replace(/\/$/, '')
   const token = await appState.refreshTokenIfNeeded()

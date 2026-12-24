@@ -1,6 +1,7 @@
 import {describe, it, expect, vi, afterEach} from 'vitest'
 import {
   canEditUpdates,
+  formatShortDate,
   formatUpdateDate,
   normalizeTextLinks,
   normalizeUpdateLink,
@@ -111,6 +112,11 @@ describe('dates and permissions', () => {
   it('formats dates without shifting the day', () => {
     expect(today(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
     expect(formatUpdateDate('2026-12-24', 'en')).toBe('December 24, 2026')
+  })
+
+  it('has a short date for the home page', () => {
+    expect(formatShortDate('2026-12-23', 'uk')).toBe('23.12.2026\u00a0р.')
+    expect(formatShortDate('2026-12-23', 'de')).toBe('23.12.2026')
   })
 
   it('lets editors change the entries', () => {

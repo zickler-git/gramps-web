@@ -31,6 +31,7 @@ const toggle = menu => menu.shadowRoot.querySelector('#nav-more')
 
 const MAIN = [
   'home',
+  'updates',
   'guide',
   'blog',
   'tree',
@@ -41,7 +42,6 @@ const MAIN = [
   'chat',
 ]
 const MORE = [
-  'updates',
   'media',
   'lists',
   'dna',

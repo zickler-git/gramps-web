@@ -11,7 +11,12 @@ import {onReaderTexts, readerText} from './GrampsjsReaderText.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {fireEvent, intlLocale} from '../util.js'
-import {formatUpdateDate, splitTextLinks, textLinkParts} from '../updates.js'
+import {
+  formatShortDate,
+  formatUpdateDate,
+  splitTextLinks,
+  textLinkParts,
+} from '../updates.js'
 
 export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -82,8 +87,25 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
           padding-top: 0;
         }
 
+        /* the title and the date share a row, a long title is cut */
+        .row {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .row time {
+          flex: 0 0 auto;
+        }
+
         :host([compact]) .title {
           font-size: 15px;
+          margin: 0;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         :host([compact]) .text {
@@ -92,7 +114,7 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
           margin-top: 2px;
           display: -webkit-box;
           -webkit-box-orient: vertical;
-          -webkit-line-clamp: 3;
+          -webkit-line-clamp: 2;
           overflow: hidden;
         }
 
@@ -136,13 +158,22 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
     const locale = intlLocale(this.appState?.i18n?.lang || 'en')
     return html`
       <article>
-        <div class="top">
-          <time datetime="${update.date}"
-            >${formatUpdateDate(update.date, locale)}</time
-          >
-          ${this.editable ? this._renderButtons(update) : ''}
-        </div>
-        <h4 class="title">${this._renderText(update.title)}</h4>
+        ${this.compact
+          ? html`<div class="row">
+              <h4 class="title" title="${update.title}">
+                ${this._renderText(update.title)}
+              </h4>
+              <time datetime="${update.date}"
+                >${formatShortDate(update.date, locale)}</time
+              >
+            </div>`
+          : html`<div class="top">
+                <time datetime="${update.date}"
+                  >${formatUpdateDate(update.date, locale)}</time
+                >
+                ${this.editable ? this._renderButtons(update) : ''}
+              </div>
+              <h4 class="title">${this._renderText(update.title)}</h4>`}
         ${update.text
           ? html`<p class="text">
               <span>${this._renderText(update.text)}</span>

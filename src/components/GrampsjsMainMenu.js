@@ -54,6 +54,12 @@ import './GrampsjsTooltip.js'
 // filled one when selected.
 export const MAIN_ITEMS = [
   {id: 'home', href: '/', pages: ['home'], label: 'Home'},
+  {
+    id: 'updates',
+    href: '/updates',
+    pages: ['updates'],
+    label: 'Latest updates',
+  },
   {id: 'guide', href: '/guide', pages: ['guide'], label: 'Site Instruction'},
   {id: 'blog', href: '/blog', pages: ['blog'], label: 'Blog'},
   {id: 'tree', href: '/tree', pages: ['tree'], label: 'Family Tree'},
@@ -75,12 +81,6 @@ export const MAIN_ITEMS = [
 ]
 
 export const MORE_ITEMS = [
-  {
-    id: 'updates',
-    href: '/updates',
-    pages: ['updates'],
-    label: 'All updates',
-  },
   {id: 'media', href: '/medialist', pages: ['medialist'], label: 'Media'},
   {id: 'lists', href: '/people', pages: LISTS_PAGES, label: 'Lists'},
   {
