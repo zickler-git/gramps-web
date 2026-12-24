@@ -9,6 +9,7 @@
 - **Kto ją prowadzi.** {{admin}}. Administrator zakłada konta, nadaje role i dba o kopie zapasowe.
 - **Kopie zapasowe.** Drzewo i pliki multimedialne są codziennie automatycznie kopiowane, więc nawet po błędzie lub awarii dane można odtworzyć.
 - **Nowi użytkownicy.** Aby dodać kogoś z rodziny, napisz do administratora: {{contact}}. Podaj imię, adres e-mail i pokrewieństwo z rodziną.
+- **Czas na stronie.** Strona liczy, ile czasu każdy użytkownik spędza w poszczególnych działach (blog, drzewo, mapa, asystent itd.) i kiedy był ostatnio, żeby było wiadomo, co interesuje rodzinę. Nie zapisuje się, które strony były otwierane. Podsumowanie widzi tylko właściciel drzewa.
 
 ## 2. Idea
 
@@ -91,6 +92,12 @@ Przycisk „Drukuj / PDF” na stronie eseju przygotowuje go do druku lub zapisu
 ### Znaczniki i „Szybki start”
 
 Eseje otrzymują znaczniki: nazwiska rodzin, których dotyczą, miejsca i okresy. Na stronie bloga kliknięcie znacznika pokazuje tylko eseje z nim. Na stronie głównej blok „Szybki start” zbiera nazwiska: część „Blog” pokazuje znaczniki-nazwiska z liczbą esejów, część „Drzewo genealogiczne” — gałęzie rodzin. Znacznik uznaje się za nazwisko, jeśli ktoś w drzewie nosi to nazwisko; różne zapisy (Явлінський, Явлинский, Евлинскій) są traktowane jako to samo. Aby gałąź pojawiła się w części „Drzewo genealogiczne”, dodaj ten sam znacznik protoplaście gałęzi. Redaktorzy widzą w bloku, które nazwiska nie mają jeszcze protoplasty, a jako podpowiedź — najstarszą osobę o tym nazwisku. Kliknięcie nazwiska w części „Drzewo genealogiczne” otwiera drzewo potomków założyciela. Na stronie bloga wybrany znacznik przechodzi na początek listy, więc widać go także wtedy, gdy lista jest zwinięta; przycisk „Wszystkie tagi” rozwija pozostałe.
+
+### Ostatnie aktualności
+
+Co nowego na stronie — nowe eseje, znaleziska, uzupełnione strony osób — jest krótko zapisane na stronie „Wszystkie aktualności” (menu „Ostatnie aktualności”, zaraz pod „Początek”). Trzy najnowsze wpisy widać na stronie głównej w bloku „Ostatnie aktualności”. Odnośnik we wpisie prowadzi do eseju, jego rozdziału lub strony osoby.
+
+Wpisy dodają redaktorzy przyciskiem „Dodaj aktualność”: data, tytuł, tekst i, jeśli trzeba, odnośnik. Tytuł powinien być krótki: na stronie głównej zajmuje jeden wiersz. Odnośnik w tekście to `[esej](/blog/BLOG12)`, osoba — `[Mykola](/person/I0032)`. Ołówek i kosz obok wpisu służą do zmiany i usunięcia.
 
 ## 5. Drzewo
 

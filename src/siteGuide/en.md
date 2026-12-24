@@ -9,6 +9,7 @@
 - **Who runs it.** {{admin}}. The administrator creates accounts, assigns roles and looks after the backups.
 - **Backups.** The tree and the media files are copied automatically every day, so the data can be restored even after a mistake or a failure.
 - **New users.** To add someone from the family, write to the administrator: {{contact}}. Give their name, e-mail address and how they are related to the family.
+- **Time on the site.** The site counts how much time each user spends in its sections (blog, tree, map, assistant and so on) and when they last visited, to show what the family finds interesting. Which pages you opened is not recorded. Only the owner of the tree sees the totals.
 
 ## 2. The idea
 
@@ -91,6 +92,12 @@ The "Print / PDF" button on an essay prepares it for printing or saving as PDF: 
 ### Tags and "Quick start"
 
 Essays get tags: the surnames of the families they are about, places and periods. On the blog page, a click on a tag shows only the essays with it. On the Home page, the "Quick start" block collects the surnames: the "Blog" part lists the surname tags with the number of essays, the "Family Tree" part lists the branches of the families. A tag counts as a surname when someone in the tree has that surname; different spellings (Явлінський, Явлинский, Евлинскій) match. To show a branch in the "Family Tree" part, add the same tag to the founder of the branch. Editors see in the block which surnames have no founder yet, with the oldest person of that surname as a suggestion. A click on a surname in the "Family Tree" part opens the descendant tree of the founder. On the blog page the selected tag moves to the front of the list, so it shows even when the list is folded; the "All tags" button unfolds the rest.
+
+### Latest updates
+
+What is new on the site — new essays, finds, extended person pages — is noted briefly on the "All updates" page (menu "Latest updates", right under "Home"). The three newest entries are shown on the home page, in the "Latest updates" block. A link in an entry leads to an essay, a section of it or a person's page.
+
+Editors add entries with the "Add update" button: a date, a title, a text and, if you like, a link. Keep the title short: on the home page it takes one line. A link in the text is `[essay](/blog/BLOG12)`, a person is `[Mykola](/person/I0032)`. The pencil and the bin next to an entry change or delete it.
 
 ## 5. The tree
 

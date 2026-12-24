@@ -9,6 +9,7 @@
 - **Wer sie betreut.** {{admin}}. Der Administrator legt Konten an, vergibt Rollen und kümmert sich um die Sicherungen.
 - **Sicherungen.** Stammbaum und Mediendateien werden täglich automatisch gesichert, sodass die Daten auch nach einem Fehler oder Ausfall wiederhergestellt werden können.
 - **Neue Benutzer.** Um jemanden aus der Familie hinzuzufügen, schreiben Sie dem Administrator: {{contact}}. Nennen Sie Namen, E-Mail-Adresse und die Verwandtschaft zur Familie.
+- **Zeit auf der Website.** Die Website zählt, wie viel Zeit jeder Benutzer in den Bereichen verbringt (Blog, Stammbaum, Landkarte, Assistent usw.) und wann er zuletzt da war, um zu sehen, was die Familie interessiert. Welche Seiten Sie geöffnet haben, wird nicht aufgezeichnet. Die Summen sieht nur der Eigentümer des Stammbaums.
 
 ## 2. Die Idee
 
@@ -91,6 +92,12 @@ Die Schaltfläche „Drucken / PDF“ auf der Seite eines Essays bereitet ihn zu
 ### Tags und „Schnellstart“
 
 Essays bekommen Tags: die Familiennamen, um die es geht, Orte und Zeiträume. Auf der Blogseite zeigt ein Klick auf ein Tag nur die Essays damit. Auf der Startseite sammelt der Block „Schnellstart“ die Familiennamen: Der Teil „Blog“ zeigt die Namens-Tags mit der Zahl der Essays, der Teil „Stammbaum“ die Zweige der Familien. Ein Tag gilt als Familienname, wenn jemand im Stammbaum diesen Namen trägt; verschiedene Schreibweisen (Явлінський, Явлинский, Евлинскій) gelten als gleich. Damit ein Zweig im Teil „Stammbaum“ erscheint, geben Sie dasselbe Tag dem Stammvater des Zweigs. Bearbeiter sehen im Block, welchen Namen noch kein Stammvater zugeordnet ist, und als Vorschlag die älteste Person mit diesem Namen. Ein Klick auf einen Familiennamen im Teil „Stammbaum“ öffnet den Nachkommenbaum des Stammvaters. Auf der Blogseite rückt das gewählte Tag an den Anfang der Liste, sodass es auch bei eingeklappter Liste sichtbar ist; die Schaltfläche „Alle Tags“ klappt die übrigen aus.
+
+### Neueste Aktualisierungen
+
+Was es Neues gibt — neue Essays, Funde, ergänzte Personenseiten — steht kurz auf der Seite „Alle Aktualisierungen“ (Menü „Neueste Aktualisierungen“, direkt unter „Startseite“). Die drei neuesten Einträge zeigt die Startseite im Block „Neueste Aktualisierungen“. Ein Link im Eintrag führt zu einem Essay, einem Abschnitt davon oder zur Seite einer Person.
+
+Bearbeiter fügen Einträge mit der Schaltfläche „Aktualisierung hinzufügen“ hinzu: Datum, Titel, Text und, wenn gewünscht, ein Link. Halten Sie den Titel kurz: Auf der Startseite hat er eine Zeile. Ein Link im Text ist `[Essay](/blog/BLOG12)`, eine Person `[Mykola](/person/I0032)`. Mit dem Stift und dem Papierkorb neben einem Eintrag ändern oder löschen Sie ihn.
 
 ## 5. Der Stammbaum
 
