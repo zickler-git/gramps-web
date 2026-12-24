@@ -12,6 +12,15 @@ export default `**What this is.** This page explains how our family website work
 - **New users.** To add someone from the family, write to the administrator: {{contact}}. Give their name, e-mail address and how they are related to the family.
 - **Time on the site.** The site counts how much time each user spends in its sections (blog, tree, map, assistant and so on) and when they last visited, to show what the family finds interesting. Which pages you opened is not recorded. Only the owner of the tree sees the totals.
 
+### The site on your phone
+
+You can put the site on your phone like an app: a "Family Archives" icon appears on the screen, and the site opens full screen, without the address bar. No app store is needed, and updates arrive by themselves.
+
+- **iPhone.** Open family.yavlinsky.me in Safari, tap "Share" → "Add to Home Screen" → "Add".
+- **Android.** Open the site in Chrome, choose "Add to Home screen" (or "Install") in the ⋮ menu and confirm.
+
+You may have to sign in once more from the icon. It is the same site with the same data, so you need the internet. The buttons on your phone may be named slightly differently.
+
 ## 2. The idea
 
 The site is not just a database but a way to tell the family's story. It has three main parts:

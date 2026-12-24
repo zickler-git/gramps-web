@@ -12,6 +12,15 @@ export default `**Co to jest.** Ta strona wyjaśnia, jak działa nasza rodzinna 
 - **Nowi użytkownicy.** Aby dodać kogoś z rodziny, napisz do administratora: {{contact}}. Podaj imię, adres e-mail i pokrewieństwo z rodziną.
 - **Czas na stronie.** Strona liczy, ile czasu każdy użytkownik spędza w poszczególnych działach (blog, drzewo, mapa, asystent itd.) i kiedy był ostatnio, żeby było wiadomo, co interesuje rodzinę. Nie zapisuje się, które strony były otwierane. Podsumowanie widzi tylko właściciel drzewa.
 
+### Strona na telefonie
+
+Stronę można umieścić na telefonie jak aplikację: na ekranie pojawi się ikona „Family Archives”, a strona będzie się otwierać na pełnym ekranie, bez paska adresu. Sklep z aplikacjami nie jest potrzebny, a aktualizacje przychodzą same.
+
+- **iPhone.** Otwórz family.yavlinsky.me w Safari i wybierz „Udostępnij” → „Do ekranu początkowego” → „Dodaj”.
+- **Android.** Otwórz stronę w Chrome, w menu ⋮ wybierz „Dodaj do ekranu głównego” (lub „Zainstaluj”) i potwierdź.
+
+Być może z ikony trzeba będzie zalogować się jeszcze raz. To ta sama strona z tymi samymi danymi, więc potrzebny jest internet. Nazwy przycisków na Twoim telefonie mogą się trochę różnić.
+
 ## 2. Idea
 
 Strona to nie tylko baza danych, ale sposób na opowiedzenie historii rodziny. Ma trzy główne części:

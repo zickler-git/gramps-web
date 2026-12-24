@@ -11,6 +11,15 @@
 - **Neue Benutzer.** Um jemanden aus der Familie hinzuzufügen, schreiben Sie dem Administrator: {{contact}}. Nennen Sie Namen, E-Mail-Adresse und die Verwandtschaft zur Familie.
 - **Zeit auf der Website.** Die Website zählt, wie viel Zeit jeder Benutzer in den Bereichen verbringt (Blog, Stammbaum, Landkarte, Assistent usw.) und wann er zuletzt da war, um zu sehen, was die Familie interessiert. Welche Seiten Sie geöffnet haben, wird nicht aufgezeichnet. Die Summen sieht nur der Eigentümer des Stammbaums.
 
+### Die Website auf dem Handy
+
+Sie können die Website wie eine App auf das Handy legen: Auf dem Bildschirm erscheint das Symbol „Family Archives“, und die Website öffnet sich im Vollbild, ohne Adressleiste. Ein App-Store ist nicht nötig, Aktualisierungen kommen von selbst.
+
+- **iPhone.** Öffnen Sie family.yavlinsky.me in Safari und tippen Sie auf „Teilen“ → „Zum Home-Bildschirm“ → „Hinzufügen“.
+- **Android.** Öffnen Sie die Website in Chrome, wählen Sie im Menü ⋮ „Zum Startbildschirm hinzufügen“ (oder „Installieren“) und bestätigen Sie.
+
+Vielleicht müssen Sie sich über das Symbol noch einmal anmelden. Es ist dieselbe Website mit denselben Daten, Sie brauchen also Internet. Die Schaltflächen können auf Ihrem Handy etwas anders heißen.
+
 ## 2. Die Idee
 
 Die Website ist nicht nur eine Datenbank, sondern ein Weg, die Geschichte der Familie zu erzählen. Sie hat drei Hauptteile:
