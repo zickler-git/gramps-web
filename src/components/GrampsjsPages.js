@@ -35,6 +35,7 @@ import '../views/GrampsjsViewNotificationLog.js'
 import '../views/GrampsjsViewCitation.js'
 import '../views/GrampsjsViewDashboard.js'
 import '../views/GrampsjsViewSiteGuide.js'
+import '../views/GrampsjsViewUpdates.js'
 import '../views/GrampsjsViewRepository.js'
 import '../views/GrampsjsViewNote.js'
 import '../views/GrampsjsViewMedia.js'
@@ -144,6 +145,11 @@ class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
         ?active=${this.appState.path.page === 'guide'}
         .appState="${this.appState}"
       ></grampsjs-view-site-guide>
+      <grampsjs-view-updates
+        class="page"
+        ?active=${this.appState.path.page === 'updates'}
+        .appState="${this.appState}"
+      ></grampsjs-view-updates>
       <grampsjs-view-blog
         class="page"
         ?active=${this.appState.path.page === 'blog' &&

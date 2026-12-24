@@ -18,6 +18,8 @@ import {
   mdiImage,
   mdiImageOutline,
   mdiRss,
+  mdiBullhorn,
+  mdiBullhornOutline,
   mdiFormatListBulleted,
   mdiMap,
   mdiMapOutline,
@@ -40,6 +42,7 @@ import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {LISTS_PAGES} from '../routing.js'
 import {TREE_CONFIG_PLUGIN_MENU} from '../api.js'
+import {updatesAvailable} from '../updates.js'
 import {getViews, translate} from '../plugins/registry.js'
 import './GrampsjsIcon.js'
 import './GrampsjsTooltip.js'
@@ -72,6 +75,12 @@ export const MAIN_ITEMS = [
 ]
 
 export const MORE_ITEMS = [
+  {
+    id: 'updates',
+    href: '/updates',
+    pages: ['updates'],
+    label: 'All updates',
+  },
   {id: 'media', href: '/medialist', pages: ['medialist'], label: 'Media'},
   {id: 'lists', href: '/people', pages: LISTS_PAGES, label: 'Lists'},
   {
@@ -104,6 +113,7 @@ const ICONS = {
   home: [mdiHomeOutline, mdiHome],
   guide: [mdiBookOpenPageVariantOutline, mdiBookOpenPageVariant],
   blog: [mdiRss],
+  updates: [mdiBullhornOutline, mdiBullhorn],
   tree: [mdiFamilyTree],
   timeline: [mdiTimelineOutline, mdiTimeline],
   map: [mdiMapOutline, mdiMap],
@@ -294,6 +304,7 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _isShown(id) {
+    if (id === 'updates') return updatesAvailable(this.appState)
     if (id === 'dna') return !this.appState.frontendConfig.hideDNALink
     if (id === 'chat') return this.canUseChat
     if (id === 'revisions') return this.appState.permissions.canViewPrivate

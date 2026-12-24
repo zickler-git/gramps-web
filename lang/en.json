@@ -574,5 +574,14 @@
   "Activity: never": "Never",
   "Activity: other": "Other",
   "Past year": "Past year",
-  "All time": "All time"
+  "All time": "All time",
+  "Latest updates": "Latest updates",
+  "All updates": "All updates",
+  "No updates yet": "No updates yet",
+  "Add update": "Add update",
+  "Edit update": "Edit update",
+  "Delete this update?": "Delete this update?",
+  "A page of this site or a web address, optional": "A page of this site or a web address, optional",
+  "This is not a valid link": "This is not a valid link",
+  "Read more": "Read more"
 }

@@ -10,7 +10,7 @@ function appState({page = '', permissions = {}} = {}) {
     treeConfig: {},
     permissions: {...initial.permissions, canViewPrivate: true, ...permissions},
     i18n: {strings: {}, lang: 'en'},
-    frontendConfig: {},
+    frontendConfig: {translateUrl: 'https://example.org/translate'},
     auth: {claims: {sub: 'user1'}},
   }
 }
@@ -41,6 +41,7 @@ const MAIN = [
   'chat',
 ]
 const MORE = [
+  'updates',
   'media',
   'lists',
   'dna',

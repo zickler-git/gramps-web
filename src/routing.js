@@ -102,6 +102,7 @@ export const PAGE_TITLES = {
   home: 'Home',
   guide: 'Site Instruction',
   blog: 'Blog',
+  updates: 'All updates',
   people: 'People',
   families: 'Families',
   events: 'Events',

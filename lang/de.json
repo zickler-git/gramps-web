@@ -637,5 +637,14 @@
     "Activity: never": "Noch nie",
     "Activity: other": "Sonstiges",
     "Past year": "Letztes Jahr",
-    "All time": "Gesamter Zeitraum"
+    "All time": "Gesamter Zeitraum",
+    "Latest updates": "Neueste Aktualisierungen",
+    "All updates": "Alle Aktualisierungen",
+    "No updates yet": "Noch keine Aktualisierungen",
+    "Add update": "Aktualisierung hinzufügen",
+    "Edit update": "Aktualisierung bearbeiten",
+    "Delete this update?": "Diese Aktualisierung löschen?",
+    "A page of this site or a web address, optional": "Eine Seite dieser Website oder eine Webadresse, optional",
+    "This is not a valid link": "Das ist kein gültiger Link",
+    "Read more": "Mehr erfahren"
 }

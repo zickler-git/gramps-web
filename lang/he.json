@@ -451,5 +451,14 @@
     "Activity: never": "עדיין לא",
     "Activity: other": "אחר",
     "Past year": "השנה האחרונה",
-    "All time": "כל הזמן"
+    "All time": "כל הזמן",
+    "Latest updates": "עדכונים אחרונים",
+    "All updates": "כל העדכונים",
+    "No updates yet": "עדיין אין עדכונים",
+    "Add update": "הוספת עדכון",
+    "Edit update": "עריכת עדכון",
+    "Delete this update?": "למחוק את העדכון?",
+    "A page of this site or a web address, optional": "דף באתר זה או כתובת אינטרנט, לא חובה",
+    "This is not a valid link": "הקישור אינו תקין",
+    "Read more": "לפרטים נוספים"
 }

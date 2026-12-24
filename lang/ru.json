@@ -639,5 +639,14 @@
     "Activity: never": "Ещё не заходил",
     "Activity: other": "Другое",
     "Past year": "Год",
-    "All time": "Всё время"
+    "All time": "Всё время",
+    "Latest updates": "Последние обновления",
+    "All updates": "Все обновления",
+    "No updates yet": "Обновлений пока нет",
+    "Add update": "Добавить обновление",
+    "Edit update": "Редактировать обновление",
+    "Delete this update?": "Удалить это обновление?",
+    "A page of this site or a web address, optional": "Страница этого сайта или веб-адрес, необязательно",
+    "This is not a valid link": "Это неправильная ссылка",
+    "Read more": "Подробнее"
 }

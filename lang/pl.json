@@ -365,5 +365,14 @@
     "Activity: never": "Jeszcze nie",
     "Activity: other": "Inne",
     "Past year": "Rok",
-    "All time": "Cały czas"
+    "All time": "Cały czas",
+    "Latest updates": "Ostatnie aktualności",
+    "All updates": "Wszystkie aktualności",
+    "No updates yet": "Brak aktualności",
+    "Add update": "Dodaj aktualność",
+    "Edit update": "Edytuj aktualność",
+    "Delete this update?": "Usunąć tę aktualność?",
+    "A page of this site or a web address, optional": "Strona tej witryny lub adres internetowy, opcjonalnie",
+    "This is not a valid link": "To nie jest prawidłowy link",
+    "Read more": "Czytaj więcej"
 }

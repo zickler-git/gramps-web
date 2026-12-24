@@ -20,6 +20,7 @@ import './GrampsjsViewRecentlyChanged.js'
 import './GrampsjsViewRecentBlogPosts.js'
 import './GrampsjsViewAnniversaries.js'
 import '../components/GrampsjsHomePerson.js'
+import '../components/GrampsjsLatestUpdates.js'
 import '../components/GrampsjsStatistics.js'
 import '../components/GrampsjsConnectedNote.js'
 import '../components/GrampsjsImg.js'
@@ -33,6 +34,7 @@ import {
 } from '../api.js'
 import {fireEvent, treeIsEmpty} from '../util.js'
 import {dashboardContact, dashboardContactTexts} from '../dashboardContact.js'
+import {updatesAvailable} from '../updates.js'
 import {getCards} from '../plugins/registry.js'
 import {
   DASHBOARD_COLUMNS,
@@ -53,6 +55,7 @@ const SECTION_LABELS = {
   homePerson: 'Home Person',
   quickStart: 'Quick start',
   anniversaries: 'Anniversaries',
+  latestUpdates: 'Latest updates',
   recentlyChanged: 'Recently changed',
   recentBlog: 'Blog',
   statistics: 'Statistics',
@@ -523,6 +526,16 @@ export class GrampsjsViewDashboard extends GrampsjsView {
                 .appState="${this.appState}"
               >
               </grampsjs-view-anniversaries>
+            </div>
+          `
+        : '',
+      latestUpdates: updatesAvailable(this.appState)
+        ? html`
+            <div>
+              <grampsjs-latest-updates
+                id="latest-updates"
+                .appState="${this.appState}"
+              ></grampsjs-latest-updates>
             </div>
           `
         : '',
