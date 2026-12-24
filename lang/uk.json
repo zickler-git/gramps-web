@@ -375,5 +375,6 @@
     "Delete this update?": "Видалити це оновлення?",
     "A page of this site or a web address, optional": "Сторінка цього сайту або вебадреса, необов'язково",
     "This is not a valid link": "Це неправильне посилання",
-    "Read more": "Докладніше"
+    "Read more": "Докладніше",
+    "Links: [text](address)": "Посилання: [текст](адреса)"
 }

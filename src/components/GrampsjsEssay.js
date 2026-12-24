@@ -8,7 +8,13 @@ import {unsafeHTML} from 'lit/directives/unsafe-html.js'
 import './GrampsjsImg.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {essayReferences, fetchEssayObjects, renderEssay} from '../essay.js'
+import {
+  essayMarkup,
+  essayReferences,
+  fetchEssayObjects,
+  renderEssay,
+  sectionId,
+} from '../essay.js'
 import {fireEvent} from '../util.js'
 
 // the contents are shown from this many headings on
@@ -346,7 +352,7 @@ export class GrampsjsEssay extends GrampsjsAppStateMixin(LitElement) {
             entry => html`
               <li class="level-${entry.level}">
                 <a
-                  href="#${entry.id}"
+                  href="${window.location.pathname}#${entry.id}"
                   @click="${e => this._scrollTo(e, entry.id)}"
                   >${entry.text}</a
                 >
@@ -356,6 +362,35 @@ export class GrampsjsEssay extends GrampsjsAppStateMixin(LitElement) {
         </ol>
       </nav>
     `
+  }
+
+  // Shows the section a link names (see sectionId in essay.js), once the
+  // essay is there. The images above load late and move it, so it is put
+  // back in place for a moment, unless the reader moves on.
+  async showSection(name, originalMarkdown = this.markdown) {
+    await this.updateComplete
+    const id = sectionId(
+      name,
+      this._essay.toc,
+      essayMarkup(originalMarkdown).toc
+    )
+    if (!id) {
+      return
+    }
+    const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    const timers = [0, 300, 900, 1800].map(delay =>
+      setTimeout(() => {
+        this.renderRoot
+          .querySelector(`.essay [id="${CSS.escape(id)}"]`)
+          ?.scrollIntoView({block: 'start'})
+      }, delay)
+    )
+    const stop = () => {
+      timers.forEach(clearTimeout)
+      stops.forEach(type => window.removeEventListener(type, stop))
+    }
+    stops.forEach(type => window.addEventListener(type, stop, {passive: true}))
+    setTimeout(stop, 2000)
   }
 
   // the app's router would treat the link as a new page

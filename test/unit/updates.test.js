@@ -2,8 +2,11 @@ import {describe, it, expect, vi, afterEach} from 'vitest'
 import {
   canEditUpdates,
   formatUpdateDate,
+  normalizeTextLinks,
   normalizeUpdateLink,
   saveUpdate,
+  splitTextLinks,
+  textLinkParts,
   today,
 } from '../../src/updates.js'
 import '../../src/components/GrampsjsLatestUpdates.js'
@@ -76,6 +79,31 @@ describe('normalizeUpdateLink', () => {
     for (const link of ['javascript:alert(1)', '//evil.org', 'a b', 'blog']) {
       expect(normalizeUpdateLink(link, ORIGIN)).toBe(null)
     }
+  })
+})
+
+describe('links in the text', () => {
+  it('numbers the links for the translation and puts them back', () => {
+    const {text, links} = splitTextLinks('See [one](/blog/B1#a) and [x](bad).')
+    expect(text).toBe('See [one](1) and [x](bad).')
+    expect(links).toEqual(['/blog/B1#a'])
+    expect(textLinkParts('Siehe [eins](1).', links)).toEqual([
+      'Siehe ',
+      {label: 'eins', link: '/blog/B1#a'},
+      '.',
+    ])
+  })
+
+  it('notices links lost or doubled in a translation', () => {
+    expect(textLinkParts('nothing', ['/a'])).toBe(null)
+    expect(textLinkParts('[a](1) [b](1)', ['/a'])).toBe(null)
+    expect(textLinkParts('[a](2)', ['/a'])).toBe(null)
+  })
+
+  it('stores links to the site by their path', () => {
+    expect(normalizeTextLinks(`[a](${ORIGIN}/map) b`, ORIGIN)).toBe(
+      '[a](/map) b'
+    )
   })
 })
 

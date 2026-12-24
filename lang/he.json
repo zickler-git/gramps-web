@@ -460,5 +460,6 @@
     "Delete this update?": "למחוק את העדכון?",
     "A page of this site or a web address, optional": "דף באתר זה או כתובת אינטרנט, לא חובה",
     "This is not a valid link": "הקישור אינו תקין",
-    "Read more": "לפרטים נוספים"
+    "Read more": "לפרטים נוספים",
+    "Links: [text](address)": "קישורים: [טקסט](כתובת)"
 }

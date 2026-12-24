@@ -448,6 +448,14 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
     `
   }
 
+  // Shows the section of the essay a link names, in the version on screen
+  async showSection(name) {
+    await this.updateComplete
+    this.renderRoot
+      .querySelector('grampsjs-essay')
+      ?.showSection(name, this._ownVersions[0]?.markdown)
+  }
+
   // The images further down load only when seen, so they are loaded before
   connectedCallback() {
     super.connectedCallback()

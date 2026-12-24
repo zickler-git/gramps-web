@@ -38,6 +38,51 @@ export function normalizeUpdateLink(link, origin = window.location.origin) {
   }
 }
 
+// Links in a text are written as [label](address)
+const TEXT_LINK = /\[([^\][\n]+)\]\(([^()\s]+)\)/g
+
+// The text with the addresses of its links replaced by numbers, and the
+// addresses, so a translation can't change them
+export function splitTextLinks(text) {
+  const links = []
+  const numbered = String(text ?? '').replace(
+    TEXT_LINK,
+    (match, label, address) => {
+      const link = normalizeUpdateLink(address)
+      if (!link) return match
+      links.push(link)
+      return `[${label}](${links.length})`
+    }
+  )
+  return {text: numbered, links}
+}
+
+// The parts of a numbered text as strings and {label, link}, or null if it
+// has not each of the links once, as in a translation that lost one
+export function textLinkParts(numbered, links) {
+  const parts = []
+  const seen = new Set()
+  let end = 0
+  for (const match of numbered.matchAll(/\[([^\][\n]+)\]\((\d+)\)/g)) {
+    const link = links[Number(match[2]) - 1]
+    if (!link || seen.has(match[2])) return null
+    seen.add(match[2])
+    parts.push(numbered.slice(end, match.index), {label: match[1], link})
+    end = match.index + match[0].length
+  }
+  parts.push(numbered.slice(end))
+  return seen.size === links.length ? parts : null
+}
+
+// The text as it is stored, with links to pages of this site by their path
+export function normalizeTextLinks(text, origin = window.location.origin) {
+  return String(text ?? '').replace(
+    TEXT_LINK,
+    (match, label, address) =>
+      `[${label}](${normalizeUpdateLink(address, origin) || address})`
+  )
+}
+
 // Today's date where the user is, as YYYY-MM-DD
 export function today(date = new Date()) {
   const pad = n => String(n).padStart(2, '0')

@@ -73,6 +73,7 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     // where the post was read when the reader left it, as {grampsId, y}
     this._readingPosition = null
     this._poppedAt = 0
+    this._sectionPending = false
     this._boundSavePosition = this._savePosition.bind(this)
     this._boundPopState = () => {
       this._poppedAt = Date.now()
@@ -106,6 +107,26 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     requestAnimationFrame(scroll)
     // once the images above have their size
     setTimeout(scroll, 300)
+  }
+
+  // Shows the section the address names (/blog/B1#section), once per visit:
+  // the post also loads again when something changed
+  async _showSection() {
+    if (!this._sectionPending || !this.active || this.loading) {
+      return
+    }
+    this._sectionPending = false
+    let name = ''
+    try {
+      name = decodeURIComponent(window.location.hash.slice(1))
+    } catch {
+      // no name of a section
+    }
+    if (!name) {
+      return
+    }
+    await this.updateComplete
+    this.renderRoot.querySelector('grampsjs-blog-post')?.showSection(name)
   }
 
   get canEdit() {
@@ -363,6 +384,9 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
 
   update(changed) {
     super.update(changed)
+    if (changed.has('grampsId') || changed.has('active')) {
+      this._sectionPending = this.active
+    }
     if (this.active && changed.has('grampsId')) {
       this._fetchData()
     }
@@ -373,6 +397,10 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
       this.grampsId !== this._dataSources[0]?.gramps_id
     ) {
       this._fetchData()
+    }
+    // a post that is there already
+    if (this.grampsId === this._dataSources[0]?.gramps_id) {
+      this._showSection()
     }
   }
 
@@ -423,7 +451,11 @@ export class GrampsjsViewBlogPost extends GrampsjsStaleDataMixin(GrampsjsView) {
     this.loading = false
     this._firstLoaded = true
     // going back to the post loads it again
+    if (Date.now() - this._poppedAt <= 5000 && this._readingPosition) {
+      this._sectionPending = false
+    }
     this._restorePosition()
+    this._showSection()
   }
 }
 

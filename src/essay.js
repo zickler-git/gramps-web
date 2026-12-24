@@ -102,6 +102,21 @@ const escapeHtml = text =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 
+// The id of the section that a link to the essay names, such as the part
+// after # in /blog/B1#name, in the version with the contents `toc`. Links
+// are made with the original's headings; a translation has the same ones in
+// its language, so the section is found by its place there. '' if none.
+export function sectionId(name, toc, originalToc = toc) {
+  if (!name) {
+    return ''
+  }
+  if (toc.some(entry => entry.id === name)) {
+    return name
+  }
+  const index = originalToc.findIndex(entry => entry.id === name)
+  return index !== -1 && toc.length === originalToc.length ? toc[index].id : ''
+}
+
 // An id for a heading from its text, unique among `used`
 export function headingSlug(text, used = new Set()) {
   const base =

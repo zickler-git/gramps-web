@@ -583,5 +583,6 @@
   "Delete this update?": "Delete this update?",
   "A page of this site or a web address, optional": "A page of this site or a web address, optional",
   "This is not a valid link": "This is not a valid link",
-  "Read more": "Read more"
+  "Read more": "Read more",
+  "Links: [text](address)": "Links: [text](address)"
 }

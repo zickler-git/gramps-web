@@ -6,6 +6,7 @@ import {
   essayReferences,
   essaysMentioning,
   headingSlug,
+  sectionId,
   objectLabel,
   withEssayCovers,
 } from '../../src/essay.js'
@@ -128,6 +129,19 @@ describe('essayPlainText', () => {
         objects
       )
     ).toBe('Розділ. Що встановлено. Про Герш Явлінський. один два')
+  })
+})
+
+describe('sectionId', () => {
+  const toc = ids => ids.map(id => ({id}))
+
+  it('finds the section, in a translation by its place', () => {
+    const original = toc(['вступ', 'війна'])
+    expect(sectionId('війна', original)).toBe('війна')
+    expect(sectionId('війна', toc(['intro', 'war']), original)).toBe('war')
+    expect(sectionId('війна', toc(['intro']), original)).toBe('')
+    expect(sectionId('інше', original)).toBe('')
+    expect(sectionId('', original)).toBe('')
   })
 })
 

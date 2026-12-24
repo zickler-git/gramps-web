@@ -21,6 +21,7 @@ import {
   canEditUpdates,
   deleteUpdate,
   fetchUpdates,
+  normalizeTextLinks,
   normalizeUpdateLink,
   saveUpdate,
   today,
@@ -207,6 +208,7 @@ export class GrampsjsViewUpdates extends GrampsjsView {
             rows="5"
             maxlength="${UPDATE_TEXT_MAX}"
             label="${this._('Text')}"
+            supporting-text="${this._('Links: [text](address)')}"
             .value="${text}"
           ></md-filled-text-field>
           <md-filled-text-field
@@ -258,7 +260,7 @@ export class GrampsjsViewUpdates extends GrampsjsView {
       id: this._editing.id,
       date: value('date'),
       title: value('title'),
-      text: value('text'),
+      text: normalizeTextLinks(value('text')),
       link,
     }
     await this._run(async () => {

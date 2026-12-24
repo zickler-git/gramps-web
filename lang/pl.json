@@ -374,5 +374,6 @@
     "Delete this update?": "Usunąć tę aktualność?",
     "A page of this site or a web address, optional": "Strona tej witryny lub adres internetowy, opcjonalnie",
     "This is not a valid link": "To nie jest prawidłowy link",
-    "Read more": "Czytaj więcej"
+    "Read more": "Czytaj więcej",
+    "Links: [text](address)": "Linki: [tekst](adres)"
 }

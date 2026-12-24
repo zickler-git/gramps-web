@@ -646,5 +646,6 @@
     "Delete this update?": "Diese Aktualisierung löschen?",
     "A page of this site or a web address, optional": "Eine Seite dieser Website oder eine Webadresse, optional",
     "This is not a valid link": "Das ist kein gültiger Link",
-    "Read more": "Mehr erfahren"
+    "Read more": "Mehr erfahren",
+    "Links: [text](address)": "Links: [Text](Adresse)"
 }

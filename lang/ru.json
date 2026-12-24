@@ -648,5 +648,6 @@
     "Delete this update?": "Удалить это обновление?",
     "A page of this site or a web address, optional": "Страница этого сайта или веб-адрес, необязательно",
     "This is not a valid link": "Это неправильная ссылка",
-    "Read more": "Подробнее"
+    "Read more": "Подробнее",
+    "Links: [text](address)": "Ссылки: [текст](адрес)"
 }

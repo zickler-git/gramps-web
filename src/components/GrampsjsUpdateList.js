@@ -2,16 +2,16 @@
 // `editable`, each has buttons that fire `update:edit` and `update:delete`
 // with the entry.
 
-import {html, css, LitElement} from 'lit'
+import {html, css, LitElement, nothing} from 'lit'
 import '@material/web/iconbutton/icon-button.js'
 import {mdiDelete, mdiPencil} from '@mdi/js'
 
 import './GrampsjsIcon.js'
-import './GrampsjsReaderText.js'
+import {onReaderTexts, readerText} from './GrampsjsReaderText.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {fireEvent, intlLocale} from '../util.js'
-import {formatUpdateDate} from '../updates.js'
+import {formatUpdateDate, splitTextLinks, textLinkParts} from '../updates.js'
 
 export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -63,7 +63,7 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
         }
 
         /* only the entry's own line breaks, not those of the template */
-        .text grampsjs-reader-text {
+        .text span {
           white-space: pre-line;
         }
 
@@ -96,7 +96,7 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
           overflow: hidden;
         }
 
-        :host([compact]) .text grampsjs-reader-text {
+        :host([compact]) .text span {
           white-space: normal;
         }
       `,
@@ -118,6 +118,16 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
     this.editable = false
   }
 
+  connectedCallback() {
+    super.connectedCallback()
+    this._stopTexts = onReaderTexts(() => this.requestUpdate())
+  }
+
+  disconnectedCallback() {
+    this._stopTexts?.()
+    super.disconnectedCallback()
+  }
+
   render() {
     return this.updates.map(update => this._renderUpdate(update))
   }
@@ -135,7 +145,7 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
         <h4 class="title">${this._renderText(update.title)}</h4>
         ${update.text
           ? html`<p class="text">
-              ${this._renderText(update.text, !this.compact)}
+              <span>${this._renderText(update.text)}</span>
             </p>`
           : ''}
         ${update.link ? this._renderLink(update) : ''}
@@ -143,28 +153,37 @@ export class GrampsjsUpdateList extends GrampsjsAppStateMixin(LitElement) {
     `
   }
 
-  _renderText(text, links = false) {
-    return html`<grampsjs-reader-text
-      .text="${text}"
-      .appState="${this.appState}"
-      ?links="${links}"
-    ></grampsjs-reader-text>`
+  // The text in the reader's language, with its links
+  _renderText(text) {
+    const {text: numbered, links} = splitTextLinks(text)
+    const shown = readerText(this.appState, numbered, this.appState?.i18n?.lang)
+    const parts =
+      textLinkParts(shown, links) ?? textLinkParts(numbered, links) ?? []
+    return parts.map(part =>
+      typeof part === 'string'
+        ? part
+        : this._renderAnchor(part.link, part.label)
+    )
+  }
+
+  _renderAnchor(link, label, name = '', title = nothing) {
+    return link.startsWith('/')
+      ? html`<a class="${name}" href="${link}" aria-label="${title}"
+          >${label}</a
+        >`
+      : html`<a
+          class="${name}"
+          href="${link}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="${title}"
+          >${label}</a
+        >`
   }
 
   _renderLink({link, title}) {
     const label = this._('Read more')
-    return link.startsWith('/')
-      ? html`<a class="more" href="${link}" aria-label="${label}: ${title}"
-          >${label}</a
-        >`
-      : html`<a
-          class="more"
-          href="${link}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="${label}: ${title}"
-          >${label}</a
-        >`
+    return this._renderAnchor(link, label, 'more', `${label}: ${title}`)
   }
 
   _renderButtons(update) {
